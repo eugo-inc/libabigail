@@ -15,7 +15,8 @@ libabigail-overview.rst \
 libabigail-tools.rst \
 fedabipkgdiff.rst \
 kmidiff.rst \
-tools-use-libabigail.txt
+tools-use-libabigail.txt \
+internals.md
 
 # You can set these variables from the command line.
 SPHINXOPTS    =
@@ -54,6 +55,9 @@ help:
 	@echo "  changes    to make an overview of all changed/added/deprecated items"
 	@echo "  linkcheck  to check all external links for integrity"
 	@echo "  doctest    to run all doctests embedded in the documentation (if enabled)"
+
+install-myst-parser:
+	pip install --upgrade myst-parser
 
 html-doc:
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(DESTDIR)$(BUILDDIR)/html
