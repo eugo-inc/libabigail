@@ -585,6 +585,7 @@ class type_suppression::priv
   string				source_location_to_keep_regex_str_;
   mutable regex::regex_t_sptr		source_location_to_keep_regex_;
   mutable vector<string>		changed_enumerator_names_;
+  bool allow_last_enumerator_change_;
 
   priv();
 
@@ -601,7 +602,8 @@ public:
       type_kind_(type_kind),
       consider_reach_kind_(consider_reach_kind),
       reach_kind_(reach_kind),
-      has_size_change_(false)
+      has_size_change_(false),
+      allow_last_enumerator_change_(false)
   {}
 
   /// Get the regular expression object associated to the 'type_name_regex'

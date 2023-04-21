@@ -330,6 +330,12 @@ public:
   void
   set_changed_enumerator_names(const vector<string>&);
 
+  bool
+  get_allow_last_enumerator_change() const;
+
+  void
+  set_allow_last_enumerator_change(bool);
+
   virtual bool
   suppresses_diff(const diff* diff) const;
 

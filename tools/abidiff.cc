@@ -1431,7 +1431,6 @@ main(int argc, char* argv[])
 					   opts.linux_kernel_mode);
             ABG_ASSERT(rdr);
 	    set_generic_options(*rdr, opts);
-	    set_suppressions(*rdr, opts);
 	    c1 = rdr->read_corpus(c1_status);
 
 	    if (!c1

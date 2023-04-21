@@ -770,6 +770,14 @@ void
 type_suppression::set_changed_enumerator_names(const vector<string>& n)
 {priv_->changed_enumerator_names_ = n;}
 
+bool
+type_suppression::get_allow_last_enumerator_change() const
+{return priv_->allow_last_enumerator_change_;}
+
+void
+type_suppression::set_allow_last_enumerator_change(bool f)
+{priv_->allow_last_enumerator_change_ = f;}
+
 /// Evaluate this suppression specification on a given diff node and
 /// say if the diff node should be suppressed or not.
 ///
@@ -1014,6 +1022,27 @@ type_suppression::suppresses_diff(const diff* diff) const
 	      break;
 	    }
 	}
+
+      // Now let's see if we were asked to match an enum where only
+      // the last enumerator could change
+      if (get_allow_last_enumerator_change())
+	{
+	  matched = false;
+	  // Only one change is allowed and it's the the last
+	  // enumerator.
+	  if (enum_dif->changed_enumerators().size() == 1)
+	    {
+	      enum_type_decl::enumerator& last_enum =
+		enum_dif->first_enum()->get_enumerators().back();
+
+	      auto it =
+		enum_dif->changed_enumerators().find(last_enum.get_name());
+	      if (it != enum_dif->changed_enumerators().end())
+		if (it->second.first == last_enum)
+		  matched = true;
+	    }
+	}
+
       if (!matched)
 	return false;
     }
@@ -2154,6 +2183,24 @@ read_type_suppression(const ini::config::section& section)
 	changed_enumerator_names.push_back(p->get_value()->as_string());
     }
 
+  /// Support 'allows_last_enumerator_change'
+  ///
+  /// If the current type is an enum and if its only change is its
+  /// last enumerator then it should be suppressed.
+
+  ini::simple_property_sptr allow_last_enumerator_change_only_prop =
+    is_simple_property(section.find_property
+		       ("allow_last_enumerator_change_only"));
+  string allow_last_enumerator_change_only =
+    allow_last_enumerator_change_only_prop
+    ? allow_last_enumerator_change_only_prop->get_value()->as_string()
+    : "";
+
+  ////
+  /// Then instantiate the suppression specification proper and fill
+  /// it with all the goodies collected above.
+  ///
+
   if (section.get_name() == "suppress_type")
     result.reset(new type_suppression(label_str, name_regex_str, name_str));
   else if (section.get_name() == "allow_type")
@@ -2213,9 +2260,14 @@ read_type_suppression(const ini::config::section& section)
   if (has_size_change_str == "yes" || has_size_change_str == "true")
     result->set_has_size_change(true);
 
-  if (result->get_type_kind() == type_suppression::ENUM_TYPE_KIND
-      && !changed_enumerator_names.empty())
-    result->set_changed_enumerator_names(changed_enumerator_names);
+  if (result->get_type_kind() == type_suppression::ENUM_TYPE_KIND)
+    {
+      if (!changed_enumerator_names.empty())
+	result->set_changed_enumerator_names(changed_enumerator_names);
+      else if (allow_last_enumerator_change_only == "yes"
+	       || allow_last_enumerator_change_only == "true")
+	result->set_allow_last_enumerator_change(true);
+}
 
   return result;
 }
