@@ -7,40 +7,40 @@
     <elf-symbol name='foo' type='func-type' binding='global-binding' visibility='default-visibility' is-defined='yes'/>
   </elf-function-symbols>
   <abi-instr address-size='64' language='LANG_C'>
-    <type-decl name='char' size-in-bits='8' id='type-id-1'/>
-    <enum-decl name='E' linkage-name='E' id='type-id-2'>
+    <type-decl name='char' size-in-bits='8' cti='16' id='type-id-1'/>
+    <enum-decl name='E' linkage-name='E' cti='14' id='type-id-2'>
       <underlying-type type-id='type-id-3'/>
       <enumerator name='e0' value='0'/>
       <enumerator name='e1' value='1'/>
     </enum-decl>
-    <type-decl name='int' size-in-bits='32' id='type-id-4'/>
-    <type-decl name='long int' size-in-bits='64' id='type-id-5'/>
-    <type-decl name='long long int' size-in-bits='64' id='type-id-6'/>
-    <typedef-decl name='long_long' type-id='type-id-6' id='type-id-7'/>
-    <type-decl name='unnamed-enum-underlying-type-32' is-anonymous='yes' size-in-bits='32' alignment-in-bits='32' id='type-id-3'/>
-    <pointer-type-def type-id='type-id-1' size-in-bits='64' alignment-in-bits='64' id='type-id-8'/>
-    <qualified-type-def type-id='type-id-4' const='yes' id='type-id-9'/>
-    <qualified-type-def type-id='type-id-5' const='yes' id='type-id-10'/>
-    <qualified-type-def type-id='type-id-10' volatile='yes' id='type-id-11'/>
-    <function-decl name='foo' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='foo'>
+    <type-decl name='int' size-in-bits='32' cti='6' id='type-id-4'/>
+    <type-decl name='long int' size-in-bits='64' cti='15' id='type-id-5'/>
+    <type-decl name='long long int' size-in-bits='64' cti='9' id='type-id-6'/>
+    <typedef-decl name='long_long' type-id='type-id-6' cti='12' id='type-id-7'/>
+    <type-decl name='unnamed-enum-underlying-type-32' is-anonymous='yes' size-in-bits='32' alignment-in-bits='32' cti='1' id='type-id-3'/>
+    <pointer-type-def type-id='type-id-1' size-in-bits='64' alignment-in-bits='64' cti='10' id='type-id-8'/>
+    <qualified-type-def type-id='type-id-4' const='yes' cti='7' id='type-id-9'/>
+    <qualified-type-def type-id='type-id-5' const='yes' cti='4' id='type-id-10'/>
+    <qualified-type-def type-id='type-id-10' volatile='yes' cti='3' id='type-id-11'/>
+    <function-decl name='foo' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='foo' cti='2'>
       <parameter type-id='type-id-8'/>
       <parameter type-id='type-id-11'/>
       <return type-id='type-id-5'/>
     </function-decl>
-    <function-decl name='baz2' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='baz2'>
+    <function-decl name='baz2' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='baz2' cti='13'>
       <parameter type-id='type-id-4'/>
       <return type-id='type-id-7'/>
     </function-decl>
-    <function-decl name='bar' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='bar'>
+    <function-decl name='bar' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='bar' cti='5'>
       <parameter type-id='type-id-9'/>
       <parameter is-variadic='yes'/>
       <return type-id='type-id-12'/>
     </function-decl>
-    <function-decl name='bar2' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='bar2'>
+    <function-decl name='bar2' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='bar2' cti='8'>
       <parameter type-id='type-id-2'/>
       <return type-id='type-id-12'/>
     </function-decl>
-    <function-decl name='baz' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='baz'>
+    <function-decl name='baz' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='baz' cti='11'>
       <parameter type-id='type-id-4'/>
       <return type-id='type-id-12'/>
     </function-decl>

@@ -1,14 +1,14 @@
 <abi-instr path='data/test-read-write/test13.xml'>
-  <type-decl name='int' size-in-bits='32' alignment-in-bits='32' id='type-id-1'/>
+  <type-decl name='int' size-in-bits='32' alignment-in-bits='32' cti='1' id='type-id-1'/>
   <namespace-decl name='ns0'>
     <namespace-decl name='ns1'>
       <function-template-decl id='fn-tmpl-id-2'>
         <template-type-parameter id='type-id-3' name='T'/>
         <template-parameter-type-composition>
-          <pointer-type-def type-id='type-id-3' id='type-id-4'/>
+          <pointer-type-def type-id='type-id-3' cti='4' id='type-id-4'/>
         </template-parameter-type-composition>
         <template-non-type-parameter type-id='type-id-4' name='U'/>
-        <function-decl name='foo' binding='global' size-in-bits='8' alignment-in-bits='8'>
+        <function-decl name='foo' binding='global' size-in-bits='8' alignment-in-bits='8' cti='5'>
           <parameter type-id='type-id-3' name='first'/>
           <return type-id='type-id-1'/>
         </function-decl>
@@ -20,7 +20,7 @@
       <namespace-decl name='ns4'>
         <function-template-decl id='fn-tmpl-id-5'>
           <template-type-parameter id='type-id-6' name='T'/>
-          <function-decl name='bar' binding='global'>
+          <function-decl name='bar' binding='global' cti='6'>
             <parameter type-id='type-id-6' name='first'/>
             <return type-id='type-id-1'/>
           </function-decl>

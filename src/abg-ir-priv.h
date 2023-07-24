@@ -179,6 +179,7 @@ struct type_base::priv
 {
   size_t		size_in_bits;
   size_t		alignment_in_bits;
+  size_t		canonical_type_index;
   type_base_wptr	canonical_type;
   // The data member below holds the canonical type that is managed by
   // the smart pointer referenced by the canonical_type data member
@@ -205,6 +206,7 @@ struct type_base::priv
   priv()
     : size_in_bits(),
       alignment_in_bits(),
+      canonical_type_index(),
       naked_canonical_type(),
       canonical_type_propagated_(false),
       propagated_canonical_type_confirmed_(false)
@@ -215,6 +217,7 @@ struct type_base::priv
        type_base_sptr c = type_base_sptr())
     : size_in_bits(s),
       alignment_in_bits(a),
+      canonical_type_index(),
       canonical_type(c),
       naked_canonical_type(c.get()),
       canonical_type_propagated_(false),
@@ -345,6 +348,7 @@ struct type_base::priv
 	canonical_type.reset();
 	naked_canonical_type = nullptr;
 	set_canonical_type_propagated(false);
+	canonical_type_index = 0;
 	return true;
       }
     return false;
@@ -411,6 +415,7 @@ struct environment::priv
   type_comparison_result_type		type_comparison_results_cache_;
   vector<type_base_sptr>		extra_live_types_;
   interned_string_pool			string_pool_;
+  size_t				number_of_canonical_types;
   // The two vectors below represent the stack of left and right
   // operands of the current type comparison operation that is
   // happening during type canonicalization.
@@ -517,7 +522,8 @@ struct environment::priv
 #endif
 
   priv()
-    : canonicalization_is_done_(),
+    : number_of_canonical_types(),
+      canonicalization_is_done_(),
       do_on_the_fly_canonicalization_(true),
       decl_only_class_equals_definition_(false),
       use_enum_binary_only_equality_(true),
@@ -534,6 +540,13 @@ struct environment::priv
       debug_die_canonicalization_(false)
 #endif
   {}
+
+  /// Get a new canonical type index.
+  ///
+  /// @return an incremented canonical type index.
+  size_t
+  get_new_canonical_type_index()
+  {return ++number_of_canonical_types;}
 
   /// Allow caching of the sub-types comparison results during the
   /// invocation of the @ref equal overloads for class and function
@@ -815,6 +828,7 @@ struct environment::priv
     dest.priv_->canonical_type = canonical;
     dest.priv_->naked_canonical_type = canonical.get();
     dest.priv_->set_canonical_type_propagated(true);
+    dest.priv_->canonical_type_index = canonical->priv_->canonical_type_index;
 #ifdef WITH_DEBUG_CT_PROPAGATION
     // If dest was previously a type which propagated canonical type
     // has been cleared, let the book-keeping system know.
@@ -843,6 +857,8 @@ struct environment::priv
 	  {
 	    to_remove.insert(i);
 	    t->priv_->set_propagated_canonical_type_confirmed(true);
+	    ABG_ASSERT(t->priv_->canonical_type_propagated_
+		       && t->priv_->naked_canonical_type);
 #ifdef WITH_DEBUG_SELF_COMPARISON
 	    check_abixml_canonical_type_propagation_during_self_comp(t);
 #endif
@@ -877,6 +893,8 @@ struct environment::priv
     env.priv_->remove_from_types_with_non_confirmed_propagated_ct(t);
     env.priv_->set_is_not_recursive(t);
     t->priv_->set_propagated_canonical_type_confirmed(true);
+    ABG_ASSERT(t->priv_->canonical_type_propagated_
+	       && t->priv_->naked_canonical_type);
 #ifdef WITH_DEBUG_SELF_COMPARISON
     check_abixml_canonical_type_propagation_during_self_comp(t);
 #endif
@@ -898,6 +916,8 @@ struct environment::priv
 	type_base *t = reinterpret_cast<type_base*>(i);
 	t->priv_->set_does_not_depend_on_recursive_type();
 	t->priv_->set_propagated_canonical_type_confirmed(true);
+	ABG_ASSERT(t->priv_->canonical_type_propagated_
+		   && t->priv_->naked_canonical_type);
 #ifdef WITH_DEBUG_SELF_COMPARISON
 	    check_abixml_canonical_type_propagation_during_self_comp(t);
 #endif

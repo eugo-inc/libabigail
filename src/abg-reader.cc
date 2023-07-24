@@ -21,11 +21,13 @@
 #include <memory>
 #include <sstream>
 #include <unordered_map>
+#include <algorithm>
 
 #include "abg-suppression-priv.h"
 
 #include "abg-internal.h"
 #include "abg-symtab-reader.h"
+#include "abg-ir-priv.h"
 
 // <headers defining libabigail's API go under here>
 ABG_BEGIN_EXPORT_DECLARATIONS
@@ -63,6 +65,8 @@ static bool	read_tracking_non_reachable_types(xmlNodePtr, bool&);
 static bool	read_is_non_reachable_type(xmlNodePtr, bool&);
 static bool	read_naming_typedef_id_string(xmlNodePtr, string&);
 static bool	read_type_id_string(xmlNodePtr, string&);
+static bool	read_cti(xmlNodePtr, size_t&);
+static void	maybe_set_cti(xmlNodePtr, const type_base_sptr&);
 #ifdef WITH_DEBUG_SELF_COMPARISON
 static bool	maybe_map_type_with_type_id(const type_base_sptr&,
 					    xmlNodePtr);
@@ -1033,6 +1037,57 @@ public:
   void
   perform_late_type_canonicalizing()
   {
+    tools_utils::timer cn_timer;
+    if (do_log())
+      {
+	std::cerr << "ABIXML Reader is going to canonicalize types";
+	corpus_sptr c = corpus();
+	if (c)
+	  std::cerr << " of corpus " << corpus()->get_path() << "\n";
+	cn_timer.start();
+      }
+
+    if (!m_types_to_canonicalize.empty())
+      {
+	if (do_log())
+	  {
+	    std::cerr << "Sorting "
+		 << m_types_to_canonicalize.size()
+		 << " types to canonicalize: ";
+	    cn_timer.start();
+	  }
+      }
+
+    std::stable_sort(m_types_to_canonicalize.begin(),
+		     m_types_to_canonicalize.end(),
+		     [&](const type_base_sptr& l,
+			 const type_base_sptr& r)
+		     {
+		       return (l->priv_->canonical_type_index
+			      < r->priv_->canonical_type_index);
+		     });
+
+    if (do_log())
+      {
+	cn_timer.stop();
+	std::cerr << cn_timer << "\n";
+      }
+
+    if (do_log())
+      cn_timer.start();
+
+    canonicalize_types(m_types_to_canonicalize.begin(),
+		       m_types_to_canonicalize.end(),
+		       [](const vector<type_base_sptr>::const_iterator& i)
+		       {return *i;});
+
+    if (do_log())
+      {
+	cn_timer.stop();
+	std::cerr << "canonicalized all types in: " << cn_timer << "\n";
+      }
+
+#if 0
     for (vector<type_base_sptr>::iterator i = m_types_to_canonicalize.begin();
 	 i != m_types_to_canonicalize.end();
 	 ++i)
@@ -1042,6 +1097,7 @@ public:
 	maybe_check_abixml_canonical_type_stability(*i);
 #endif
       }
+#endif
   }
 
   /// Test whether if a given function suppression matches a function
@@ -2994,6 +3050,43 @@ read_type_id_string(xmlNodePtr node, string& type_id)
   return false;
 }
 
+/// Read the canonical type index from an XML node.
+///
+///
+/// @param node the XML node to consider.
+///
+/// @param cti output parameter.  Is set to the CTI if the function
+/// returns true.
+///
+/// @return true iff a "cti" property was found on the XML node.
+static bool
+read_cti(xmlNodePtr node, size_t& cti)
+{
+  bool got_something = false;
+  if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "cti"))
+    {
+      cti = atoll(CHAR_STR(s));
+      got_something = true;
+    }
+
+  return got_something;
+}
+
+/// Read the canonical type index from an XML node.
+///
+/// The read CTI is set to a given type.
+///
+/// @param node the XML node to consider.
+///
+/// @param type the type to set the CTI to, if it was found on the XML
+/// node.
+static void
+maybe_set_cti(xmlNodePtr node, const type_base_sptr& type)
+{
+  size_t cti = 0;
+  if (read_cti(node, cti))
+    type->priv_->canonical_type_index = cti;
+}
 #ifdef WITH_DEBUG_SELF_COMPARISON
 /// Associate a type-id string with the type that was constructed from
 /// it.
@@ -3534,6 +3627,8 @@ build_function_decl(reader&		rdr,
 
   ABG_ASSERT(fn_type);
 
+  maybe_set_cti(node, fn_type);
+
   fn_type->set_is_artificial(true);
 
   function_decl_sptr fn_decl(as_method_decl
@@ -4019,6 +4114,7 @@ build_qualified_type_decl(reader&	rdr,
     {
       decl.reset(new qualified_type_def(underlying_type, cv, loc));
       maybe_set_artificial_location(rdr, node, decl);
+      maybe_set_cti(node, decl);
       rdr.push_and_key_type_decl(decl, node, add_to_current_scope);
       RECORD_ARTIFACT_AS_USED_BY(rdr, underlying_type, decl);
     }
@@ -4099,6 +4195,7 @@ build_pointer_type_def(reader&	rdr,
 				 loc));
 
   maybe_set_artificial_location(rdr, node, t);
+  maybe_set_cti(node, t);
 
   if (rdr.push_and_key_type_decl(t, node, add_to_current_scope))
     rdr.map_xml_node_to_decl(node, t);
@@ -4175,6 +4272,7 @@ build_reference_type_def(reader&		rdr,
 						   is_lvalue, size_in_bits,
 						   alignment_in_bits, loc));
   maybe_set_artificial_location(rdr, node, t);
+  maybe_set_cti(node, t);
   if (rdr.push_and_key_type_decl(t, node, add_to_current_scope))
     rdr.map_xml_node_to_decl(node, t);
 
@@ -4324,6 +4422,7 @@ build_function_type(reader&	rdr,
 			     : new function_type(return_type,
 						 parms, size, align));
 
+  maybe_set_cti(node, fn_type);
   rdr.get_translation_unit()->bind_function_type_life_time(fn_type);
   rdr.key_type_decl(fn_type, id);
   RECORD_ARTIFACTS_AS_USED_IN_FN_TYPE(rdr, fn_type);
@@ -4465,6 +4564,7 @@ build_subrange_type(reader&		rdr,
 				       name, min_bound, max_bound,
 				       underlying_type, loc));
   maybe_set_artificial_location(rdr, node, p);
+  maybe_set_cti(node, p);
   p->is_infinite(is_infinite);
 
   if (rdr.push_and_key_type_decl(p, node, add_to_current_scope))
@@ -4587,6 +4687,7 @@ build_array_type_def(reader&	rdr,
 
   array_type_def_sptr ar_type(new array_type_def(type, subranges, loc));
   maybe_set_artificial_location(rdr, node, ar_type);
+  maybe_set_cti(node, ar_type);
   if (rdr.push_and_key_type_decl(ar_type, node, add_to_current_scope))
     rdr.map_xml_node_to_decl(node, ar_type);
   RECORD_ARTIFACT_AS_USED_BY(rdr, type, ar_type);
@@ -4760,6 +4861,7 @@ build_enum_type_decl(reader&	rdr,
 					   underlying_type,
 					   enums, linkage_name));
   maybe_set_artificial_location(rdr, node, t);
+  maybe_set_cti(node, t);
   t->set_is_anonymous(is_anonymous);
   t->set_is_artificial(is_artificial);
   t->set_is_declaration_only(is_decl_only);
@@ -4821,6 +4923,7 @@ build_typedef_decl(reader&	rdr,
 
   typedef_decl_sptr t(new typedef_decl(name, underlying_type, loc));
   maybe_set_artificial_location(rdr, node, t);
+  maybe_set_cti(node, t);
   rdr.push_and_key_type_decl(t, node, add_to_current_scope);
   rdr.map_xml_node_to_decl(node, t);
   RECORD_ARTIFACT_AS_USED_BY(rdr, underlying_type, t);
@@ -5009,6 +5112,7 @@ build_class_decl(reader&		rdr,
     }
 
   maybe_set_artificial_location(rdr, node, decl);
+  maybe_set_cti(node, decl);
   decl->set_is_artificial(is_artificial);
 
   string def_id;
@@ -5425,6 +5529,7 @@ build_union_decl(reader& rdr,
     }
 
   maybe_set_artificial_location(rdr, node, decl);
+  maybe_set_cti(node, decl);
   decl->set_is_artificial(is_artificial);
 
   string def_id;

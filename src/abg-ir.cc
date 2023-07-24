@@ -3464,6 +3464,22 @@ struct type_topo_comp
   ///
   /// @return true iff @p f is less than @p s.
   bool
+  operator()(const type_base_wptr &f,
+	     const type_base_wptr &s)
+  {
+    type_base_sptr first(f);
+    type_base_sptr second(s);
+    return operator()(first, second);
+  }
+
+  /// The "Less Than" comparison operator of this functor.
+  ///
+  /// @param f the first type to be considered for the comparison.
+  ///
+  /// @param s the second type to be considered for the comparison.
+  ///
+  /// @return true iff @p f is less than @p s.
+  bool
   operator()(const type_base_sptr &f,
 	     const type_base_sptr &s)
   {return operator()(f.get(), s.get());}
@@ -3483,8 +3499,13 @@ struct type_topo_comp
     // have from that abixml file.
     if ((!f->get_corpus() && !s->get_corpus())
 	|| (f->get_corpus()->get_origin() == corpus::NATIVE_XML_ORIGIN
-	    && s->get_corpus()->get_origin() == corpus::NATIVE_XML_ORIGIN))
+	    && s->get_corpus()->get_origin() == corpus::NATIVE_XML_ORIGIN
+	    && is_decl(f)
+	    && is_decl(s)))
       return compare_using_locations(is_decl(f), is_decl(s));
+
+    if (f == s)
+      return f < s;
 
     bool f_is_ptr_ref_or_qual = is_ptr_ref_or_qual_type(f);
     bool s_is_ptr_ref_or_qual = is_ptr_ref_or_qual_type(s);
@@ -3587,6 +3608,15 @@ struct type_topo_comp
 
     if (!!fd != !!sd)
       return fd && !sd;
+
+    if (!fd
+	&& f->get_translation_unit()
+	&& s->get_translation_unit())
+      {
+	s1 = f->get_translation_unit()->get_absolute_path();
+	s2 = s->get_translation_unit()->get_absolute_path();
+	return s1 < s2;
+      }
 
     // If the two types have no decls, how come we could not sort them
     // until now? Let's investigate.
@@ -15576,6 +15606,28 @@ type_base::get_canonical_type_for(type_base_sptr t)
 				<< "'.  Should have had canonical type: "
 				<< std::hex
 				<< should_have_canonical_type
+				<< std::dec
+				<< std::endl;
+		    }
+		  if (!is_type_decl(t)
+		      && (t->priv_->canonical_type_index
+			  != result->priv_->canonical_type_index))
+		    {
+		      std::cerr << "error: Canonical type index mismatch"
+				<< " between type: '"
+				<< repr
+				<< "' @ "
+				<< std::hex
+				<< t.get()
+				<< "/cti="
+				<< std::dec
+				<< t->priv_->canonical_type_index
+				<< " and its computed canonical type @"
+				<< std::hex
+				<< result.get()
+				<< "/cti="
+				<< std::dec
+				<< result->priv_->canonical_type_index
 				<< std::endl;
 		    }
 		}
@@ -15606,6 +15658,7 @@ type_base::get_canonical_type_for(type_base_sptr t)
 			    << "' from second corpus"
 			    << ", ptr: " << std::hex << t.get()
 			    << " type-id: " << type_id
+			    << std::dec
 			    << std::endl;
 		}
 	    }
@@ -15748,6 +15801,16 @@ canonicalize(type_base_sptr t)
 
   t->priv_->canonical_type = canonical;
   t->priv_->naked_canonical_type = canonical.get();
+
+  if (canonical)
+    {
+      if (!canonical->priv_->canonical_type_index)
+	canonical->priv_->canonical_type_index =
+	  t->get_environment().priv_->get_new_canonical_type_index();
+
+      if (!t->priv_->canonical_type_index)
+	t->priv_->canonical_type_index = canonical->priv_->canonical_type_index;
+    }
 
   // So this type is now canonicalized.
   //
@@ -24117,9 +24180,19 @@ maybe_propagate_canonical_type(const type_base& lhs_type,
 
   if (env.do_on_the_fly_canonicalization())
     if (type_base_sptr canonical_type = lhs_type.get_canonical_type())
-      if (!rhs_type.get_canonical_type())
-	if (env.priv_->propagate_ct(lhs_type, rhs_type))
-	  return true;
+      if (!rhs_type.get_canonical_type()
+	  && (!rhs_type.priv_->canonical_type_index
+	      || (rhs_type.priv_->canonical_type_index
+		  == canonical_type->priv_->canonical_type_index)))
+	  {
+#if WITH_DEBUG_CT_PROPAGATION
+	    ABG_ASSERT(!rhs_type.priv_->canonical_type_index
+		       || (rhs_type.priv_->canonical_type_index
+			   == canonical_type->priv_->canonical_type_index));
+#endif
+	    if (env.priv_->propagate_ct(lhs_type, rhs_type))
+	      return true;
+	  }
   return false;
 }
 

@@ -3,33 +3,33 @@
     <elf-symbol name='_Z3fooR1S' type='func-type' binding='global-binding' visibility='default-visibility' is-defined='yes'/>
   </elf-function-symbols>
   <abi-instr address-size='64' path='test7.cc' comp-dir-path='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf' language='LANG_C_plus_plus'>
-    <type-decl name='char' size-in-bits='8' id='a84c031d'/>
-    <array-type-def dimensions='1' type-id='26a90f95' size-in-bits='448' id='0626c76e'>
-      <subrange length='7' lower-bound='0' upper-bound='6' type-id='4c87fef4' id='16fc326e'/>
+    <type-decl name='char' size-in-bits='8' cti='4' id='a84c031d'/>
+    <array-type-def dimensions='1' type-id='26a90f95' size-in-bits='448' cti='6' id='0626c76e'>
+      <subrange length='7' lower-bound='0' upper-bound='6' type-id='4c87fef4' cti='16' id='16fc326e'/>
     </array-type-def>
-    <array-type-def dimensions='1' type-id='a84c031d' size-in-bits='8' id='89feb1ec'>
-      <subrange length='1' lower-bound='0' upper-bound='0' type-id='4c87fef4' id='52f813b4'/>
+    <array-type-def dimensions='1' type-id='a84c031d' size-in-bits='8' cti='13' id='89feb1ec'>
+      <subrange length='1' lower-bound='0' upper-bound='0' type-id='4c87fef4' cti='20' id='52f813b4'/>
     </array-type-def>
-    <array-type-def dimensions='1' type-id='a84c031d' size-in-bits='unknown' id='e84913bd'>
-      <subrange length='unknown' lower-bound='0' upper-bound='-1' type-id='4c87fef4' id='031f2035'/>
+    <array-type-def dimensions='1' type-id='a84c031d' size-in-bits='unknown' cti='14' id='e84913bd'>
+      <subrange length='unknown' lower-bound='0' upper-bound='-1' type-id='4c87fef4' cti='21' id='031f2035'/>
     </array-type-def>
-    <type-decl name='double' size-in-bits='64' id='a0eb0f08'/>
-    <array-type-def dimensions='2' type-id='a0eb0f08' size-in-bits='960' id='9ba86d8c'>
-      <subrange length='5' lower-bound='0' upper-bound='4' type-id='4c87fef4' id='53010e10'/>
-      <subrange length='3' lower-bound='0' upper-bound='2' type-id='4c87fef4' id='56f209d2'/>
+    <type-decl name='double' size-in-bits='64' cti='7' id='a0eb0f08'/>
+    <array-type-def dimensions='2' type-id='a0eb0f08' size-in-bits='960' cti='8' id='9ba86d8c'>
+      <subrange length='5' lower-bound='0' upper-bound='4' type-id='4c87fef4' cti='15' id='53010e10'/>
+      <subrange length='3' lower-bound='0' upper-bound='2' type-id='4c87fef4' cti='17' id='56f209d2'/>
     </array-type-def>
-    <type-decl name='int' size-in-bits='32' id='95e97e5e'/>
-    <array-type-def dimensions='1' type-id='99298bf9' size-in-bits='640' id='3360f342'>
-      <subrange length='10' lower-bound='0' upper-bound='9' type-id='4c87fef4' id='487da03a'/>
+    <type-decl name='int' size-in-bits='32' cti='1' id='95e97e5e'/>
+    <array-type-def dimensions='1' type-id='99298bf9' size-in-bits='640' cti='12' id='3360f342'>
+      <subrange length='10' lower-bound='0' upper-bound='9' type-id='4c87fef4' cti='19' id='487da03a'/>
     </array-type-def>
-    <array-type-def dimensions='1' type-id='7292109c' size-in-bits='256' id='5abcdf1a'>
-      <subrange length='4' lower-bound='0' upper-bound='3' type-id='4c87fef4' id='16fe7105'/>
+    <array-type-def dimensions='1' type-id='7292109c' size-in-bits='256' cti='10' id='5abcdf1a'>
+      <subrange length='4' lower-bound='0' upper-bound='3' type-id='4c87fef4' cti='18' id='16fe7105'/>
     </array-type-def>
-    <array-type-def dimensions='1' type-id='95e97e5e' size-in-bits='160' id='e41e1db9'>
-      <subrange length='5' lower-bound='0' upper-bound='4' type-id='4c87fef4' id='53010e10'/>
+    <array-type-def dimensions='1' type-id='95e97e5e' size-in-bits='160' cti='3' id='e41e1db9'>
+      <subrange length='5' lower-bound='0' upper-bound='4' type-id='4c87fef4' cti='15' id='53010e10'/>
     </array-type-def>
-    <type-decl name='sizetype' size-in-bits='64' id='4c87fef4'/>
-    <class-decl name='S' size-in-bits='2304' is-struct='yes' visibility='default' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='1' column='1' id='50d9a3fa'>
+    <type-decl name='sizetype' size-in-bits='64' cti='2' id='4c87fef4'/>
+    <class-decl name='S' size-in-bits='2304' is-struct='yes' visibility='default' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='1' column='1' cti='22' id='50d9a3fa'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='a' type-id='e41e1db9' visibility='default' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='3' column='1'/>
       </data-member>
@@ -49,11 +49,11 @@
         <var-decl name='f' type-id='e84913bd' visibility='default' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='8' column='1'/>
       </data-member>
     </class-decl>
-    <reference-type-def kind='lvalue' type-id='50d9a3fa' size-in-bits='64' id='f901ef4c'/>
-    <pointer-type-def type-id='a84c031d' size-in-bits='64' id='26a90f95'/>
-    <pointer-type-def type-id='95e97e5e' size-in-bits='64' id='7292109c'/>
-    <pointer-type-def type-id='5abcdf1a' size-in-bits='64' id='99298bf9'/>
-    <function-decl name='foo' mangled-name='_Z3fooR1S' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='11' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='_Z3fooR1S'>
+    <reference-type-def kind='lvalue' type-id='50d9a3fa' size-in-bits='64' cti='23' id='f901ef4c'/>
+    <pointer-type-def type-id='a84c031d' size-in-bits='64' cti='5' id='26a90f95'/>
+    <pointer-type-def type-id='95e97e5e' size-in-bits='64' cti='9' id='7292109c'/>
+    <pointer-type-def type-id='5abcdf1a' size-in-bits='64' cti='11' id='99298bf9'/>
+    <function-decl name='foo' mangled-name='_Z3fooR1S' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='11' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='_Z3fooR1S' cti='24'>
       <parameter type-id='f901ef4c'/>
       <return type-id='95e97e5e'/>
     </function-decl>

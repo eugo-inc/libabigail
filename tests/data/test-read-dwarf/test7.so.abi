@@ -3,33 +3,33 @@
     <elf-symbol name='_Z3fooR1S' type='func-type' binding='global-binding' visibility='default-visibility' is-defined='yes'/>
   </elf-function-symbols>
   <abi-instr address-size='64' path='test7.cc' comp-dir-path='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf' language='LANG_C_plus_plus'>
-    <type-decl name='char' size-in-bits='8' id='type-id-1'/>
-    <array-type-def dimensions='1' type-id='type-id-2' size-in-bits='448' id='type-id-3'>
-      <subrange length='7' lower-bound='0' upper-bound='6' type-id='type-id-4' id='type-id-5'/>
+    <type-decl name='char' size-in-bits='8' cti='4' id='type-id-1'/>
+    <array-type-def dimensions='1' type-id='type-id-2' size-in-bits='448' cti='6' id='type-id-3'>
+      <subrange length='7' lower-bound='0' upper-bound='6' type-id='type-id-4' cti='16' id='type-id-5'/>
     </array-type-def>
-    <array-type-def dimensions='1' type-id='type-id-1' size-in-bits='8' id='type-id-6'>
-      <subrange length='1' lower-bound='0' upper-bound='0' type-id='type-id-4' id='type-id-7'/>
+    <array-type-def dimensions='1' type-id='type-id-1' size-in-bits='8' cti='13' id='type-id-6'>
+      <subrange length='1' lower-bound='0' upper-bound='0' type-id='type-id-4' cti='20' id='type-id-7'/>
     </array-type-def>
-    <array-type-def dimensions='1' type-id='type-id-1' size-in-bits='unknown' id='type-id-8'>
-      <subrange length='unknown' lower-bound='0' upper-bound='-1' type-id='type-id-4' id='type-id-9'/>
+    <array-type-def dimensions='1' type-id='type-id-1' size-in-bits='unknown' cti='14' id='type-id-8'>
+      <subrange length='unknown' lower-bound='0' upper-bound='-1' type-id='type-id-4' cti='21' id='type-id-9'/>
     </array-type-def>
-    <type-decl name='double' size-in-bits='64' id='type-id-10'/>
-    <array-type-def dimensions='2' type-id='type-id-10' size-in-bits='960' id='type-id-11'>
-      <subrange length='5' lower-bound='0' upper-bound='4' type-id='type-id-4' id='type-id-12'/>
-      <subrange length='3' lower-bound='0' upper-bound='2' type-id='type-id-4' id='type-id-13'/>
+    <type-decl name='double' size-in-bits='64' cti='7' id='type-id-10'/>
+    <array-type-def dimensions='2' type-id='type-id-10' size-in-bits='960' cti='8' id='type-id-11'>
+      <subrange length='5' lower-bound='0' upper-bound='4' type-id='type-id-4' cti='15' id='type-id-12'/>
+      <subrange length='3' lower-bound='0' upper-bound='2' type-id='type-id-4' cti='17' id='type-id-13'/>
     </array-type-def>
-    <type-decl name='int' size-in-bits='32' id='type-id-14'/>
-    <array-type-def dimensions='1' type-id='type-id-15' size-in-bits='640' id='type-id-16'>
-      <subrange length='10' lower-bound='0' upper-bound='9' type-id='type-id-4' id='type-id-17'/>
+    <type-decl name='int' size-in-bits='32' cti='1' id='type-id-14'/>
+    <array-type-def dimensions='1' type-id='type-id-15' size-in-bits='640' cti='12' id='type-id-16'>
+      <subrange length='10' lower-bound='0' upper-bound='9' type-id='type-id-4' cti='19' id='type-id-17'/>
     </array-type-def>
-    <array-type-def dimensions='1' type-id='type-id-18' size-in-bits='256' id='type-id-19'>
-      <subrange length='4' lower-bound='0' upper-bound='3' type-id='type-id-4' id='type-id-20'/>
+    <array-type-def dimensions='1' type-id='type-id-18' size-in-bits='256' cti='10' id='type-id-19'>
+      <subrange length='4' lower-bound='0' upper-bound='3' type-id='type-id-4' cti='18' id='type-id-20'/>
     </array-type-def>
-    <array-type-def dimensions='1' type-id='type-id-14' size-in-bits='160' id='type-id-21'>
-      <subrange length='5' lower-bound='0' upper-bound='4' type-id='type-id-4' id='type-id-12'/>
+    <array-type-def dimensions='1' type-id='type-id-14' size-in-bits='160' cti='3' id='type-id-21'>
+      <subrange length='5' lower-bound='0' upper-bound='4' type-id='type-id-4' cti='15' id='type-id-12'/>
     </array-type-def>
-    <type-decl name='sizetype' size-in-bits='64' id='type-id-4'/>
-    <class-decl name='S' size-in-bits='2304' is-struct='yes' visibility='default' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='1' column='1' id='type-id-22'>
+    <type-decl name='sizetype' size-in-bits='64' cti='2' id='type-id-4'/>
+    <class-decl name='S' size-in-bits='2304' is-struct='yes' visibility='default' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='1' column='1' cti='22' id='type-id-22'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='a' type-id='type-id-21' visibility='default' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='3' column='1'/>
       </data-member>
@@ -49,11 +49,11 @@
         <var-decl name='f' type-id='type-id-8' visibility='default' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='8' column='1'/>
       </data-member>
     </class-decl>
-    <reference-type-def kind='lvalue' type-id='type-id-22' size-in-bits='64' id='type-id-23'/>
-    <pointer-type-def type-id='type-id-1' size-in-bits='64' id='type-id-2'/>
-    <pointer-type-def type-id='type-id-14' size-in-bits='64' id='type-id-18'/>
-    <pointer-type-def type-id='type-id-19' size-in-bits='64' id='type-id-15'/>
-    <function-decl name='foo' mangled-name='_Z3fooR1S' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='11' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='_Z3fooR1S'>
+    <reference-type-def kind='lvalue' type-id='type-id-22' size-in-bits='64' cti='23' id='type-id-23'/>
+    <pointer-type-def type-id='type-id-1' size-in-bits='64' cti='5' id='type-id-2'/>
+    <pointer-type-def type-id='type-id-14' size-in-bits='64' cti='9' id='type-id-18'/>
+    <pointer-type-def type-id='type-id-19' size-in-bits='64' cti='11' id='type-id-15'/>
+    <function-decl name='foo' mangled-name='_Z3fooR1S' filepath='/home/ooprala/rh/u/libabigail/tests/data/test-read-dwarf/test7.cc' line='11' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='_Z3fooR1S' cti='24'>
       <parameter type-id='type-id-23'/>
       <return type-id='type-id-14'/>
     </function-decl>

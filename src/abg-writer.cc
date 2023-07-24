@@ -25,6 +25,7 @@
 
 #include "abg-tools-utils.h"
 
+#include "abg-ir-priv.h"
 #include "abg-internal.h"
 // <headers defining libabigail's API go under here>
 ABG_BEGIN_EXPORT_DECLARATIONS
@@ -471,7 +472,7 @@ public:
   /// associated to it, create a new one and return it.  Otherwise,
   /// return the existing id for that type.
   interned_string
-  get_id_for_type(type_base* type) const
+  get_id_for_type(const type_base* type) const
   {
     type_base* c = get_exemplar_type(type);
 
@@ -910,6 +911,7 @@ static void write_naming_typedef(const decl_base_sptr&, write_context&);
 static bool write_decl(const decl_base_sptr&, write_context&, unsigned);
 static void write_decl_in_scope(const decl_base_sptr&,
 				write_context&, unsigned);
+static void write_cti(const type_base_sptr&, write_context&);
 static bool write_type_decl(const type_decl_sptr&, write_context&, unsigned);
 static bool write_namespace_decl(const namespace_decl_sptr&,
 				 write_context&, unsigned);
@@ -2551,6 +2553,29 @@ write_translation_unit(write_context&		ctxt,
   return true;
 }
 
+/// Write the canonicalized type index.
+///
+/// The canonicalized type index (aka CTI) is the order in which the
+/// type got canonicalized.  If the CTI of a type A is lower than the
+/// CTI of a type B, then it means type A got canonicalized before
+/// type B.  CTI are used to order the types coming out of the ABIXML
+/// file to canonicalize them in the same order as they were
+/// canonicalized out of the DWARF/ELF binary.
+///
+/// @param type the type to emit the CTI for.
+///
+/// @param ctxt the write context to use.
+static void
+write_cti(const type_base_sptr& type, write_context& ctxt)
+{
+  if (!type || !type->priv_->canonical_type_index)
+    return;
+
+  ostream& o = ctxt.get_ostream();
+  type_base* exemplar_type = get_exemplar_type(type.get());
+  o << " cti='" << exemplar_type->priv_->canonical_type_index << "'";
+}
+
 /// Serialize a pointer to an instance of basic type declaration, into
 /// an output stream.
 ///
@@ -2584,6 +2609,8 @@ write_type_decl(const type_decl_sptr& d, write_context& ctxt, unsigned indent)
   write_is_declaration_only(d, o);
 
   write_location(d, ctxt);
+
+  write_cti(d, ctxt);
 
   o << " id='" << ctxt.get_id_for_type(d) << "'" <<  "/>\n";
 
@@ -2694,6 +2721,8 @@ write_qualified_type_def(const qualified_type_def_sptr&	decl,
 
   write_location(static_pointer_cast<decl_base>(decl), ctxt);
 
+  write_cti(decl, ctxt);
+
   string i = id;
   if (i.empty())
     i = ctxt.get_id_for_type(decl);
@@ -2770,6 +2799,8 @@ write_pointer_type_def(const pointer_type_def_sptr&	decl,
 			    ? 0
 			    : decl->get_translation_unit()->get_address_size()),
 			   0);
+
+  write_cti(decl, ctxt);
 
   i = id;
   if (i.empty())
@@ -2852,6 +2883,8 @@ write_reference_type_def(const reference_type_def_sptr&	decl,
 			    ? 0
 			    : decl->get_translation_unit()->get_address_size()),
 			   0);
+
+  write_cti(decl, ctxt);
 
   string i = id;
   if (i.empty())
@@ -3007,6 +3040,8 @@ write_array_subrange_type(const array_type_def::subrange_sptr&	decl,
       ctxt.record_type_as_referenced(underlying_type);
     }
 
+  write_cti(decl, ctxt);
+
   o << " id='" << ctxt.get_id_for_type(decl) << "'";
 
   write_location(decl->get_location(), ctxt);
@@ -3059,6 +3094,8 @@ write_array_type_def(const array_type_def_sptr&	decl,
   ctxt.record_type_as_referenced(element_type);
 
   write_array_size_and_alignment(decl, o);
+
+  write_cti(decl, ctxt);
 
   string i = id;
   if (i.empty())
@@ -3154,6 +3191,7 @@ write_enum_type_decl(const enum_type_decl_sptr& d,
 
   write_location(decl, ctxt);
   write_is_declaration_only(decl, o);
+  write_cti(decl, ctxt);
 
   string i = id;
   if (i.empty())
@@ -3366,6 +3404,7 @@ write_typedef_decl(const typedef_decl_sptr&	decl,
 
   write_location(decl, ctxt);
 
+  write_cti(decl, ctxt);
   string i = id;
   if (i.empty())
     i = ctxt.get_id_for_type(decl);
@@ -3493,6 +3532,8 @@ write_function_decl(const function_decl_sptr& decl, write_context& ctxt,
 			   0);
   write_elf_symbol_reference(decl->get_symbol(), o);
 
+  write_cti(decl->get_type(), ctxt);
+
   o << ">\n";
 
   type_base_sptr parm_type;
@@ -3586,6 +3627,8 @@ write_function_type(const function_type_sptr& fn_type,
 			       /*is_const=*/method_type->get_is_const(),
 			       /*is_static=*/false, o);
     }
+
+  write_cti(fn_type, ctxt);
 
   interned_string id = ctxt.get_id_for_type(fn_type);
 
@@ -3701,6 +3744,8 @@ write_class_decl_opening_tag(const class_decl_sptr&	decl,
 	<< "'";
     }
 
+  write_cti(decl, ctxt);
+
   string i = id;
   if (i.empty())
     i = ctxt.get_id_for_type(decl);
@@ -3763,6 +3808,8 @@ write_union_decl_opening_tag(const union_decl_sptr&	decl,
   write_location(decl, ctxt);
 
   write_is_declaration_only(decl, o);
+
+  write_cti(decl, ctxt);
 
   string i = id;
   if (i.empty())

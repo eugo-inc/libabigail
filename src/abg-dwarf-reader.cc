@@ -4557,15 +4557,16 @@ public:
     fns_with_no_symbol.clear();
   }
 
-  /// Return a reference to the vector containing the types created
-  /// during the binary analysis but that are not tied to a given
-  /// DWARF DIE.
-  ///
-  /// @return reference to the vector containing the types created
-  /// during the binary analysis but that are not tied to a given
-  /// DWARF DIE.
+  /// @return vectors of types created during the analysis of the
+  /// DWARF and in the need of being canonicalized.
   const vector<type_base_sptr>&
   types_to_canonicalize() const
+  {return types_to_canonicalize_;}
+
+  /// @return vectors of types created during the analysis of the
+  /// DWARF and in the need of being canonicalized.
+  vector<type_base_sptr>&
+  types_to_canonicalize()
   {return types_to_canonicalize_;}
 
   /// Clear the containers holding types to canonicalize.
@@ -4597,28 +4598,26 @@ public:
     tools_utils::timer cn_timer;
     if (do_log())
       {
-	cerr << "DWARF Reader is going to canonicalize types";
+	cerr << "DWARF Reader is going to canonicalize "
+	     << std::dec
+	     << types_to_canonicalize().size()
+	     << " types";
 	corpus_sptr c = corpus();
 	if (c)
-	  cerr << " of corpus " << corpus()->get_path() << "\n";
+	  cerr << " from corpus " << corpus()->get_path() << "\n";
 	cn_timer.start();
       }
 
-    if (!types_to_canonicalize().empty())
-      canonicalize_types(types_to_canonicalize().begin(),
-			 types_to_canonicalize().end(),
-			 [](const vector<type_base_sptr>::const_iterator& i)
-			 {return *i;});
+	canonicalize_types(types_to_canonicalize().begin(),
+			   types_to_canonicalize().end(),
+			   [](const vector<type_base_sptr>::const_iterator& i)
+			   {return *i;});
 
-    if (do_log())
-      {
-	cn_timer.stop();
-	cerr << "finished canonicalizing types";
-	corpus_sptr c = corpus();
-	if (c)
-	  cerr << " of corpus " << corpus()->get_path();
-	cerr << ": (" << cn_timer << ")\n";
-      }
+	if (do_log())
+	  {
+	    cn_timer.stop();
+	    cerr << "Finished types canonicalization in: " << cn_timer << "\n";
+	  }
   }
 
   /// Compute the number of canonicalized and missed types in the late
