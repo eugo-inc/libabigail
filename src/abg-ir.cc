@@ -15446,6 +15446,44 @@ compare_canonical_type_against_candidate(const type_base_sptr& canonical_type,
 						  candidate_type.get());
 }
 
+/// Test if a candidate to type canonicalization matches a canonical
+/// type in the specific case where they both have the same canonical
+/// type index, aka CTI.
+///
+/// In the rare case where a canonical type has the same CTI as the
+/// candidate type, then this function compares the canonical type
+/// against the candidate type.  If they compare equal, then the
+/// function returns the canonical type that equals the candidate type.
+///
+/// @param cncls the set of canonical types to consider.
+///
+/// @param type the candidate type to be compared while taking into
+/// account its CTI.
+///
+/// @return the canonical type that matches @p type, or nullptr if
+/// none matches.
+static type_base_sptr
+candidate_matches_a_canonical_type_cti(const vector<type_base_sptr>&  cncls,
+				       type_base&		      type)
+{
+  if (type.get_corpus()
+      && type.get_corpus()->get_origin() == corpus::NATIVE_XML_ORIGIN
+      && type.priv_->canonical_type_index)
+    // The candidate type comes from ABIXML and does have a
+    // canonical_type_index.  Let's see if we find a potential
+    // canonical type which matches the canonical type index.
+    for (const auto& c : cncls)
+      if (c->priv_->canonical_type_index
+	  == type.priv_->canonical_type_index)
+	// We found a potential canonical type that matches the index
+	// of the candidate type.  Let's compare them to see if they
+	// match.
+	if (compare_canonical_type_against_candidate(*c, type))
+	  return c;
+
+  return nullptr;
+}
+
 /// Compute the canonical type for a given instance of @ref type_base.
 ///
 /// Consider two types T and T'.  The canonical type of T, denoted
@@ -15546,14 +15584,23 @@ type_base::get_canonical_type_for(type_base_sptr t)
   else
     {
       vector<type_base_sptr> &v = i->second;
-      // Let's compare 't' structurally (i.e, compare its sub-types
-      // recursively) against the canonical types of the system. If it
-      // equals a given canonical type C, then it means C is the
-      // canonical type of 't'.  Otherwise, if 't' is different from
-      // all the canonical types of the system, then it means 't' is a
-      // canonical type itself.
+      // Look at the canonical types and if the current candidate type
+      // coming from abixml has the same CTI (canonical type index) as
+      // one of the canonical types, then compare the current candidate
+      // with the one with a matching CTI.  When we support hashes
+      // for canonical types, well add the checksum comparison too.
+
+      result = candidate_matches_a_canonical_type_cti(v, *t);
+
+      // If we haven't found a canonical type yet then
+      // let's compare 't' structurally (i.e, compare its
+      // sub-types recursively) against the canonical types of the
+      // system. If it equals a given canonical type C, then it means
+      // C is the canonical type of 't'.  Otherwise, if 't' is
+      // different from all the canonical types of the system, then it
+      // means 't' is a canonical type itself.
       for (vector<type_base_sptr>::const_reverse_iterator it = v.rbegin();
-	   it != v.rend();
+	   !result && it != v.rend();
 	   ++it)
 	{
 	  bool equal = compare_canonical_type_against_candidate(*it, t);
