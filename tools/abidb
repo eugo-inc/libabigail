@@ -1,0 +1,221 @@
+#! /usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# -*- coding: utf-8 -*-
+# -*- Mode: Python
+#
+# Copyright (C) 2023 Red Hat, Inc.
+#
+# Author: Frank Ch. Eigler
+
+from __future__ import print_function
+
+import argparse
+import functools
+import logging
+import subprocess
+import sys
+import time
+import git
+import platform
+import re
+import ast
+import os
+import glob
+
+
+# globals
+args = None
+abidw = None
+
+
+
+def default_distrobranch():
+    """Compute the default distrobranch string for the current host.
+    This involves parsing /etc/os-release and uname.  (NIST CPE would
+    be another alternative, but there appears to be no standard location
+    on different distros, like Fedora's /etc/system-release-cpe.)
+
+    :returns: String like "fedora/39/x86_64", or None
+    """
+    osrelease = {}
+    with open('/etc/os-release', 'r', encoding='utf-8') as f:
+        r = re.compile(r'(?P<name>\w+)=(?P<value>.+)')
+        for line in f:
+            m = r.match(line)
+            if m:
+                try:
+                    value = ast.literal_eval(m.group("value")) # unquote "strings", parse numbers
+                except:
+                    value = m.group("value") # but some strings are already unquoted
+                osrelease[m.group('name')] = value
+
+    try:
+        return str(osrelease['ID'])+'/'+str(osrelease['VERSION_ID'])+'/'+platform.uname().machine
+    except:
+        return None
+
+
+def get_buildid(path: str) -> str:
+    """Invoke eu-readelf to fetch the buildid of the given binary.
+    Unfortunately this involves parsing the textual output via regexp.
+    Raise an exception if not found.
+
+    :param str path: filename
+    :return: lowercase hexadecimal buildid
+    :rtype: str
+    :raises:
+       RuntimeError: if the build-id line is not found in eu-readelf's output 
+    """
+    result = subprocess.run(["eu-readelf",
+                             "-n", # fetches all notes; -nSECTION is possible by recent
+                             path],
+                            capture_output=True, check=True)
+
+    r = re.compile(r'^\s+Build ID: ([0-9a-z]+)$')
+    for line in result.stdout.decode('utf-8').split('\n'):
+        m = r.match(line)
+        if m:
+            return m.group(1)
+
+    raise RuntimeError("Build ID not found in eu-readelf output")
+
+
+def get_solibs(path: str) -> list[str]:
+    """Invoke eu-readelf to fetch the list of dependent shared
+    libraries of the given binary.  Unfortunately this involves
+    parsing the textual output via regexp.  Raise an exception if not
+    found.
+
+    :param str path: filename
+    :return: list of SONAME strings
+    :rtype: List[str]
+    """
+    result = subprocess.run(["eu-readelf",
+                             "-d",
+                             path],
+                            capture_output=True, check=True)
+    solibs = []
+    r = re.compile(r'^\s+NEEDED\s+Shared library:\s\[(.*)\]$')
+    for line in result.stdout.decode('utf-8').split('\n'):
+        m = r.match(line)
+        if m:
+            solibs.append(m.group(1))
+    return solibs
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description='Check binary against abidb corpus and/or submit new data.',
+                                     formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    parser.add_argument('--loglevel',type=str,help='logging level',default='info')
+    parser.add_argument('--git',type=str,help='abidb git working tree',default='.')
+    parser.add_argument('--distrobranch',type=str,help='use given abidb distrobranch',default=default_distrobranch())
+    parser.add_argument('--submit',nargs='*',type=str,default=[],
+                        help='submit abidw of given binaries to abidb')
+    # --sysroot=PATH subtract this from SUBMIT paths
+    parser.add_argument('--check',type=str,nargs='*',default=[],
+                        help='check given binaries against abidb')
+    parser.add_argument('--ld-library-path',type=str,
+                        help='LD_LIBRARY_PATH to use for soname resolution during check',
+                        default='/lib:/lib64') # XXX: how to find appropriate default?
+
+    global args
+    args = parser.parse_args()
+
+    logging.basicConfig(level=args.loglevel.upper(),
+                        format="%(asctime)s:"+os.path.basename(__file__)+":%(levelname)s:%(message)s")
+    logging.captureWarnings(True)
+
+    # Open the git repo
+    abidb = git.Repo(args.git) #type: ignore[attr-defined]
+    logging.debug(f'opened git repo {args.git}')
+
+    # Check out the distrobranch, creating if necessary
+    if args.distrobranch in abidb.heads:
+        abidb.heads[args.distrobranch].checkout()
+        abidb.git.reset()
+        abidb.git.clean('-xdf') # clean of misc files
+    else:
+        abidb.git.checkout(args.distrobranch,orphan=True)
+        abidb.git.reset()        
+        abidb.git.clean('-xdf') # clean of misc files, can easily happen in the case of an orphan branch
+        abidb.git.commit(message="initial commit",allow_empty=True) # so index diff HEAD works
+    numfiles=len(abidb.git.ls_files().split())
+    logging.info(f'checked out distrobranch {args.distrobranch} files {numfiles}')
+    
+    # Submit
+    if len(args.submit) > 0:
+        for a in args.submit: # run in ThreadPoolExecutor!
+            try:
+                buildid = get_buildid(a)
+                gitpath = args.git + "/" + a + "/" + buildid + ".xml" # naming convention!
+                gitpath = os.path.realpath(gitpath)  # canonicalize foo//bar's away, absolutize relative paths
+
+                if os.path.exists(gitpath):
+                    # and not --forced
+                    logging.info(f'binary {a} abidb-path {gitpath} already-exists')
+                    continue
+                
+                result = subprocess.run(["abidw",
+                                         # option? "--load-all-types"
+                                         a],
+                                        capture_output=True, check=True)
+                gitdata = result.stdout
+                if len(result.stderr) > 0:
+                    logging.warning(f"abidw error: {a}\n{result.stderr}")
+
+                os.makedirs(os.path.dirname(gitpath), exist_ok=True)
+                with open(gitpath, 'wb') as f: # or we could bother decode/encode utf-8 but nah
+                    f.write(gitdata)
+
+                # or: don't use index-add/diff/commit, just working tree level ops, for better concurrency?
+                abidb.index.add([gitpath])
+
+                diff = abidb.index.diff("HEAD")
+                if len(diff) > 0:
+                    c = abidb.index.commit(f"abidb {a}") # customizable
+                    logging.info(f'binary {a} abidb-path {gitpath} abixml-length {len(gitdata)} commit {c.hexsha}')
+                else:
+                    logging.info(f'binary {a} abidb-path {gitpath} abixml-length {len(gitdata)} unmodified')
+                    
+            except Exception as e:
+                logging.exception(f"exception while handling {a}", e)
+                pass
+
+
+    if len(args.check) > 0:
+        for a in args.check: # run in ThreadPoolExecutor!
+            try:
+                logging.debug(f"checking {a}")
+                sonames = get_solibs(a)
+                if len(sonames) == 0:
+                    logging.info(f'binary {a} lists no sonames')
+                for s in sonames:
+                    logging.debug(f"against soname {s}")
+                    soname_impl = []
+                    for dir in args.ld_library_path.split(':'):
+                        candidate = dir + '/' + s
+                        gitpath = args.git + "/" + candidate
+                        gitpath = os.path.realpath(gitpath)  # canonicalize foo//bar's away, absolutize relative paths                        
+                        if os.path.isdir(gitpath): # have at least one abixml gadget underneath
+                            for abixml in glob.glob(gitpath + '/*.xml'):
+                                soname_impl.append(s)
+                                logging.debug(f"found {abixml}")
+                                result = subprocess.run(["abicompat",
+                                                         "--appd", "/dev/null", # operate even with debuginfod
+                                                         "--libd1", "/dev/null", # operate even with debuginfod
+                                                         # extra flags?
+                                                         a,
+                                                         abixml],
+                                                        capture_output=True, check=False)
+                                if (result.returncode != 0):
+                                    logging.warning(f"abicompat error: {a} vs. {abixml}:\n{result.stdout.decode('utf-8')}\n{result.stderr.decode('utf-8')}")
+                                logging.info(f"abicompat success: {a} vs. {abixml}")
+                    if len(soname_impl) == 0:
+                        logging.warning(f"no abi.xml found for {s} searching under {args.ld_library_path}")
+            except Exception as e:
+                logging.exception(f"exception while handling {a}", e)
+
+
+                
+if __name__ == '__main__':
+    main()

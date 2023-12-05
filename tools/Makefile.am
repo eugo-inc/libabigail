@@ -9,6 +9,8 @@ else
   noinst_SCRIPTS = fedabipkgdiff
 endif
 
+bin_SCRIPTS = abidb
+
 noinst_PROGRAMS = abisym abinilint
 LDADD = $(abs_top_builddir)/src/libabigail.la
 
