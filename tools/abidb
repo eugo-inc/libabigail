@@ -209,7 +209,8 @@ def main() -> None:
                                                         capture_output=True, check=False)
                                 if (result.returncode != 0):
                                     logging.warning(f"abicompat error: {a} vs. {abixml}:\n{result.stdout.decode('utf-8')}\n{result.stderr.decode('utf-8')}")
-                                logging.info(f"abicompat success: {a} vs. {abixml}")
+                                else:
+                                    logging.info(f"abicompat success: {a} vs. {abixml}")
                     if len(soname_impl) == 0:
                         logging.warning(f"no abi.xml found for {s} searching under {args.ld_library_path}")
             except Exception as e:
