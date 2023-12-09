@@ -12,6 +12,7 @@
 # allow iso images or rpms or debs for --submit
 # 32/64-bit-filter default ld-library-path
 # abidw -> -fvisibility filter!
+# metadata for buildid
 
 
 from __future__ import print_function
@@ -224,7 +225,7 @@ def main() -> None:
                                 abixml = blob.name
 
                                 # stream it out to a temp file to feed to abicompat later
-                                with tempfile.NamedTemporaryFile(suffix=".xml") as tmp:
+                                with tempfile.NamedTemporaryFile(suffix="."+abixml) as tmp:
                                     blob.stream_data(tmp)
                                 
                                     soname_impl.append(abixml)
@@ -236,11 +237,11 @@ def main() -> None:
                                                              tmp.name],
                                                             capture_output=True, check=False)
                                     if (result.returncode != 0):
-                                        logging.warning(f"abicompat error: {a} vs. {abixml}:\n" +
+                                        logging.warning(f"abicompat error: {a} vs. {candidate} {abixml}:\n" +
                                                         f"{result.stdout.decode('utf-8')}\n" +
                                                         f"{result.stderr.decode('utf-8')}")
                                     else:
-                                        logging.info(f"abicompat success: {a} vs. {abixml}")
+                                        logging.info(f"abicompat success: {a} vs. {candidate} {abixml}")
                                         
                     if len(soname_impl) == 0:
                         logging.warning(f"no abi.xml found for {s} searching under {args.ld_library_path}")
