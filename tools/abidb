@@ -7,6 +7,13 @@
 #
 # Author: Frank Ch. Eigler
 
+# tolerate DEBUGINFOD_VERBOSE*
+# parallelize submissions
+# allow iso images or rpms or debs for --submit
+# 32/64-bit-filter default ld-library-path
+# abidw -> -fvisibility filter!
+
+
 from __future__ import print_function
 
 import argparse
@@ -17,6 +24,7 @@ import sys
 import time
 import git
 import platform
+import tempfile
 import re
 import ast
 import os
@@ -129,21 +137,21 @@ def main() -> None:
     abidb = git.Repo(args.git) #type: ignore[attr-defined]
     logging.debug(f'opened git repo {args.git}')
 
-    # Check out the distrobranch, creating if necessary
-    if args.distrobranch in abidb.heads:
-        abidb.heads[args.distrobranch].checkout()
-        abidb.git.reset()
-        abidb.git.clean('-xdf') # clean of misc files
-    else:
-        abidb.git.checkout(args.distrobranch,orphan=True)
-        abidb.git.reset()        
-        abidb.git.clean('-xdf') # clean of misc files, can easily happen in the case of an orphan branch
-        abidb.git.commit(message="initial commit",allow_empty=True) # so index diff HEAD works
-    numfiles=len(abidb.git.ls_files().split())
-    logging.info(f'checked out distrobranch {args.distrobranch} files {numfiles}')
-    
     # Submit
     if len(args.submit) > 0:
+        # Check out the distrobranch, creating if necessary
+        if args.distrobranch in abidb.heads:
+            abidb.heads[args.distrobranch].checkout()
+            abidb.git.reset()
+            abidb.git.clean('-xdf') # clean of misc files
+        else:
+            abidb.git.checkout(args.distrobranch,orphan=True)
+            abidb.git.reset()        
+            abidb.git.clean('-xdf') # clean of misc files, can easily happen in the case of an orphan branch
+            abidb.git.commit(message="initial commit",allow_empty=True) # so index diff HEAD works
+        numfiles=len(abidb.git.ls_files().split())
+        logging.info(f'checked out distrobranch {args.distrobranch} files {numfiles}')
+        
         for a in args.submit: # run in ThreadPoolExecutor!
             try:
                 buildid = get_buildid(a)
@@ -183,6 +191,11 @@ def main() -> None:
 
 
     if len(args.check) > 0:
+        commit = abidb.heads[args.distrobranch].commit # may throw if distrobranch does not exist
+
+        commit_dirs = sorted([t.path for t in commit.tree.traverse() if t.type == 'tree'])
+        logging.info(f'examining distrobranch {args.distrobranch} dirs {len(commit_dirs)}')
+        
         for a in args.check: # run in ThreadPoolExecutor!
             try:
                 logging.debug(f"checking {a}")
@@ -192,25 +205,43 @@ def main() -> None:
                 for s in sonames:
                     logging.debug(f"against soname {s}")
                     soname_impl = []
+
                     for dir in args.ld_library_path.split(':'):
                         candidate = dir + '/' + s
-                        gitpath = args.git + "/" + candidate
-                        gitpath = os.path.realpath(gitpath)  # canonicalize foo//bar's away, absolutize relative paths                        
-                        if os.path.isdir(gitpath): # have at least one abixml gadget underneath
-                            for abixml in glob.glob(gitpath + '/*.xml'):
-                                soname_impl.append(s)
-                                logging.debug(f"found {abixml}")
-                                result = subprocess.run(["abicompat",
-                                                         "--appd", "/dev/null", # operate even with debuginfod
-                                                         "--libd1", "/dev/null", # operate even with debuginfod
-                                                         # extra flags?
-                                                         a,
-                                                         abixml],
-                                                        capture_output=True, check=False)
-                                if (result.returncode != 0):
-                                    logging.warning(f"abicompat error: {a} vs. {abixml}:\n{result.stdout.decode('utf-8')}\n{result.stderr.decode('utf-8')}")
-                                else:
-                                    logging.info(f"abicompat success: {a} vs. {abixml}")
+                        if candidate[0] == '/':
+                            candidate = candidate[1:] # strip leading /, as git stores relative names
+
+                        logging.debug(f"searching for {candidate}")
+                        if candidate in commit_dirs: # has at least such an object
+                            tree = commit.tree[candidate] # resolve path/path/libfoo.so.n path
+                            assert tree.type == "tree"
+
+                            for blob in tree:
+                                if blob.type != "blob":
+                                    continue
+                                if not blob.name.endswith(".xml"):
+                                    continue
+                                abixml = blob.name
+
+                                # stream it out to a temp file to feed to abicompat later
+                                with tempfile.NamedTemporaryFile(suffix=".xml") as tmp:
+                                    blob.stream_data(tmp)
+                                
+                                    soname_impl.append(abixml)
+                                    result = subprocess.run(["abicompat",
+                                                             "--appd", "/dev/null", # operate even with debuginfod
+                                                             "--libd1", "/dev/null", # operate even with debuginfod
+                                                             # extra flags?
+                                                             a,
+                                                             tmp.name],
+                                                            capture_output=True, check=False)
+                                    if (result.returncode != 0):
+                                        logging.warning(f"abicompat error: {a} vs. {abixml}:\n" +
+                                                        f"{result.stdout.decode('utf-8')}\n" +
+                                                        f"{result.stderr.decode('utf-8')}")
+                                    else:
+                                        logging.info(f"abicompat success: {a} vs. {abixml}")
+                                        
                     if len(soname_impl) == 0:
                         logging.warning(f"no abi.xml found for {s} searching under {args.ld_library_path}")
             except Exception as e:
