@@ -8,8 +8,9 @@
 # Author: Frank Ch. Eigler
 
 # tolerate DEBUGINFOD_VERBOSE*
+# option for abidw options such as >> --abidiff  << --outfile new.xml /lib64/foo.so.2
+# option for abicheck options
 # parallelize submissions
-# allow iso images or rpms or debs for --submit
 # 32/64-bit-filter default ld-library-path
 # abidw -> -fvisibility filter!
 # metadata for buildid
@@ -30,6 +31,7 @@ import re
 import ast
 import os
 import glob
+import libarchive
 
 
 # globals
@@ -78,7 +80,10 @@ def get_buildid(path: str) -> str:
     result = subprocess.run(["eu-readelf",
                              "-n", # fetches all notes; -nSECTION is possible by recent
                              path],
-                            capture_output=True, check=True)
+                            capture_output=True, check=False)
+    if (result.returncode != 0):
+        logging.error(f"eu-readelf error: {path}\n" +
+                      f"{result.stderr.decode('utf-8')}")
 
     r = re.compile(r'^\s+Build ID: ([0-9a-z]+)$')
     for line in result.stdout.decode('utf-8').split('\n'):
@@ -102,7 +107,11 @@ def get_solibs(path: str) -> list[str]:
     result = subprocess.run(["eu-readelf",
                              "-d",
                              path],
-                            capture_output=True, check=True)
+                            capture_output=True, check=False)
+    if (result.returncode != 0):
+        logging.error(f"eu-readelf error: {path}\n" +
+                      f"{result.stderr.decode('utf-8')}")
+
     solibs = []
     r = re.compile(r'^\s+NEEDED\s+Shared library:\s\[(.*)\]$')
     for line in result.stdout.decode('utf-8').split('\n'):
@@ -120,6 +129,10 @@ def main() -> None:
     parser.add_argument('--distrobranch',type=str,help='use given abidb distrobranch',default=default_distrobranch())
     parser.add_argument('--submit',nargs='*',type=str,default=[],
                         help='submit abidw of given binaries to abidb')
+    parser.add_argument('--archive','-Z',metavar='EXT=CMD',
+                        type=str,help='submit binaries from archives with given extension & decoder',
+                        default=[],action='append') # like debuginfod(8)
+    parser.add_argument('--filter',type=str,help='submit only binaries matching given wildcard',default=r'*')
     # --sysroot=PATH subtract this from SUBMIT paths
     parser.add_argument('--check',type=str,nargs='*',default=[],
                         help='check given binaries against abidb')
@@ -152,25 +165,94 @@ def main() -> None:
             abidb.git.commit(message="initial commit",allow_empty=True) # so index diff HEAD works
         numfiles=len(abidb.git.ls_files().split())
         logging.info(f'checked out distrobranch {args.distrobranch} files {numfiles}')
-        
-        for a in args.submit: # run in ThreadPoolExecutor!
+
+        ra = {}
+        for entry in args.archive: # parse / accumulate -Z EXT=CMD bits
+            extcmd = entry.split('=')
+            ext = extcmd[0]
+            if len(extcmd) == 1:
+                cmd = "cat" # default: pass through to libarchive
+            else:
+                cmd = "=".join(extcmd[1:]) # the rest of the command, filling other ='s back in
+            ra["."+ext] = cmd
+
+
+        def submit_file_generator(args):
+            """Generate a list of (archivename,logicalname,physicalname) tuples."""
+            for submit in args.submit:
+                ext=os.path.splitext(submit)[1] # e.g.,  ".rpm"
+                if (ext not in ra): # not an archive extension?
+                    yield ("", submit, submit) # must be a plain file
+                else: # an archive!
+                    cmd = ra[ext]
+                    if (cmd == "cat"): # short-circuit this
+                        with libarchive.file_reader(submit) as archive:
+                            for entry in archive:
+                                if entry.filetype != libarchive.entry.FileType.REGULAR_FILE:
+                                    continue
+                                # canonicalize the logical names to ordinary full paths
+                                canon_entry = entry.name
+                                if canon_entry.startswith("./"):
+                                    canon_entry = canon_entry[1:]
+                                if not canon_entry.startswith("/"):
+                                    canon_entry = "/" + canon_entry
+                                with tempfile.NamedTemporaryFile() as tmp: # extract to temp file
+                                    for block in entry.get_blocks():
+                                        tmp.write(block)
+                                    tmp.flush()
+                                    yield (submit, canon_entry, tmp.name)
+                                    tmp.close()
+                    else: # must run conversion script on archive first
+                        with tempfile.NamedTemporaryFile() as tmp:
+                            with open(submit,"r") as archive:
+                                result = subprocess.run(cmd, stdin=archive, stdout=tmp, stderr=subprocess.PIPE,
+                                                    shell=True, check=False)
+                                if (result.returncode != 0):
+                                    logging.error(f"archive conversion error: {submit} | {cmd}\n" +
+                                                  f"{result.stderr.decode('utf-8')}")
+                                else:
+                                    logging.debug(f"converted archive {submit} | {cmd} to {tmp.name}")
+                        
+                                with libarchive.file_reader(tmp.name) as archive:
+                                    for entry in archive:
+                                        if entry.filetype != libarchive.entry.FileType.REGULAR_FILE:
+                                            continue
+                                        # canonicalize the logical names to ordinary full paths
+                                        canon_entry = entry.name
+                                        if canon_entry.startswith("./"):
+                                            canon_entry = canon_entry[1:]
+                                        if not canon_entry.startswith("/"):
+                                            canon_entry = "/" + canon_entry
+                                        with tempfile.NamedTemporaryFile() as tmp2: # extract to temp file
+                                            for block in entry.get_blocks():
+                                                tmp2.write(block)
+                                            tmp2.flush()
+                                            yield (submit, canon_entry, tmp2.name)
+                                            tmp2.close()
+            
+        rf = re.compile(args.filter)
+        for (an,ln,pn) in submit_file_generator(args): # run in ThreadPoolExecutor?
+            logging.debug(f"considering archive {an} logical {ln} physical {pn}")
+            if (not rf.match(ln)):
+                logging.debug(f"filtered {an} {ln}")
+                continue
             try:
-                buildid = get_buildid(a)
-                gitpath = args.git + "/" + a + "/" + buildid + ".xml" # naming convention!
+                buildid = get_buildid(pn)
+                gitpath = args.git + "/" + ln + "/" + buildid + ".xml" # naming convention!
                 gitpath = os.path.realpath(gitpath)  # canonicalize foo//bar's away, absolutize relative paths
 
                 if os.path.exists(gitpath):
                     # and not --forced
-                    logging.info(f'binary {a} abidb-path {gitpath} already-exists')
+                    logging.info(f'binary {ln} abidb-path {gitpath} already-exists')
                     continue
-                
+
                 result = subprocess.run(["abidw",
                                          # option? "--load-all-types"
-                                         a],
+                                         pn],
                                         capture_output=True, check=True)
                 gitdata = result.stdout
                 if len(result.stderr) > 0:
-                    logging.warning(f"abidw error: {a}\n{result.stderr}")
+                    logging.warning(f"abidw error: {ln} {an} {pn}\n{result.stderr}")
 
                 os.makedirs(os.path.dirname(gitpath), exist_ok=True)
                 with open(gitpath, 'wb') as f: # or we could bother decode/encode utf-8 but nah
@@ -181,16 +263,19 @@ def main() -> None:
 
                 diff = abidb.index.diff("HEAD")
                 if len(diff) > 0:
-                    c = abidb.index.commit(f"abidb {a}") # customizable
-                    logging.info(f'binary {a} abidb-path {gitpath} abixml-length {len(gitdata)} commit {c.hexsha}')
+                    c = abidb.index.commit(f"abidb {ln} {an}") # customizable
+                    logging.info(f'binary {pn} {an} abidb-path {ln} abixml-length {len(gitdata)} commit {c.hexsha}')
                 else:
-                    logging.info(f'binary {a} abidb-path {gitpath} abixml-length {len(gitdata)} unmodified')
-                    
+                    logging.info(f'binary {pn} {an} abidb-path {ln} abixml-length {len(gitdata)} unmodified')
+
             except Exception as e:
-                logging.exception(f"exception while handling {a}", e)
+                logging.exception(f"exception while handling {ln} {an} {pn}", e)
                 pass
 
 
+ 
+                
+                    
     if len(args.check) > 0:
         commit = abidb.heads[args.distrobranch].commit # may throw if distrobranch does not exist
 
@@ -237,9 +322,9 @@ def main() -> None:
                                                              tmp.name],
                                                             capture_output=True, check=False)
                                     if (result.returncode != 0):
-                                        logging.warning(f"abicompat error: {a} vs. {candidate} {abixml}:\n" +
-                                                        f"{result.stdout.decode('utf-8')}\n" +
-                                                        f"{result.stderr.decode('utf-8')}")
+                                        logging.error(f"abicompat: {a} vs. {candidate} {abixml}:\n" +
+                                                      f"{result.stdout.decode('utf-8')}\n" +
+                                                      f"{result.stderr.decode('utf-8')}")
                                     else:
                                         logging.info(f"abicompat success: {a} vs. {candidate} {abixml}")
                                         
