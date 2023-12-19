@@ -36,7 +36,6 @@ import libarchive
 
 # globals
 args = None
-abidw = None
 
 
 
@@ -132,7 +131,8 @@ def main() -> None:
     parser.add_argument('--archive','-Z',metavar='EXT=CMD',
                         type=str,help='submit binaries from archives with given extension & decoder',
                         default=[],action='append') # like debuginfod(8)
-    parser.add_argument('--filter',type=str,help='submit only binaries matching given wildcard',default=r'*')
+    parser.add_argument('--sysroot',type=str,help='remove given sysroot prefix from submitted file names',default=None)
+    parser.add_argument('--filter',type=str,help='submit only binaries matching given wildcard',default=r'.*')
     # --sysroot=PATH subtract this from SUBMIT paths
     parser.add_argument('--check',type=str,nargs='*',default=[],
                         help='check given binaries against abidb')
@@ -182,7 +182,12 @@ def main() -> None:
             for submit in args.submit:
                 ext=os.path.splitext(submit)[1] # e.g.,  ".rpm"
                 if (ext not in ra): # not an archive extension?
-                    yield ("", submit, submit) # must be a plain file
+                    pn = submit
+                    if args.sysroot and submit.startswith(args.sysroot):
+                        ln = submit[len(args.sysroot):]
+                    else:
+                        ln = submit
+                    yield (None, ln, pn) # must be a plain file # XXX or ldconfig-created symlink, ugh
                 else: # an archive!
                     cmd = ra[ext]
                     if (cmd == "cat"): # short-circuit this
@@ -272,9 +277,6 @@ def main() -> None:
                 logging.exception(f"exception while handling {ln} {an} {pn}", e)
                 pass
 
-
- 
-                
                     
     if len(args.check) > 0:
         commit = abidb.heads[args.distrobranch].commit # may throw if distrobranch does not exist
