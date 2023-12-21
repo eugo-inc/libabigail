@@ -137,8 +137,8 @@ def main() -> None:
     parser.add_argument('--check',type=str,nargs='*',default=[],
                         help='check given binaries against abidb')
     parser.add_argument('--ld-library-path',type=str,
-                        help='LD_LIBRARY_PATH to use for soname resolution during check',
-                        default='/lib:/lib64') # XXX: how to find appropriate default?
+                        help='override LD_LIBRARY_PATH for soname resolution during check',
+                        default=None) # XXX: how to find appropriate default?
 
     global args
     args = parser.parse_args()
@@ -290,48 +290,66 @@ def main() -> None:
                 sonames = get_solibs(a)
                 if len(sonames) == 0:
                     logging.info(f'binary {a} lists no sonames')
-                for s in sonames:
-                    logging.debug(f"against soname {s}")
+                for soname in sonames:
+                    logging.debug(f"against soname {soname}")
                     soname_impl = []
 
-                    for dir in args.ld_library_path.split(':'):
-                        candidate = dir + '/' + s
-                        if candidate[0] == '/':
-                            candidate = candidate[1:] # strip leading /, as git stores relative names
-
-                        logging.debug(f"searching for {candidate}")
-                        if candidate in commit_dirs: # has at least such an object
-                            tree = commit.tree[candidate] # resolve path/path/libfoo.so.n path
-                            assert tree.type == "tree"
-
-                            for blob in tree:
-                                if blob.type != "blob":
-                                    continue
-                                if not blob.name.endswith(".xml"):
-                                    continue
-                                abixml = blob.name
-
-                                # stream it out to a temp file to feed to abicompat later
-                                with tempfile.NamedTemporaryFile(suffix="."+abixml) as tmp:
-                                    blob.stream_data(tmp)
+                    # Find the libsoname.so.* directories in abidb.
+                    soname_dirs = []
+                    for cd in commit_dirs:
+                        cdbd = os.path.basename(cd)
+                        if (cdbd == soname                   # exact match for ldconfig symlink
+                            or cdbd.startswith(soname+".")): # or match for versioned shared library
+                            soname_dirs.append(cd)
+                            
+                    # Order & filter them, in --ld-library-path mode
+                    filtered_soname_dirs = []
+                    if args.ld_library_path:
+                        for ldir in args.ld_library_path.split(":"): # search, in order, for a matching commit_dir
+                            ldir_unslashed = ldir[1:] if ldir.startswith("/") else ldir # git uses relative names
+                            for soname_dir in soname_dirs:
+                                if os.path.dirname(soname_dir) == ldir_unslashed: # found one - collect all!
+                                    filtered_soname_dirs.append (soname_dir)
+                            if len(filtered_soname_dirs) > 0: # skip any later ld-library-path entries
+                                break
+                    else:
+                        filtered_soname_dirs = soname_dirs
                                 
-                                    soname_impl.append(abixml)
-                                    result = subprocess.run(["abicompat",
-                                                             "--appd", "/dev/null", # operate even with debuginfod
-                                                             "--libd1", "/dev/null", # operate even with debuginfod
-                                                             # extra flags?
-                                                             a,
-                                                             tmp.name],
-                                                            capture_output=True, check=False)
-                                    if (result.returncode != 0):
-                                        logging.error(f"abicompat: {a} vs. {candidate} {abixml}:\n" +
-                                                      f"{result.stdout.decode('utf-8')}\n" +
-                                                      f"{result.stderr.decode('utf-8')}")
-                                    else:
-                                        logging.info(f"abicompat success: {a} vs. {candidate} {abixml}")
+                    logging.debug(f"searching for {soname} in {filtered_soname_dirs}")
+                    for candir in filtered_soname_dirs:
+                        tree = commit.tree[candir] # resolve path/path/libfoo.so.n path
+                        if tree.type != "tree":
+                            logging.warning(f"skipping {candir}, expected a tree instead of {tree.type}")
+                            continue
+
+                        for blob in tree:
+                            if blob.type != "blob":
+                                continue
+                            if not blob.name.endswith(".xml"):
+                                continue
+                            abixml = blob.name
+
+                            # stream it out to a temp file to feed to abicompat later
+                            with tempfile.NamedTemporaryFile(suffix="."+abixml) as tmp:
+                                blob.stream_data(tmp)
+
+                                soname_impl.append(abixml)
+                                result = subprocess.run(["abicompat",
+                                                         "--appd", "/dev/null", # operate even with debuginfod
+                                                         "--libd1", "/dev/null", # operate even with debuginfod
+                                                         # extra flags?
+                                                         a,
+                                                         tmp.name],
+                                                        capture_output=True, check=False)
+                                if (result.returncode != 0):
+                                    logging.error(f"abicompat: {a} vs. {candir} {abixml}:\n" +
+                                                  f"{result.stdout.decode('utf-8')}\n" +
+                                                  f"{result.stderr.decode('utf-8')}")
+                                else:
+                                    logging.info(f"abicompat success: {a} vs. {candir} {abixml}")
                                         
                     if len(soname_impl) == 0:
-                        logging.warning(f"no abi.xml found for {s} searching under {args.ld_library_path}")
+                        logging.warning(f"no abi.xml found for {soname}")
             except Exception as e:
                 logging.exception(f"exception while handling {a}", e)
 
