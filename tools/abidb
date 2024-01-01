@@ -268,7 +268,7 @@ def main() -> None:
 
                 diff = abidb.index.diff("HEAD")
                 if len(diff) > 0:
-                    c = abidb.index.commit(f"abidb {ln} {an}") # customizable
+                    c = abidb.index.commit(f"abidb {ln} {os.path.basename(an)}") # customizable
                     logging.info(f'binary {pn} {an} abidb-path {ln} abixml-length {len(gitdata)} commit {c.hexsha}')
                 else:
                     logging.info(f'binary {pn} {an} abidb-path {ln} abixml-length {len(gitdata)} unmodified')
