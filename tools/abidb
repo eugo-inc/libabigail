@@ -190,7 +190,7 @@ def main() -> None:
             abidb.git.reset()
             abidb.git.clean('-xdf') # clean of misc files
         else:
-            abidb.git.checkout(args.distrobranch,orphan=True,force=True)
+            abidb.git.checkout(args.distrobranch,orphan=True)
             abidb.git.reset()        
             abidb.git.clean('-xdf') # clean of misc files, can easily happen in the case of an orphan branch
             abidb.git.commit(message="initial commit",allow_empty=True) # so index diff HEAD works
@@ -282,7 +282,7 @@ def main() -> None:
 
                 if os.path.exists(gitpath):
                     # and not --forced
-                    logging.info(f'binary {ln_soname} abidb-path {gitpath} already-exists')
+                    logging.debug(f'binary {ln_soname} abidb-path {gitpath} already-exists')
                     continue
 
                 result = subprocess.run(["abidw",
