@@ -86,6 +86,7 @@ def get_buildid(path: str) -> str:
     if (result.returncode != 0):
         logging.error(f"eu-readelf error: {path}\n" +
                       f"{result.stderr.decode('utf-8')}")
+        raise Exception(f"eu-readelf failure {result.returncode}")
 
     r = re.compile(r'^\s+Build ID: ([0-9a-z]+)$')
     for line in result.stdout.decode('utf-8').split('\n'):
@@ -288,7 +289,13 @@ def main() -> None:
                 result = subprocess.run(["abidw",
                                          # option? "--load-all-types"
                                          pn],
-                                        capture_output=True, check=True)
+                                        capture_output=True, check=False)
+                if (result.returncode != 0):
+                    logging.error(f"abidw error: {pn}:\n" +
+                                  f"{result.stdout.decode('utf-8')}\n" +
+                                  f"{result.stderr.decode('utf-8')}")
+                    raise Exception(f"abidw failure {result.returncode}")
+                
                 gitdata = result.stdout
                 if len(result.stderr) > 0:
                     logging.warning(f"abidw error: {ln_soname} {an} {pn}\n{result.stderr}")
@@ -309,9 +316,8 @@ def main() -> None:
                     logging.info(f'binary {pn} {an} abidb-path {ln_soname} abixml-length {len(gitdata)} unmodified')
 
             except Exception as e:
-                logging.exception(f"exception while handling {ln_soname} {an} {pn}", e)
-                pass
-
+                logging.error(f"exception while handling {ln_soname} {an} {pn}")
+                # logging.exception(e)
                     
     if len(args.check) > 0:
         commit = abidb.heads[args.distrobranch].commit # may throw if distrobranch does not exist
@@ -380,14 +386,15 @@ def main() -> None:
                                     logging.error(f"abicompat: {a} vs. {candir} {abixml}:\n" +
                                                   f"{result.stdout.decode('utf-8')}\n" +
                                                   f"{result.stderr.decode('utf-8')}")
+                                    raise Exception(f"abicompat failure {result.returncode}")
                                 else:
                                     logging.info(f"abicompat success: {a} vs. {candir} {abixml}")
                                         
                     if len(soname_impl) == 0:
                         logging.warning(f"no abi.xml found for {soname}")
             except Exception as e:
-                logging.exception(f"exception while handling {a}", e)
-
+                logging.error(f"exception while handling {a}")
+                # logging.exception(e)
 
                 
 if __name__ == '__main__':
