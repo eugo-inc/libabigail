@@ -12,11 +12,9 @@
 # option for abidw options such as >> --abidiff  << --outfile new.xml /lib64/foo.so.2
 # option for abicheck options
 # accumulate unresolved symbols
-# summarize results (fail -> rc)
 # parallelize submissions natively - or tolerate xargs -P abidb --submit
 # 32/64-bit-filter check libraries
 # abidw -> -fvisibility filter!
-# metadata for buildid
 
 
 from __future__ import print_function
@@ -79,9 +77,11 @@ def get_buildid(path: str) -> str:
     :raises:
        RuntimeError: if the build-id line is not found in eu-readelf's output 
     """
-    result = subprocess.run(["eu-readelf",
+    cmdline = ["eu-readelf",
                              "-n", # fetches all notes; -nSECTION is possible by recent
-                             path],
+                             path]
+    logging.debug(f"running {cmdline}")    
+    result = subprocess.run(cmdline,
                             capture_output=True, check=False)
     if (result.returncode != 0):
         logging.error(f"eu-readelf error: {path}\n" +
@@ -108,9 +108,11 @@ def get_soname(path: str) -> str:
     :raises:
        RuntimeError: if the soname line is not found in eu-readelf's output 
     """
-    result = subprocess.run(["eu-readelf",
+    cmdline = ["eu-readelf",
                              "-d",
-                             path],
+                             path]
+    logging.debug(f"running {cmdline}")
+    result = subprocess.run(cmdline,
                             capture_output=True, check=False)
     if (result.returncode != 0):
         logging.error(f"eu-readelf error: {path}\n" +
@@ -135,9 +137,11 @@ def get_solibs(path: str) -> list[str]:
     :return: list of SONAME strings
     :rtype: List[str]
     """
-    result = subprocess.run(["eu-readelf",
-                             "-d",
-                             path],
+    cmdline =["eu-readelf",
+              "-d",
+              path]
+    logging.debug(f"running {cmdline}")    
+    result = subprocess.run(cmdline,
                             capture_output=True, check=False)
     if (result.returncode != 0):
         logging.error(f"eu-readelf error: {path}\n" +
@@ -152,7 +156,7 @@ def get_solibs(path: str) -> list[str]:
     return solibs
 
 
-def main() -> None:
+def main() -> list[str]:
     parser = argparse.ArgumentParser(description='Check binary against abidb corpus and/or submit new data.',
                                      formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     parser.add_argument('--loglevel',type=str,help='logging level',default='info')
@@ -180,9 +184,12 @@ def main() -> None:
     logging.captureWarnings(True)
 
     # Open the git repo
+    args.git = os.path.realpath(args.git) # canonicalize
     abidb = git.Repo(args.git) #type: ignore[attr-defined]
     logging.debug(f'opened git repo {args.git}')
 
+    failures = []
+    
     # Submit
     if len(args.submit) > 0:
         # Check out the distrobranch, creating if necessary
@@ -242,6 +249,7 @@ def main() -> None:
                     else: # must run conversion script on archive first
                         with tempfile.NamedTemporaryFile() as tmp:
                             with open(submit,"r") as archive:
+                                logging.debug(f"running {cmd}")                                
                                 result = subprocess.run(cmd, stdin=archive, stdout=tmp, stderr=subprocess.PIPE,
                                                     shell=True, check=False)
                                 if (result.returncode != 0):
@@ -286,9 +294,11 @@ def main() -> None:
                     logging.debug(f'binary {ln_soname} abidb-path {gitpath} already-exists')
                     continue
 
-                result = subprocess.run(["abidw",
-                                         # option? "--load-all-types"
-                                         pn],
+                cmdline = ["abidw",
+                           # option? "--load-all-types"
+                           pn]
+                logging.debug(f"running {cmdline}")                
+                result = subprocess.run(cmdline,
                                         capture_output=True, check=False)
                 if (result.returncode != 0):
                     logging.error(f"abidw error: {pn}:\n" +
@@ -316,8 +326,8 @@ def main() -> None:
                     logging.info(f'binary {pn} {an} abidb-path {ln_soname} abixml-length {len(gitdata)} unmodified')
 
             except Exception as e:
-                logging.error(f"exception while handling {ln_soname} {an} {pn}")
-                # logging.exception(e)
+                failures.append(f"submitting soname {ln_soname} archive {an} file {pn}")
+                logging.exception(e)
                     
     if len(args.check) > 0:
         commit = abidb.heads[args.distrobranch].commit # may throw if distrobranch does not exist
@@ -375,12 +385,14 @@ def main() -> None:
                                 blob.stream_data(tmp)
 
                                 soname_impl.append(abixml)
-                                result = subprocess.run(["abicompat",
+                                cmdline = ["abicompat",
                                                          "--appd", "/dev/null", # operate even with debuginfod
                                                          "--libd1", "/dev/null", # operate even with debuginfod
                                                          # extra flags?
                                                          a,
-                                                         tmp.name],
+                                                         tmp.name]
+                                logging.debug(f"running {cmdline}")
+                                result = subprocess.run(cmdline,
                                                         capture_output=True, check=False)
                                 if (result.returncode != 0):
                                     logging.error(f"abicompat: {a} vs. {candir} {abixml}:\n" +
@@ -393,9 +405,20 @@ def main() -> None:
                     if len(soname_impl) == 0:
                         logging.warning(f"no abi.xml found for {soname}")
             except Exception as e:
-                logging.error(f"exception while handling {a}")
+                failures.append(f"checking {a}")
                 # logging.exception(e)
+                
+    return failures
 
                 
 if __name__ == '__main__':
-    main()
+    failures = main()
+    if len(failures) == 0:
+        exit(0)
+    else:
+        logging.error(f"{len(failures)} errors")
+        for f in failures:
+            logging.debug(f)
+
+exit(1)
+        
