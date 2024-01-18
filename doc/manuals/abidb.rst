@@ -3,7 +3,7 @@
 abidb
 ======
 
-abidb does things
+abidb manages a git repository of abi xml artifacts to compare abidiff
 
 .. _abidb_invocation_label:
 
@@ -12,7 +12,7 @@ Invocation
 
 ::
 
-  abidb [options] 
+  abidb [options] [--submit PATH1 PATH2 ...] [--check PATH1 PATH2 ...]
 
 Options
 =======
@@ -21,9 +21,10 @@ Options
 
     Display a short help about the command and exit.
 
-  * ``--version | -v``
+  * ``
 
-    Display the version of the program and exit.
+Submission
+
 
     
 
