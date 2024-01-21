@@ -78,8 +78,8 @@ def get_buildid(path: str) -> str:
        RuntimeError: if the build-id line is not found in eu-readelf's output 
     """
     cmdline = ["eu-readelf",
-                             "-n", # fetches all notes; -nSECTION is possible by recent
-                             path]
+               "-n", # fetches all notes; -nSECTION is possible by recent
+               path]
     logging.debug(f"running {cmdline}")    
     result = subprocess.run(cmdline,
                             capture_output=True, check=False)
@@ -94,7 +94,7 @@ def get_buildid(path: str) -> str:
         if m:
             return m.group(1)
 
-    raise RuntimeError("Build ID not found in eu-readelf output")
+    raise RuntimeError(f"Build ID not found in eu-readelf {path} output")
 
 
 def get_soname(path: str) -> str:
@@ -109,8 +109,8 @@ def get_soname(path: str) -> str:
        RuntimeError: if the soname line is not found in eu-readelf's output 
     """
     cmdline = ["eu-readelf",
-                             "-d",
-                             path]
+               "-d",
+               path]
     logging.debug(f"running {cmdline}")
     result = subprocess.run(cmdline,
                             capture_output=True, check=False)
@@ -124,7 +124,7 @@ def get_soname(path: str) -> str:
         if m:
             return m.group(1)
 
-    raise RuntimeError("SONAME not found in eu-readelf output")
+    raise RuntimeError(f"SONAME not found in eu-readelf {path} output")
 
 
 def get_solibs(path: str) -> list[str]:
@@ -183,6 +183,12 @@ def main() -> list[str]:
                         format="%(asctime)s:"+os.path.basename(__file__)+":%(levelname)s:%(message)s")
     logging.captureWarnings(True)
 
+    if len(args.submit) + len(args.check) == 0:
+        logging.error("need --check or --submit")
+        parser.print_usage()
+        exit(1)
+    
+    
     # Open the git repo
     args.git = os.path.realpath(args.git) # canonicalize
     abidb = git.Repo(args.git) #type: ignore[attr-defined]
@@ -282,6 +288,7 @@ def main() -> list[str]:
                 logging.debug(f"filtered {an} {ln}")
                 continue
             try:
+                ln_soname = os.path.basename(ln) # preliminary guess, for exception
                 buildid = get_buildid(pn)
                 soname = get_soname(pn)
                 # map /path/to/libfoo.so.N.M.P.Q to /path/to/SONAME
@@ -386,11 +393,11 @@ def main() -> list[str]:
 
                                 soname_impl.append(abixml)
                                 cmdline = ["abicompat",
-                                                         "--appd", "/dev/null", # operate even with debuginfod
-                                                         "--libd1", "/dev/null", # operate even with debuginfod
-                                                         # extra flags?
-                                                         a,
-                                                         tmp.name]
+                                           "--appd", "/dev/null", # operate even with debuginfod
+                                           "--libd1", "/dev/null", # operate even with debuginfod
+                                           # extra flags?
+                                           a,
+                                           tmp.name]
                                 logging.debug(f"running {cmdline}")
                                 result = subprocess.run(cmdline,
                                                         capture_output=True, check=False)
