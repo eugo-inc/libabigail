@@ -66,7 +66,7 @@ def default_distrobranch():
         return None
 
 
-def get_buildid(path: str) -> str:
+def get_buildid(path: str, desc: str) -> str:
     """Invoke eu-readelf to fetch the buildid of the given binary.
     Unfortunately this involves parsing the textual output via regexp.
     Raise an exception if not found.
@@ -86,7 +86,7 @@ def get_buildid(path: str) -> str:
     if (result.returncode != 0):
         logging.error(f"eu-readelf error: {path}\n" +
                       f"{result.stderr.decode('utf-8')}")
-        raise Exception(f"eu-readelf failure {result.returncode}")
+        raise RuntimeError(f"eu-readelf failure {result.returncode} {path} {desc}")
 
     r = re.compile(r'^\s+Build ID: ([0-9a-z]+)$')
     for line in result.stdout.decode('utf-8').split('\n'):
@@ -94,10 +94,10 @@ def get_buildid(path: str) -> str:
         if m:
             return m.group(1)
 
-    raise RuntimeError(f"Build ID not found in eu-readelf {path} output")
+    raise RuntimeError(f"Build ID not found in eu-readelf {path} {desc} output")
 
 
-def get_soname(path: str) -> str:
+def get_soname(path: str, desc: str) -> str:
     """Invoke eu-readelf to fetch the soname of the given shared library.
     Unfortunately this involves parsing the textual output via regexp.
     Raise an exception if not found.
@@ -124,7 +124,7 @@ def get_soname(path: str) -> str:
         if m:
             return m.group(1)
 
-    raise RuntimeError(f"SONAME not found in eu-readelf {path} output")
+    raise RuntimeError(f"SONAME not found in eu-readelf {path} {desc} output")
 
 
 def get_solibs(path: str) -> list[str]:
@@ -162,6 +162,7 @@ def main() -> list[str]:
     parser.add_argument('--loglevel',type=str,help='logging level',default='info')
     parser.add_argument('--git',type=str,help='abidb git working tree',default='.')
     parser.add_argument('--distrobranch',type=str,help='use given abidb distrobranch',default=default_distrobranch())
+    parser.add_argument('--timeout',type=int,help='limit abidw/abicompat runtime (seconds)',default=0)
     parser.add_argument('--submit',nargs='*',type=str,default=[],
                         help='submit abidw of given binaries to abidb')
     parser.add_argument('--archive','-Z',metavar='EXT=CMD',
@@ -289,8 +290,8 @@ def main() -> list[str]:
                 continue
             try:
                 ln_soname = os.path.basename(ln) # preliminary guess, for exception
-                buildid = get_buildid(pn)
-                soname = get_soname(pn)
+                buildid = get_buildid(pn, f"{an} {ln}")
+                soname = get_soname(pn, f"{an} {ln}")
                 # map /path/to/libfoo.so.N.M.P.Q to /path/to/SONAME
                 ln_soname = os.path.dirname(ln) + "/" + soname
                 gitpath = args.git + "/" + ln_soname + "/" + buildid + ".xml" # naming convention!
@@ -301,7 +302,7 @@ def main() -> list[str]:
                     logging.debug(f'binary {ln_soname} abidb-path {gitpath} already-exists')
                     continue
 
-                cmdline = ["abidw",
+                cmdline = ["timeout", str(args.timeout), "abidw",
                            # option? "--load-all-types"
                            pn]
                 logging.debug(f"running {cmdline}")                
@@ -311,7 +312,7 @@ def main() -> list[str]:
                     logging.error(f"abidw error: {pn}:\n" +
                                   f"{result.stdout.decode('utf-8')}\n" +
                                   f"{result.stderr.decode('utf-8')}")
-                    raise Exception(f"abidw failure {result.returncode}")
+                    raise RuntimeError(f"abidw failure {result.returncode} {an} {ln} {pn}")        
                 
                 gitdata = result.stdout
                 if len(result.stderr) > 0:
@@ -392,7 +393,7 @@ def main() -> list[str]:
                                 blob.stream_data(tmp)
 
                                 soname_impl.append(abixml)
-                                cmdline = ["abicompat",
+                                cmdline = ["timeout", str(args.timeout), "abicompat",
                                            "--appd", "/dev/null", # operate even with debuginfod
                                            "--libd1", "/dev/null", # operate even with debuginfod
                                            # extra flags?
@@ -405,7 +406,7 @@ def main() -> list[str]:
                                     logging.error(f"abicompat: {a} vs. {candir} {abixml}:\n" +
                                                   f"{result.stdout.decode('utf-8')}\n" +
                                                   f"{result.stderr.decode('utf-8')}")
-                                    raise Exception(f"abicompat failure {result.returncode}")
+                                    raise RuntimeError(f"abicompat failure {result.returncode} {a} {candir} {abixml}")
                                 else:
                                     logging.info(f"abicompat success: {a} vs. {candir} {abixml}")
                                         
