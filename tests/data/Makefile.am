@@ -2571,4 +2571,7 @@ test-symtab/kernel-5.6/single_variable_gpl.c \
 test-symtab/kernel-5.6/single_variable_gpl.ko \
 test-symtab/kernel-modversions/Makefile \
 test-symtab/kernel-modversions/one_of_each.c \
-test-symtab/kernel-modversions/one_of_each.ko
+test-symtab/kernel-modversions/one_of_each.ko \
+abidb2client.c \
+abidb2so.c \
+abidb2soBAD.c

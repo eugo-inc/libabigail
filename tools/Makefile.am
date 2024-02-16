@@ -3,13 +3,21 @@ h=$(abs_srcdir)
 
 bin_PROGRAMS = abidiff abilint abidw abicompat abipkgdiff kmidiff
 
+noinst_SCRIPTS=
+bin_SCRIPTS=
+dist_bin_SCRIPTS=
+
 if ENABLE_FEDABIPKGDIFF
-  dist_bin_SCRIPTS = fedabipkgdiff
+  dist_bin_SCRIPTS += fedabipkgdiff
 else
-  noinst_SCRIPTS = fedabipkgdiff
+  noinst_SCRIPTS += fedabipkgdiff
 endif
 
-bin_SCRIPTS = abidb
+if ENABLE_ABIDB
+  dist_bin_SCRIPTS += abidb
+else
+  noinst_SCRIPTS += abidb
+endif
 
 noinst_PROGRAMS = abisym abinilint
 LDADD = $(abs_top_builddir)/src/libabigail.la

@@ -391,6 +391,7 @@ def main() -> list[str]:
                             # stream it out to a temp file to feed to abicompat later
                             with tempfile.NamedTemporaryFile(suffix="."+abixml) as tmp:
                                 blob.stream_data(tmp)
+                                tmp.flush()
 
                                 soname_impl.append(abixml)
                                 cmdline = ["timeout", str(args.timeout), "abicompat",
