@@ -540,32 +540,33 @@ perform_compat_check_in_weak_mode(options& opts,
   // variables which are undefined in app_corpus.
 
   {
-    function_type_sptr lib_fn_type, app_fn_type;
     vector<fn_change> fn_changes;
-    for (corpus::functions::const_iterator i =
-	   lib_corpus->get_functions().begin();
-	 i != lib_corpus->get_functions().end();
-	 ++i)
+    // Let's compare the functions expected by the application ...
+    for (auto expected_fn : app_corpus->get_sorted_undefined_functions())
       {
-	// lib_fn_type contains the type of a function that is defined
-	// in lib_corpus.
-	lib_fn_type = (*i)->get_type();
-	ABG_ASSERT(lib_fn_type);
-
-	// app_fn_type contains the the "version" of lib_fn_type that
-	// is expected by app_corpus.
-	app_fn_type = lookup_or_synthesize_fn_type(lib_fn_type, *app_corpus);
-
-	// Now lets compare the type expected by app_corpus against
-	// the type actually provided by lib_fn_type.
-	function_type_diff_sptr fn_type_diff;
-	if (app_fn_type)
-	  fn_type_diff = compute_diff(app_fn_type, lib_fn_type, ctxt);
-
-	// If the two types of functions are different, then let's
-	// store their difference in the "fn_changes" vector.
-	if (fn_type_diff && fn_type_diff->to_be_reported())
-	  fn_changes.push_back(fn_change(*i, fn_type_diff));
+	interned_string fn_id = expected_fn->get_id();
+	// ... against the functions exported by the library!
+	const std::unordered_set<function_decl*> *exported_fns =
+	  lib_corpus->lookup_functions(fn_id);
+	if (exported_fns)
+	  {
+	    for (auto exported_fn : *exported_fns)
+	      {
+		// OK here is where we compare the function expected
+		// by the application against the function exported by
+		// the library.
+		function_type_diff_sptr fn_type_diff =
+		  compute_diff(expected_fn->get_type(),
+			       exported_fn->get_type(),
+			       ctxt);
+		if (fn_type_diff && fn_type_diff->to_be_reported())
+		  // So there is a type change between the function
+		  // expected by the application and the function
+		  // exported by the library.  Let's record that
+		  // change so that we can report about it later.
+		  fn_changes.push_back(fn_change(expected_fn, fn_type_diff));
+	      }
+	  }
       }
 
     string lib1_path = opts.lib1_path, app_path = opts.app_path;
@@ -606,20 +607,32 @@ perform_compat_check_in_weak_mode(options& opts,
 
     type_base_sptr lib_var_type, app_var_type;
     vector<var_change> var_changes;
-    for (corpus::variables::const_iterator i =
-	   lib_corpus->get_variables().begin();
-	 i != lib_corpus->get_variables().end();
-	 ++i)
+
+    // Let's compare the variables expected by the application ...
+    for (auto expected_var : app_corpus->get_sorted_undefined_variables())
       {
-	lib_var_type = (*i)->get_type();
-	ABG_ASSERT(lib_var_type);
-	app_var_type = lookup_type(lib_var_type, *app_corpus);
-	diff_sptr type_diff;
-	if (app_var_type)
-	  type_diff = compute_diff(app_var_type, lib_var_type, ctxt);
-	if (type_diff && type_diff->to_be_reported())
-	  var_changes.push_back(var_change(*i, type_diff));
+	interned_string var_id = expected_var->get_id();
+	// ... against the variables exported by the library!
+	const var_decl* exported_var = lib_corpus->lookup_variable(var_id);
+	if (exported_var)
+	  {
+	    // OK here is where we compare the variable expected by
+	    // the application against the variable exported by the
+	    // library.
+	    diff_sptr type_diff =
+	      compute_diff(expected_var->get_type(),
+			   exported_var->get_type(),
+			   ctxt);
+	    if (type_diff && type_diff->to_be_reported())
+	      // So there is a type change between the variable
+	      // expected by the application and the variable
+	      // exported by the library.  Let's record that
+	      // change so that we can report about it later.
+	      var_changes.push_back(var_change(expected_var,
+					       type_diff));
+	  }
       }
+
     if (!var_changes.empty())
       {
 	cout << "variables defined in library "
@@ -688,6 +701,7 @@ read_corpus(options			opts,
 					    /*load_all_types=*/opts.weak_mode,
 					    status);
 	ABG_ASSERT(rdr);
+	rdr->options().load_undefined_interfaces = true;
 	retval = rdr->read_corpus(status);
       }
       break;

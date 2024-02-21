@@ -133,7 +133,7 @@ InOutSpec in_out_specs[] =
     "output/test-abicompat/test5-fn-changed-report-1.txt",
   },
   {
-    "data/test-abicompat/test6-var-changed-app",
+    "data/test-abicompat/libtest6-undefined-var.so",
     "data/test-abicompat/libtest6-var-changed-libapp-v1.so",
     "",
     "",
@@ -142,7 +142,7 @@ InOutSpec in_out_specs[] =
     "output/test-abicompat/test6-var-changed-report-0.txt",
   },
   { // Previous test, but emitting loc info.
-    "data/test-abicompat/test6-var-changed-app",
+    "data/test-abicompat/libtest6-undefined-var.so",
     "data/test-abicompat/libtest6-var-changed-libapp-v1.so",
     "",
     "",
