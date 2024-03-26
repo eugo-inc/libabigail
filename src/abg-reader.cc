@@ -21,10 +21,12 @@
 #include <memory>
 #include <sstream>
 #include <unordered_map>
+#include <algorithm>
 
 #include "abg-suppression-priv.h"
 
 #include "abg-internal.h"
+#include "abg-ir-priv.h"
 #include "abg-symtab-reader.h"
 #include "abg-ir-priv.h"
 
@@ -969,15 +971,14 @@ public:
   }
 #endif
 
-  /// Test if a type should be canonicalized early.  If so,
-  /// canonicalize it right away.  Otherwise, schedule it for late
-  /// canonicalizing; that is, schedule it so that it's going to be
-  /// canonicalized when the translation unit is fully read.
+  /// Test if a type should be canonicalized early.  If so, schedule
+  /// it for late canonicalizing; that is, schedule it so that it's
+  /// going to be canonicalized when the translation unit is fully
+  /// read.
   ///
   /// @param t the type to consider for canonicalizing.
   void
-  maybe_canonicalize_type(type_base_sptr t,
-			  bool force_delay = false)
+  maybe_canonicalize_type(type_base_sptr t)
   {
     if (!t)
       return;
@@ -985,51 +986,7 @@ public:
     if (t->get_canonical_type())
       return;
 
-    // If this class has some non-canonicalized sub type, then wait
-    // for the when we've read all the translation unit to
-    // canonicalize all of its non-canonicalized sub types and then we
-    // can canonicalize this one.
-    //
-    // Also, if this is a declaration-only class, wait for the end of
-    // the translation unit reading so that we have its definition and
-    // then we'll use that for canonicalizing it.
-    if (!force_delay
-	&& !type_has_non_canonicalized_subtype(t)
-	&& !is_class_type(t)
-	&& !is_union_type(t)
-	// Below are types that *must* be canonicalized only after
-	// they are added to their context; but then this function
-	// might be called to early, before they are actually added to
-	// their context.
-	//
-	// TODO: make sure this function is called after types are
-	// added to their context, so that we can try to
-	// early-canonicalize some of these types, reducing the size
-	// of the set of types to put on the side, waiting for being
-	// canonicalized.
-	&& !is_method_type(t)
-	&& !is_reference_type(t)
-	&& !is_pointer_type(t)
-	&& !is_array_type(t)
-	&& !is_qualified_type(t)
-	&& !is_typedef(t)
-	&& !is_enum_type(t)
-	&& !is_function_type(t))
-      {
-	canonicalize(t);
-#ifdef WITH_DEBUG_SELF_COMPARISON
-	maybe_check_abixml_canonical_type_stability(t);
-#endif
-      }
-    else
-      {
-	// We do not want to try to canonicalize a class type that
-	// hasn't been properly added to its context.
-	if (class_decl_sptr c = is_class_type(t))
-	  ABG_ASSERT(c->get_scope());
-
-	schedule_type_for_late_canonicalizing(t);
-      }
+    schedule_type_for_late_canonicalizing(t);
   }
 
   /// Schedule a type for being canonicalized after the current
@@ -1046,10 +1003,27 @@ public:
   void
   perform_late_type_canonicalizing()
   {
-    canonicalize_types(m_types_to_canonicalize.begin(),
-		       m_types_to_canonicalize.end(),
-		       [](const vector<type_base_sptr>::const_iterator& i)
-		       {return *i;});
+    tools_utils::timer cn_timer;
+    if (do_log())
+      {
+	std::cerr << "ABIXML Reader is going to canonicalize types";
+	corpus_sptr c = corpus();
+	if (c)
+	  std::cerr << " of corpus " << corpus()->get_path() << "\n";
+	cn_timer.start();
+      }
+
+
+    sort_and_canonicalize_types(m_types_to_canonicalize.begin(),
+				m_types_to_canonicalize.end(),
+				[](const vector<type_base_sptr>::const_iterator& i)
+				{return *i;});
+
+    if (do_log())
+      {
+	cn_timer.stop();
+	std::cerr << "canonicalized all types in: " << cn_timer << "\n";
+      }
   }
 
   /// Test whether if a given function suppression matches a function
@@ -1392,7 +1366,10 @@ static bool	read_elf_symbol_type(xmlNodePtr, elf_symbol::type&);
 static bool	read_elf_symbol_binding(xmlNodePtr, elf_symbol::binding&);
 static bool	read_elf_symbol_visibility(xmlNodePtr,
 					   elf_symbol::visibility&);
-
+static bool	read_type_hash_and_cti(xmlNodePtr, uint64_t& hash,
+				       uint64_t& cti);
+static void	read_hash_and_stash(const xmlNodePtr,
+				    const type_or_decl_base_sptr&);
 static namespace_decl_sptr
 build_namespace_decl(reader&, const xmlNodePtr, bool);
 
@@ -1688,7 +1665,7 @@ reader::build_or_get_type_decl(const string& id, bool add_decl_to_scope)
       if (add_decl_to_scope)
 	pop_scope_or_abort(scope);
 
-      maybe_canonicalize_type(t, !add_decl_to_scope);
+      maybe_canonicalize_type(t);
     }
   return t;
 }
@@ -3076,6 +3053,68 @@ read_type_id_string(xmlNodePtr node, string& type_id)
   return false;
 }
 
+/// Read the hash value and a the CTI from a (type) node.
+///
+/// The value of the 'hash' property has the form:
+/// '<hash-value-in-hexa>#cti-in-decimal'.
+///
+/// @param node the XML node to read the hash value from.
+///
+/// @param hash output parameter.  This is set to the hash value read
+/// from the XML node @p node iff the function returns true.
+///
+/// @param cti output parameter.  This is set to the value of the CTI
+/// read from the CTI part of the value of the 'hash' property.
+///
+/// @return true iff the function read a hash value and set it into
+/// the @p hash output parameter.
+static bool
+read_type_hash_and_cti(xmlNodePtr node, uint64_t& hash, uint64_t& cti)
+{
+  if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "hash"))
+    {
+      string str = CHAR_STR(s);
+      vector<string> parts;
+      tools_utils::split_string(str, "#", parts);
+      if (!parts.empty() && !parts.front().empty())
+	{
+	  hash = strtoull(parts[0].c_str(), 0, 16);
+	  if (parts.size() > 1)
+	    cti = atoll(parts[1].c_str());
+	  return true;
+	}
+    }
+  return false;
+}
+
+/// Read the hash value from an XML node and set it onto an IR node.
+///
+/// @param node the XML node to read the hash value from.
+///
+/// @param ir_node output parameter.  The IR node to set the hash
+/// value read from @p node onto.
+static void
+read_hash_and_stash(const xmlNodePtr node,
+		    const type_or_decl_base_sptr& ir_node)
+{
+  uint64_t hash = 0, cti = 0;
+  if (read_type_hash_and_cti(node, hash, cti))
+    {
+      ir_node->priv_->force_set_hash_value(hash);
+      type_base_sptr type;
+      if (function_decl_sptr fn = is_function_decl(ir_node))
+	type = fn->get_type();
+      else
+	type = is_type(ir_node);
+
+      if (type)
+	{
+	  type->type_or_decl_base::priv_->force_set_hash_value(hash);
+	  type->priv_->canonical_type_index = cti;
+	}
+    }
+}
+
 #ifdef WITH_DEBUG_SELF_COMPARISON
 /// Associate a type-id string with the type that was constructed from
 /// it.
@@ -3729,6 +3768,8 @@ build_function_decl(reader&		rdr,
 
   ABG_ASSERT(fn_type);
 
+  read_hash_and_stash(node, fn_type);
+
   fn_type->set_is_artificial(true);
 
   function_decl_sptr fn_decl(as_method_decl
@@ -3756,7 +3797,7 @@ build_function_decl(reader&		rdr,
 
   rdr.get_translation_unit()->bind_function_type_life_time(fn_type);
 
-  rdr.maybe_canonicalize_type(fn_type, !add_to_current_scope);
+  rdr.maybe_canonicalize_type(fn_type);
 
   if (add_to_exported_decls)
     rdr.add_fn_to_exported_or_undefined_decls(fn_decl.get());
@@ -4126,6 +4167,9 @@ build_type_decl(reader&		rdr,
   maybe_set_artificial_location(rdr, node, decl);
   decl->set_is_anonymous(is_anonymous);
   decl->set_is_declaration_only(is_decl_only);
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, decl);
+
   if (rdr.push_and_key_type_decl(decl, node, add_to_current_scope))
     {
       rdr.map_xml_node_to_decl(node, decl);
@@ -4217,6 +4261,8 @@ build_qualified_type_decl(reader&	rdr,
       rdr.push_and_key_type_decl(decl, node, add_to_current_scope);
       RECORD_ARTIFACT_AS_USED_BY(rdr, underlying_type, decl);
     }
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, decl);
 
   rdr.map_xml_node_to_decl(node, decl);
 
@@ -4298,6 +4344,9 @@ build_pointer_type_def(reader&	rdr,
   if (rdr.push_and_key_type_decl(t, node, add_to_current_scope))
     rdr.map_xml_node_to_decl(node, t);
 
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, t);
+
   RECORD_ARTIFACT_AS_USED_BY(rdr, pointed_to_type, t);
   return t;
 }
@@ -4360,23 +4409,27 @@ build_reference_type_def(reader&		rdr,
     type_id = CHAR_STR(s);
   ABG_ASSERT(!type_id.empty());
 
+
+  type_base_sptr pointed_to_type =
+    rdr.build_or_get_type_decl(type_id, /*add_to_current_scope=*/ true);
+  ABG_ASSERT(pointed_to_type);
+
   // Create the reference type /before/ the pointed-to type.  After
   // the creation, the type is 'keyed' using
   // rdr.push_and_key_type_decl.  This means that the type can be
   // retrieved from its type ID.  This is so that if the pointed-to
   // type indirectly uses this reference type (via recursion) then
   // that is made possible.
-  reference_type_def_sptr t(new reference_type_def(rdr.get_environment(),
+  reference_type_def_sptr t(new reference_type_def(pointed_to_type,
 						   is_lvalue, size_in_bits,
 						   alignment_in_bits, loc));
   maybe_set_artificial_location(rdr, node, t);
   if (rdr.push_and_key_type_decl(t, node, add_to_current_scope))
     rdr.map_xml_node_to_decl(node, t);
 
-  type_base_sptr pointed_to_type =
-    rdr.build_or_get_type_decl(type_id,/*add_to_current_scope=*/ true);
-  ABG_ASSERT(pointed_to_type);
-  t->set_pointed_to_type(pointed_to_type);
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, t);
+
   RECORD_ARTIFACT_AS_USED_BY(rdr, pointed_to_type, t);
 
   return t;
@@ -4457,6 +4510,9 @@ build_ptr_to_mbr_type(reader&		rdr,
 				   size_in_bits, alignment_in_bits,
 				   loc));
 
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, result);
+
   if (rdr.push_and_key_type_decl(result, node, add_to_current_scope))
     rdr.map_xml_node_to_decl(node, result);
 
@@ -4518,6 +4574,9 @@ build_function_type(reader&	rdr,
 					       size, align)
 			     : new function_type(return_type,
 						 parms, size, align));
+
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, fn_type);
 
   rdr.get_translation_unit()->bind_function_type_life_time(fn_type);
   rdr.key_type_decl(fn_type, id);
@@ -4680,6 +4739,9 @@ build_subrange_type(reader&		rdr,
   if (size_in_bits)
   p->set_size_in_bits(size_in_bits);
 
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, p);
+
   if (rdr.push_and_key_type_decl(p, node, add_to_current_scope))
     rdr.map_xml_node_to_decl(node, p);
 
@@ -4799,6 +4861,9 @@ build_array_type_def(reader&	rdr,
   ABG_ASSERT(type);
 
   array_type_def_sptr ar_type(new array_type_def(type, subranges, loc));
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, ar_type);
+
   maybe_set_artificial_location(rdr, node, ar_type);
   if (rdr.push_and_key_type_decl(ar_type, node, add_to_current_scope))
     rdr.map_xml_node_to_decl(node, ar_type);
@@ -4976,6 +5041,9 @@ build_enum_type_decl(reader&	rdr,
   t->set_is_anonymous(is_anonymous);
   t->set_is_artificial(is_artificial);
   t->set_is_declaration_only(is_decl_only);
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, t);
+
   if (rdr.push_and_key_type_decl(t, node, add_to_current_scope))
     {
       maybe_set_naming_typedef(rdr, node, t);
@@ -5034,6 +5102,10 @@ build_typedef_decl(reader&	rdr,
 
   typedef_decl_sptr t(new typedef_decl(name, underlying_type, loc));
   maybe_set_artificial_location(rdr, node, t);
+
+  // Read the hash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, t);
+
   rdr.push_and_key_type_decl(t, node, add_to_current_scope);
   rdr.map_xml_node_to_decl(node, t);
   RECORD_ARTIFACT_AS_USED_BY(rdr, underlying_type, t);
@@ -5224,6 +5296,9 @@ build_class_decl(reader&		rdr,
   maybe_set_artificial_location(rdr, node, decl);
   decl->set_is_artificial(is_artificial);
 
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, decl);
+
   string def_id;
   bool is_def_of_decl = false;
   if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "def-of-decl-id"))
@@ -5347,7 +5422,7 @@ build_class_decl(reader&		rdr,
 		  decl_base_sptr td = get_type_declaration(t);
 		  ABG_ASSERT(td);
 		  set_member_access_specifier(td, access);
-		  rdr.maybe_canonicalize_type(t, !add_to_current_scope);
+		  rdr.maybe_canonicalize_type(t);
 		  xml_char_sptr i= XML_NODE_GET_ATTRIBUTE(p, "id");
 		  string id = CHAR_STR(i);
 		  ABG_ASSERT(!id.empty());
@@ -5637,6 +5712,9 @@ build_union_decl(reader& rdr,
 				  is_anonymous));
     }
 
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, decl);
+
   maybe_set_artificial_location(rdr, node, decl);
   decl->set_is_artificial(is_artificial);
 
@@ -5724,7 +5802,7 @@ build_union_decl(reader& rdr,
 		  decl_base_sptr td = get_type_declaration(t);
 		  ABG_ASSERT(td);
 		  set_member_access_specifier(td, access);
-		  rdr.maybe_canonicalize_type(t, !add_to_current_scope);
+		  rdr.maybe_canonicalize_type(t);
 		  xml_char_sptr i= XML_NODE_GET_ATTRIBUTE(p, "id");
 		  string id = CHAR_STR(i);
 		  ABG_ASSERT(!id.empty());
@@ -6002,7 +6080,7 @@ build_class_tdecl(reader&		rdr,
 						  add_to_current_scope))
 	{
 	  if (c->get_scope())
-	    rdr.maybe_canonicalize_type(c, /*force_delay=*/false);
+	    rdr.maybe_canonicalize_type(c);
 	  class_tmpl->set_pattern(c);
 	}
     }
@@ -6067,7 +6145,7 @@ build_type_tparameter(reader&		rdr,
   else
     rdr.push_and_key_type_decl(result, node, /*add_to_current_scope=*/true);
 
-  rdr.maybe_canonicalize_type(result, /*force_delay=*/false);
+  rdr.maybe_canonicalize_type(result);
 
   return result;
 }
@@ -6118,8 +6196,7 @@ build_type_composition(reader&		rdr,
 	      build_qualified_type_decl(rdr, n,
 					/*add_to_current_scope=*/true)))
 	{
-	  rdr.maybe_canonicalize_type(composed_type,
-				       /*force_delay=*/true);
+	  rdr.maybe_canonicalize_type(composed_type);
 	  result->set_composed_type(composed_type);
 	  break;
 	}
@@ -6243,7 +6320,7 @@ build_template_tparameter(reader&	rdr,
   if (result)
     {
       rdr.key_type_decl(result, id);
-      rdr.maybe_canonicalize_type(result, /*force_delay=*/false);
+      rdr.maybe_canonicalize_type(result);
     }
 
   return result;
@@ -6323,7 +6400,7 @@ build_type(reader&	rdr,
   MAYBE_MAP_TYPE_WITH_TYPE_ID(t, node);
 
   if (t)
-    rdr.maybe_canonicalize_type(t,/*force_delay=*/false );
+    rdr.maybe_canonicalize_type(t);
   return t;
 }
 
@@ -6340,7 +6417,7 @@ handle_type_decl(reader&	rdr,
   type_decl_sptr decl = build_type_decl(rdr, node, add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(decl, node);
   if (decl && decl->get_scope())
-    rdr.maybe_canonicalize_type(decl, /*force_delay=*/false);
+    rdr.maybe_canonicalize_type(decl);
   return decl;
 }
 
@@ -6374,7 +6451,7 @@ handle_qualified_type_decl(reader&	rdr,
 			      add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(decl, node);
   if (decl && decl->get_scope())
-    rdr.maybe_canonicalize_type(decl, /*force_delay=*/false);
+    rdr.maybe_canonicalize_type(decl);
   return decl;
 }
 
@@ -6392,7 +6469,7 @@ handle_pointer_type_def(reader&	rdr,
 						      add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(decl, node);
   if (decl && decl->get_scope())
-    rdr.maybe_canonicalize_type(decl, /*force_delay=*/false);
+    rdr.maybe_canonicalize_type(decl);
   return decl;
 }
 
@@ -6410,7 +6487,7 @@ handle_reference_type_def(reader& rdr,
 							  add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(decl, node);
   if (decl && decl->get_scope())
-    rdr.maybe_canonicalize_type(decl, /*force_delay=*/false);
+    rdr.maybe_canonicalize_type(decl);
   return decl;
 }
 
@@ -6427,7 +6504,7 @@ handle_function_type(reader&	rdr,
   function_type_sptr type = build_function_type(rdr, node,
 						  add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(type, node);
-  rdr.maybe_canonicalize_type(type, /*force_delay=*/true);
+  rdr.maybe_canonicalize_type(type);
   return type;
 }
 
@@ -6444,7 +6521,7 @@ handle_array_type_def(reader&	rdr,
   array_type_def_sptr decl = build_array_type_def(rdr, node,
 						  add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(decl, node);
-  rdr.maybe_canonicalize_type(decl, /*force_delay=*/false);
+  rdr.maybe_canonicalize_type(decl);
   return decl;
 }
 
@@ -6461,7 +6538,7 @@ handle_enum_type_decl(reader&	rdr,
 					   add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(decl, node);
   if (decl && decl->get_scope())
-    rdr.maybe_canonicalize_type(decl, /*force_delay=*/false);
+    rdr.maybe_canonicalize_type(decl);
   return decl;
 }
 
@@ -6477,7 +6554,7 @@ handle_typedef_decl(reader&	rdr,
 					      add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(decl, node);
   if (decl && decl->get_scope())
-    rdr.maybe_canonicalize_type(decl, /*force_delay=*/false);
+    rdr.maybe_canonicalize_type(decl);
   return decl;
 }
 
@@ -6531,7 +6608,7 @@ handle_class_decl(reader& rdr,
     build_class_decl_if_not_suppressed(rdr, node, add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(is_type(decl), node);
   if (decl && decl->get_scope())
-    rdr.maybe_canonicalize_type(decl, /*force_delay=*/false);
+    rdr.maybe_canonicalize_type(decl);
   return decl;
 }
 
@@ -6550,7 +6627,7 @@ handle_union_decl(reader& rdr,
     build_union_decl_if_not_suppressed(rdr, node, add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(is_type(decl), node);
   if (decl && decl->get_scope())
-    rdr.maybe_canonicalize_type(decl, /*force_delay=*/false);
+    rdr.maybe_canonicalize_type(decl);
   return decl;
 }
 

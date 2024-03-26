@@ -187,10 +187,10 @@ class reader : public elf_based_reader
   void
   canonicalize_types()
   {
-    ir::canonicalize_types(types_to_canonicalize_.begin(),
-			   types_to_canonicalize_.end(),
-			   [](const vector<type_base_sptr>::const_iterator& i)
-			   {return *i;});
+    ir::hash_and_canonicalize_types(types_to_canonicalize_.begin(),
+				    types_to_canonicalize_.end(),
+				    [](const vector<type_base_sptr>::const_iterator& i)
+				    {return *i;});
   }
 
   uint64_t
