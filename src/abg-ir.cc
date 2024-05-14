@@ -9007,10 +9007,7 @@ get_function_type_name(const function_type& fn_type,
   // canonicalization), we want its representation to stay the same,
   // regardless of typedefs.  So let's strip typedefs from the return
   // type.
-  type_base_sptr return_type =
-    internal
-    ? peel_typedef_type(fn_type.get_return_type())
-    : fn_type.get_return_type();
+  type_base_sptr return_type = fn_type.get_return_type();
   const environment& env = fn_type.get_environment();
 
   o <<  get_type_name(return_type, /*qualified=*/true, internal) << " ";
@@ -9098,10 +9095,8 @@ get_method_type_name(const method_type& fn_type,
   // canonicalization), we want its representation to stay the same,
   // regardless of typedefs.  So let's strip typedefs from the return
   // type.
-  type_base_sptr return_type =
-    internal
-    ? peel_typedef_type(fn_type.get_return_type())
-    : fn_type.get_return_type();
+  type_base_sptr return_type = fn_type.get_return_type();
+
   const environment& env = fn_type.get_environment();
 
   if (return_type)
@@ -21574,9 +21569,7 @@ equals(const function_type& l, const function_type& r, change_kind* k)
       // TODO: We should also do this for parameter types, or rather,
       // we should teach the equality operators in the IR, at some
       // point, to peel typedefs off.
-      if (peel_typedef_type(l.get_return_type())
-	  !=
-	  peel_typedef_type(r.get_return_type()))
+      if (l.get_return_type() != r.get_return_type())
 	{
 	  result = false;
 	  if (k)
@@ -22949,8 +22942,9 @@ equals(const function_decl::parameter& l,
 	ABG_RETURN_FALSE;
     }
 
-  type_base_sptr l_type = peel_typedef_type(l.get_type());
-  type_base_sptr r_type = peel_typedef_type(r.get_type());
+  type_base_sptr l_type = l.get_type();
+  type_base_sptr r_type = r.get_type();
+
   if (l_type != r_type)
     {
       result = false;
@@ -28615,11 +28609,7 @@ stream_pretty_representation_of_fn_parms(const function_type& fn_type,
 	  if (env.is_variadic_parameter_type(type))
 	    o << "...";
 	  else
-	    {
-	      if (internal)
-		type = peel_typedef_type(type);
-	      o << get_type_name(type, qualified, internal);
-	    }
+	    o << get_type_name(type, qualified, internal);
 	}
     }
   o << ")";
@@ -28703,11 +28693,8 @@ add_outer_pointer_to_fn_type_expr(const type_base* p,
   type_base_sptr type;
   stream_pretty_representation_of_fn_parms(*pointed_to_fn, right,
 					   qualified, internal);
-  type_base_sptr return_type =
-    internal
-    ? peel_typedef_type(pointed_to_fn->get_return_type())
-    : pointed_to_fn->get_return_type();
 
+  type_base_sptr return_type = pointed_to_fn->get_return_type();
   string result;
 
   if (is_npaf_type(return_type)

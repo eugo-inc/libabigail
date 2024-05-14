@@ -4433,7 +4433,7 @@
         <var-decl name='initialized' type-id='type-id-10' visibility='default' filepath='libtess/priorityq.h' line='102' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='384'>
-        <var-decl name='leq' type-id='type-id-547' visibility='default' filepath='libtess/priorityq.h' line='103' column='1'/>
+        <var-decl name='leq' type-id='type-id-553' visibility='default' filepath='libtess/priorityq.h' line='103' column='1'/>
       </data-member>
     </class-decl>
     <class-decl name='__jmp_buf_tag' is-struct='yes' visibility='default' size-in-bits='1600' filepath='/usr/include/setjmp.h' line='36' column='1' hash='56667803f16e661a' id='type-id-503'>
@@ -4444,208 +4444,214 @@
         <var-decl name='__mask_was_saved' type-id='type-id-10' visibility='default' filepath='/usr/include/setjmp.h' line='42' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='576'>
-        <var-decl name='__saved_mask' type-id='type-id-553' visibility='default' filepath='/usr/include/setjmp.h' line='43' column='1'/>
+        <var-decl name='__saved_mask' type-id='type-id-554' visibility='default' filepath='/usr/include/setjmp.h' line='43' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__sigset_t' is-struct='yes' naming-typedef-id='type-id-553' visibility='default' size-in-bits='1024' filepath='/usr/include/bits/sigset.h' line='30' column='1' hash='752be014f937c8b2' id='type-id-214'>
+    <class-decl name='__sigset_t' is-struct='yes' naming-typedef-id='type-id-554' visibility='default' size-in-bits='1024' filepath='/usr/include/bits/sigset.h' line='30' column='1' hash='752be014f937c8b2' id='type-id-214'>
       <data-member access='public' layout-offset-in-bits='0'>
-        <var-decl name='__val' type-id='type-id-554' visibility='default' filepath='/usr/include/bits/sigset.h' line='31' column='1'/>
+        <var-decl name='__val' type-id='type-id-555' visibility='default' filepath='/usr/include/bits/sigset.h' line='31' column='1'/>
       </data-member>
     </class-decl>
-    <typedef-decl name='ActiveRegion' type-id='type-id-508' size-in-bits='192' filepath='libtess/mesh.h' line='46' column='1' hash='ee05d1c8801adb83' id='type-id-555'/>
+    <typedef-decl name='ActiveRegion' type-id='type-id-508' size-in-bits='192' filepath='libtess/mesh.h' line='46' column='1' hash='ee05d1c8801adb83' id='type-id-556'/>
     <typedef-decl name='CachedVertex' type-id='type-id-511' size-in-bits='256' filepath='libtess/tess.h' line='57' column='1' hash='e522f81d7f609007' id='type-id-498'/>
-    <typedef-decl name='DictList' type-id='type-id-512' size-in-bits='320' filepath='libtess/dict.h' line='61' column='1' hash='4d271ed14b8b34ab' id='type-id-556'/>
+    <typedef-decl name='DictList' type-id='type-id-512' size-in-bits='320' filepath='libtess/dict.h' line='61' column='1' hash='4d271ed14b8b34ab' id='type-id-557'/>
     <typedef-decl name='DictListNode' type-id='type-id-515' size-in-bits='192' filepath='libtess/dict.h' line='62' column='1' hash='ee05d1c8801adb83' id='type-id-513'/>
     <typedef-decl name='GLUface' type-id='type-id-517' size-in-bits='384' filepath='libtess/mesh.h' line='43' column='1' hash='e2e4e15857fa0ff6' id='type-id-524'/>
     <typedef-decl name='GLUhalfEdge' type-id='type-id-519' size-in-bits='512' filepath='libtess/mesh.h' line='44' column='1' hash='73d005fce13ea9c3' id='type-id-525'/>
-    <typedef-decl name='GLUmesh' type-id='type-id-522' size-in-bits='2048' filepath='libtess/mesh.h' line='40' column='1' hash='f93273ee551578c2' id='type-id-557'/>
-    <typedef-decl name='GLUtesselator' type-id='type-id-526' size-in-bits='29376' filepath='../../../include/GL/glu.h' line='276' column='1' hash='cbfeaa35f912f1ef' id='type-id-558'/>
+    <typedef-decl name='GLUmesh' type-id='type-id-522' size-in-bits='2048' filepath='libtess/mesh.h' line='40' column='1' hash='f93273ee551578c2' id='type-id-558'/>
+    <typedef-decl name='GLUtesselator' type-id='type-id-526' size-in-bits='29376' filepath='../../../include/GL/glu.h' line='276' column='1' hash='cbfeaa35f912f1ef' id='type-id-559'/>
     <typedef-decl name='GLUvertex' type-id='type-id-537' size-in-bits='640' filepath='libtess/mesh.h' line='42' column='1' hash='4cbcfc841143d25e' id='type-id-523'/>
     <typedef-decl name='GLfloat' type-id='type-id-23' size-in-bits='32' filepath='../../../include/GL/gl.h' line='160' column='1' hash='f0c050c6f9f8032e' id='type-id-28'/>
     <typedef-decl name='PQHeapHandle' type-id='type-id-20' size-in-bits='64' filepath='libtess/priorityq-heap.h' line='80' column='1' hash='61477c4d1fd8d94d' id='type-id-541'/>
     <typedef-decl name='PQSortHandle' type-id='type-id-541' size-in-bits='64' filepath='libtess/priorityq.h' line='94' column='1' hash='61477c4d1fd8d94d' id='type-id-552'/>
     <typedef-decl name='PQhandleElem' type-id='type-id-539' size-in-bits='128' filepath='libtess/priorityq-heap.h' line='84' column='1' hash='279bebc58cd3ebad' id='type-id-538'/>
     <typedef-decl name='PQnode' type-id='type-id-543' size-in-bits='64' filepath='libtess/priorityq-heap.h' line='83' column='1' hash='61477c4d1fd8d94d' id='type-id-542'/>
-    <typedef-decl name='PriorityQHeap' type-id='type-id-544' size-in-bits='448' filepath='libtess/priorityq-heap.h' line='81' column='1' hash='fb0d4a60aae1eb5' id='type-id-559'/>
-    <typedef-decl name='PriorityQSort' type-id='type-id-548' size-in-bits='448' filepath='libtess/priorityq.h' line='95' column='1' hash='fb0d4a60aae1eb5' id='type-id-560'/>
+    <typedef-decl name='PriorityQHeap' type-id='type-id-544' size-in-bits='448' filepath='libtess/priorityq-heap.h' line='81' column='1' hash='fb0d4a60aae1eb5' id='type-id-560'/>
+    <typedef-decl name='PriorityQSort' type-id='type-id-548' size-in-bits='448' filepath='libtess/priorityq.h' line='95' column='1' hash='fb0d4a60aae1eb5' id='type-id-561'/>
     <typedef-decl name='__jmp_buf' type-id='type-id-506' size-in-bits='512' filepath='/usr/include/bits/setjmp.h' line='32' column='1' hash='73d005fce13ea9c3' id='type-id-213'/>
-    <typedef-decl name='__sigset_t' type-id='type-id-214' size-in-bits='1024' filepath='/usr/include/bits/sigset.h' line='32' column='1' hash='681e2db4a1c6d31b' id='type-id-553'/>
+    <typedef-decl name='__sigset_t' type-id='type-id-214' size-in-bits='1024' filepath='/usr/include/bits/sigset.h' line='32' column='1' hash='681e2db4a1c6d31b' id='type-id-554'/>
     <typedef-decl name='jmp_buf' type-id='type-id-504' size-in-bits='1600' filepath='/usr/include/setjmp.h' line='49' column='1' hash='eaf0312d83fb7dbe' id='type-id-536'/>
     <type-decl name='unnamed-enum-underlying-type-32' size-in-bits='32' alignment-in-bits='32' is-anonymous='yes' hash='8f51609dd015af12' id='type-id-38'/>
     <type-decl name='unsigned long int' size-in-bits='64' hash='e7c5efcec748ba6c#2' id='type-id-3'/>
-    <array-type-def dimensions='1' type-id='type-id-3' size-in-bits='1024' hash='98ec18adf8a6da57' id='type-id-554'>
-      <subrange length='16' lower-bound='0' upper-bound='15' type-id='type-id-3' size-in-bits='64' is-anonymous='yes' hash='c9bb9f9dea25c527' id='type-id-561'/>
+    <array-type-def dimensions='1' type-id='type-id-3' size-in-bits='1024' hash='98ec18adf8a6da57' id='type-id-555'>
+      <subrange length='16' lower-bound='0' upper-bound='15' type-id='type-id-3' size-in-bits='64' is-anonymous='yes' hash='c9bb9f9dea25c527' id='type-id-562'/>
     </array-type-def>
-    <pointer-type-def type-id='type-id-555' size-in-bits='64' hash='b3253122a7911495' id='type-id-521'/>
-    <pointer-type-def type-id='type-id-556' size-in-bits='64' hash='d6009e7ae5eaee1b' id='type-id-528'/>
+    <pointer-type-def type-id='type-id-556' size-in-bits='64' hash='b3253122a7911495' id='type-id-521'/>
+    <pointer-type-def type-id='type-id-557' size-in-bits='64' hash='d6009e7ae5eaee1b' id='type-id-528'/>
     <pointer-type-def type-id='type-id-513' size-in-bits='64' hash='8dd50b9a1430b866' id='type-id-510'/>
     <pointer-type-def type-id='type-id-524' size-in-bits='64' hash='5e407289487c6c72' id='type-id-518'/>
     <pointer-type-def type-id='type-id-525' size-in-bits='64' hash='56d0d31e6a220065' id='type-id-509'/>
-    <pointer-type-def type-id='type-id-557' size-in-bits='64' hash='dd2b4b80925ee7c4' id='type-id-527'/>
-    <pointer-type-def type-id='type-id-558' size-in-bits='64' hash='771db2a2a12cb976' id='type-id-562'/>
+    <pointer-type-def type-id='type-id-558' size-in-bits='64' hash='dd2b4b80925ee7c4' id='type-id-527'/>
+    <pointer-type-def type-id='type-id-559' size-in-bits='64' hash='771db2a2a12cb976' id='type-id-563'/>
     <pointer-type-def type-id='type-id-523' size-in-bits='64' hash='6d5d72211ac8bd08' id='type-id-520'/>
     <pointer-type-def type-id='type-id-28' size-in-bits='64' hash='e69a3d378888f143' id='type-id-83'/>
-    <pointer-type-def type-id='type-id-563' size-in-bits='64' hash='b3fca44ae52d0b17' id='type-id-550'/>
+    <pointer-type-def type-id='type-id-564' size-in-bits='64' hash='b3fca44ae52d0b17' id='type-id-550'/>
     <pointer-type-def type-id='type-id-550' size-in-bits='64' hash='16ed6920617c9b07' id='type-id-551'/>
     <pointer-type-def type-id='type-id-538' size-in-bits='64' hash='c38c98366156af69' id='type-id-546'/>
     <pointer-type-def type-id='type-id-542' size-in-bits='64' hash='548e36b4de149786' id='type-id-545'/>
-    <pointer-type-def type-id='type-id-559' size-in-bits='64' hash='107794f9f28e8921' id='type-id-549'/>
-    <pointer-type-def type-id='type-id-560' size-in-bits='64' hash='dbd7ab063e7da6ba' id='type-id-529'/>
-    <pointer-type-def type-id='type-id-564' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-547'/>
-    <pointer-type-def type-id='type-id-565' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-514'/>
-    <pointer-type-def type-id='type-id-566' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-532'/>
-    <pointer-type-def type-id='type-id-567' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-531'/>
-    <pointer-type-def type-id='type-id-568' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-533'/>
-    <pointer-type-def type-id='type-id-569' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-530'/>
-    <pointer-type-def type-id='type-id-570' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-535'/>
+    <pointer-type-def type-id='type-id-560' size-in-bits='64' hash='107794f9f28e8921' id='type-id-549'/>
+    <pointer-type-def type-id='type-id-561' size-in-bits='64' hash='dbd7ab063e7da6ba' id='type-id-529'/>
+    <pointer-type-def type-id='type-id-565' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-547'/>
+    <pointer-type-def type-id='type-id-566' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-553'/>
+    <pointer-type-def type-id='type-id-567' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-514'/>
+    <pointer-type-def type-id='type-id-568' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-532'/>
+    <pointer-type-def type-id='type-id-569' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-531'/>
+    <pointer-type-def type-id='type-id-570' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-533'/>
+    <pointer-type-def type-id='type-id-571' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-530'/>
+    <pointer-type-def type-id='type-id-572' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-535'/>
     <pointer-type-def type-id='type-id-40' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-11'/>
     <pointer-type-def type-id='type-id-42' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-14'/>
     <pointer-type-def type-id='type-id-43' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-15'/>
-    <pointer-type-def type-id='type-id-571' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-534'/>
+    <pointer-type-def type-id='type-id-573' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-534'/>
     <pointer-type-def type-id='type-id-17' size-in-bits='64' hash='22f365c0257fa483' id='type-id-292'/>
     <typedef-decl name='DictListKey' type-id='type-id-17' filepath='libtess/dict.h' line='60' column='1' id='type-id-516'/>
     <typedef-decl name='PQHeapKey' type-id='type-id-17' filepath='libtess/priorityq-heap.h' line='79' column='1' id='type-id-540'/>
-    <typedef-decl name='PQSortKey' type-id='type-id-540' filepath='libtess/priorityq.h' line='93' column='1' id='type-id-563'/>
+    <typedef-decl name='PQSortKey' type-id='type-id-540' filepath='libtess/priorityq.h' line='93' column='1' id='type-id-564'/>
     <function-decl name='gluNewTess' mangled-name='gluNewTess' filepath='libtess/tess.c' line='92' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluNewTess' hash='8d6dd888776a11fb'>
-      <return type-id='type-id-562'/>
+      <return type-id='type-id-563'/>
     </function-decl>
     <function-decl name='gluDeleteTess' mangled-name='gluDeleteTess' filepath='libtess/tess.c' line='193' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluDeleteTess' hash='8d6dd888776a11fb'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='493' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='493' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluTessProperty' mangled-name='gluTessProperty' filepath='libtess/tess.c' line='201' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluTessProperty' hash='988687854d7612fd'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='201' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='201' column='1'/>
       <parameter type-id='type-id-41' filepath='libtess/tess.c' line='201' column='1'/>
       <parameter type-id='type-id-501' filepath='libtess/tess.c' line='201' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluGetTessProperty' mangled-name='gluGetTessProperty' filepath='libtess/tess.c' line='240' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluGetTessProperty' hash='988687854d7612fd'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='240' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='240' column='1'/>
       <parameter type-id='type-id-41' filepath='libtess/tess.c' line='240' column='1'/>
-      <parameter type-id='type-id-572' filepath='libtess/tess.c' line='240' column='1'/>
+      <parameter type-id='type-id-574' filepath='libtess/tess.c' line='240' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluTessNormal' mangled-name='gluTessNormal' filepath='libtess/tess.c' line='268' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluTessNormal' hash='ba687bdd05d466a5'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='268' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='268' column='1'/>
       <parameter type-id='type-id-501' filepath='libtess/tess.c' line='268' column='1'/>
       <parameter type-id='type-id-501' filepath='libtess/tess.c' line='268' column='1'/>
       <parameter type-id='type-id-501' filepath='libtess/tess.c' line='268' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluTessCallback' mangled-name='gluTessCallback' filepath='libtess/tess.c' line='276' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluTessCallback' hash='988687854d7612fd'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='276' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='276' column='1'/>
       <parameter type-id='type-id-41' filepath='libtess/tess.c' line='276' column='1'/>
       <parameter type-id='type-id-85' filepath='libtess/tess.c' line='276' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluTessVertex' mangled-name='gluTessVertex' filepath='libtess/tess.c' line='415' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluTessVertex' hash='659ced78215eae4a'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='415' column='1'/>
-      <parameter type-id='type-id-572' filepath='libtess/tess.c' line='415' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='415' column='1'/>
+      <parameter type-id='type-id-574' filepath='libtess/tess.c' line='415' column='1'/>
       <parameter type-id='type-id-17' filepath='libtess/tess.c' line='415' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluTessBeginPolygon' mangled-name='gluTessBeginPolygon' filepath='libtess/tess.c' line='462' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluTessBeginPolygon' hash='8d6dd888776a11fb'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='462' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='462' column='1'/>
       <parameter type-id='type-id-17' filepath='libtess/tess.c' line='462' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluTessBeginContour' mangled-name='gluTessBeginContour' filepath='libtess/tess.c' line='476' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluTessBeginContour' hash='8d6dd888776a11fb'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='493' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='493' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluTessEndContour' mangled-name='gluTessEndContour' filepath='libtess/tess.c' line='493' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluTessEndContour' hash='8d6dd888776a11fb'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='493' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='493' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluTessEndPolygon' mangled-name='gluTessEndPolygon' filepath='libtess/tess.c' line='500' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluTessEndPolygon' hash='8d6dd888776a11fb'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='493' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='493' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluBeginPolygon' mangled-name='gluBeginPolygon' filepath='libtess/tess.c' line='611' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluBeginPolygon' hash='8d6dd888776a11fb'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='493' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='493' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluNextContour' mangled-name='gluNextContour' filepath='libtess/tess.c' line='620' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluNextContour' hash='648097d4f5419b81'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='620' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='620' column='1'/>
       <parameter type-id='type-id-41' filepath='libtess/tess.c' line='620' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluEndPolygon' mangled-name='gluEndPolygon' filepath='libtess/tess.c' line='628' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluEndPolygon' hash='8d6dd888776a11fb'>
-      <parameter type-id='type-id-562' filepath='libtess/tess.c' line='493' column='1'/>
+      <parameter type-id='type-id-563' filepath='libtess/tess.c' line='493' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
-    <function-type size-in-bits='64' hash='d97f95fe79cacdf1' id='type-id-564'>
+    <function-type size-in-bits='64' hash='d97f95fe79cacdf1' id='type-id-565'>
       <parameter type-id='type-id-540'/>
       <parameter type-id='type-id-540'/>
       <return type-id='type-id-10'/>
     </function-type>
-    <function-type size-in-bits='64' hash='d97f95fe79cacdf1' id='type-id-565'>
+    <function-type size-in-bits='64' hash='d97f95fe79cacdf1' id='type-id-566'>
+      <parameter type-id='type-id-564'/>
+      <parameter type-id='type-id-564'/>
+      <return type-id='type-id-10'/>
+    </function-type>
+    <function-type size-in-bits='64' hash='d97f95fe79cacdf1' id='type-id-567'>
       <parameter type-id='type-id-17'/>
       <parameter type-id='type-id-516'/>
       <parameter type-id='type-id-516'/>
       <return type-id='type-id-10'/>
     </function-type>
-    <function-type size-in-bits='64' hash='8d6dd888776a11fb' id='type-id-566'>
+    <function-type size-in-bits='64' hash='8d6dd888776a11fb' id='type-id-568'>
       <parameter type-id='type-id-527'/>
       <return type-id='type-id-19'/>
     </function-type>
-    <function-type size-in-bits='64' hash='24abd9d42c07747f' id='type-id-567'>
+    <function-type size-in-bits='64' hash='24abd9d42c07747f' id='type-id-569'>
       <parameter type-id='type-id-74'/>
       <return type-id='type-id-19'/>
     </function-type>
-    <function-type size-in-bits='64' hash='24abd9d42c07747f' id='type-id-568'>
+    <function-type size-in-bits='64' hash='24abd9d42c07747f' id='type-id-570'>
       <parameter type-id='type-id-74'/>
       <parameter type-id='type-id-17'/>
       <return type-id='type-id-19'/>
     </function-type>
-    <function-type size-in-bits='64' hash='ba687bdd05d466a5' id='type-id-569'>
-      <parameter type-id='type-id-572'/>
+    <function-type size-in-bits='64' hash='ba687bdd05d466a5' id='type-id-571'>
+      <parameter type-id='type-id-574'/>
       <parameter type-id='type-id-292'/>
       <parameter type-id='type-id-83'/>
       <parameter type-id='type-id-292'/>
       <return type-id='type-id-19'/>
     </function-type>
-    <function-type size-in-bits='64' hash='ba687bdd05d466a5' id='type-id-570'>
-      <parameter type-id='type-id-572'/>
+    <function-type size-in-bits='64' hash='ba687bdd05d466a5' id='type-id-572'>
+      <parameter type-id='type-id-574'/>
       <parameter type-id='type-id-292'/>
       <parameter type-id='type-id-83'/>
       <parameter type-id='type-id-292'/>
-      <parameter type-id='type-id-17'/>
-      <return type-id='type-id-19'/>
-    </function-type>
-    <function-type size-in-bits='64' hash='61477c4d1fd8d94d' id='type-id-571'>
-      <parameter type-id='type-id-17'/>
       <parameter type-id='type-id-17'/>
       <return type-id='type-id-19'/>
     </function-type>
     <function-type size-in-bits='64' hash='61477c4d1fd8d94d' id='type-id-573'>
+      <parameter type-id='type-id-17'/>
+      <parameter type-id='type-id-17'/>
+      <return type-id='type-id-19'/>
+    </function-type>
+    <function-type size-in-bits='64' hash='61477c4d1fd8d94d' id='type-id-575'>
       <return type-id='type-id-19'/>
     </function-type>
   </abi-instr>
   <abi-instr address-size='64' path='libutil/error.c' comp-dir-path='/tmp/legendre/spack-stage/spack-stage-T0fsxk/Mesa-8.0.5/src/glu/sgi' language='LANG_C99'>
     <typedef-decl name='GLenum' type-id='type-id-370' size-in-bits='32' filepath='../../../include/GL/gl.h' line='149' column='1' hash='f0c050c6f9f8032e' id='type-id-41'/>
-    <typedef-decl name='GLubyte' type-id='type-id-574' size-in-bits='8' filepath='../../../include/GL/gl.h' line='156' column='1' hash='a001c849ab2c5776' id='type-id-575'/>
-    <type-decl name='unsigned char' size-in-bits='8' hash='ecaf65035a0d2881' id='type-id-574'/>
+    <typedef-decl name='GLubyte' type-id='type-id-576' size-in-bits='8' filepath='../../../include/GL/gl.h' line='156' column='1' hash='a001c849ab2c5776' id='type-id-577'/>
+    <type-decl name='unsigned char' size-in-bits='8' hash='ecaf65035a0d2881' id='type-id-576'/>
     <type-decl name='unsigned int' size-in-bits='32' hash='3a94285d174bd537' id='type-id-370'/>
-    <qualified-type-def type-id='type-id-575' const='yes' hash='ff38b6b3297de5a8' id='type-id-576'/>
-    <pointer-type-def type-id='type-id-576' size-in-bits='64' hash='93b41f90417c2254' id='type-id-577'/>
+    <qualified-type-def type-id='type-id-577' const='yes' hash='ff38b6b3297de5a8' id='type-id-578'/>
+    <pointer-type-def type-id='type-id-578' size-in-bits='64' hash='93b41f90417c2254' id='type-id-579'/>
     <function-decl name='gluErrorString' mangled-name='gluErrorString' filepath='libutil/error.c' line='66' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluErrorString' hash='648097d4f5419b81'>
       <parameter type-id='type-id-41' filepath='libutil/error.c' line='66' column='1'/>
-      <return type-id='type-id-577'/>
+      <return type-id='type-id-579'/>
     </function-decl>
   </abi-instr>
   <abi-instr address-size='64' path='libutil/mipmap.c' comp-dir-path='/tmp/legendre/spack-stage/spack-stage-T0fsxk/Mesa-8.0.5/src/glu/sgi' language='LANG_C99'>
     <type-decl name='int' size-in-bits='32' hash='45e5b6264d770ae7' id='type-id-10'/>
     <typedef-decl name='GLint' type-id='type-id-10' size-in-bits='32' filepath='../../../include/GL/gl.h' line='155' column='1' hash='f0c050c6f9f8032e' id='type-id-82'/>
-    <typedef-decl name='GLsizei' type-id='type-id-10' size-in-bits='32' filepath='../../../include/GL/gl.h' line='159' column='1' hash='f0c050c6f9f8032e' id='type-id-578'/>
+    <typedef-decl name='GLsizei' type-id='type-id-10' size-in-bits='32' filepath='../../../include/GL/gl.h' line='159' column='1' hash='f0c050c6f9f8032e' id='type-id-580'/>
     <function-decl name='gluScaleImage' mangled-name='gluScaleImage' filepath='libutil/mipmap.c' line='3498' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluScaleImage' hash='ce2b8a3da1e992e4'>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='3498' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='3498' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='3498' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='3498' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='3498' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='3499' column='1'/>
       <parameter type-id='type-id-17' filepath='libutil/mipmap.c' line='3499' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='3500' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='3500' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='3500' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='3500' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='3500' column='1'/>
       <parameter type-id='type-id-17' filepath='libutil/mipmap.c' line='3501' column='1'/>
       <return type-id='type-id-82'/>
@@ -4653,7 +4659,7 @@
     <function-decl name='gluBuild1DMipmapLevels' mangled-name='gluBuild1DMipmapLevels' filepath='libutil/mipmap.c' line='3643' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluBuild1DMipmapLevels' hash='789eaee70006362d'>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='3643' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/mipmap.c' line='3643' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='3644' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='3644' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='3645' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='3645' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/mipmap.c' line='3646' column='1'/>
@@ -4665,7 +4671,7 @@
     <function-decl name='gluBuild1DMipmaps' mangled-name='gluBuild1DMipmaps' filepath='libutil/mipmap.c' line='3672' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluBuild1DMipmaps' hash='28d208378c875efe'>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='3672' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/mipmap.c' line='3672' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='3672' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='3672' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='3673' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='3673' column='1'/>
       <parameter type-id='type-id-17' filepath='libutil/mipmap.c' line='3674' column='1'/>
@@ -4674,8 +4680,8 @@
     <function-decl name='gluBuild2DMipmapLevels' mangled-name='gluBuild2DMipmapLevels' filepath='libutil/mipmap.c' line='4552' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluBuild2DMipmapLevels' hash='607ebb36f57b7d88'>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='4552' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/mipmap.c' line='4552' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='4553' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='4553' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='4553' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='4553' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='4554' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='4554' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/mipmap.c' line='4555' column='1'/>
@@ -4687,8 +4693,8 @@
     <function-decl name='gluBuild2DMipmaps' mangled-name='gluBuild2DMipmaps' filepath='libutil/mipmap.c' line='4584' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluBuild2DMipmaps' hash='4bfeeb83ba48dfed'>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='4584' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/mipmap.c' line='4584' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='4585' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='4585' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='4585' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='4585' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='4586' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='4586' column='1'/>
       <parameter type-id='type-id-17' filepath='libutil/mipmap.c' line='4587' column='1'/>
@@ -4697,9 +4703,9 @@
     <function-decl name='gluBuild3DMipmapLevels' mangled-name='gluBuild3DMipmapLevels' filepath='libutil/mipmap.c' line='8444' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluBuild3DMipmapLevels' hash='369d33d15c1a852e'>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='8444' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/mipmap.c' line='8444' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='8445' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='8445' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='8445' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='8445' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='8445' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='8445' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='8446' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='8446' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/mipmap.c' line='8447' column='1'/>
@@ -4711,9 +4717,9 @@
     <function-decl name='gluBuild3DMipmaps' mangled-name='gluBuild3DMipmaps' filepath='libutil/mipmap.c' line='8482' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluBuild3DMipmaps' hash='ce2b8a3da1e992e4'>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='8482' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/mipmap.c' line='8482' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='8483' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='8483' column='1'/>
-      <parameter type-id='type-id-578' filepath='libutil/mipmap.c' line='8483' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='8483' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='8483' column='1'/>
+      <parameter type-id='type-id-580' filepath='libutil/mipmap.c' line='8483' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='8484' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/mipmap.c' line='8484' column='1'/>
       <parameter type-id='type-id-17' filepath='libutil/mipmap.c' line='8484' column='1'/>
@@ -4723,15 +4729,15 @@
     <pointer-type-def type-id='type-id-19' id='type-id-17'/>
   </abi-instr>
   <abi-instr address-size='64' path='libutil/project.c' comp-dir-path='/tmp/legendre/spack-stage/spack-stage-T0fsxk/Mesa-8.0.5/src/glu/sgi' language='LANG_C99'>
-    <type-decl name='double' size-in-bits='64' hash='ab419e666b76dba5' id='type-id-579'/>
-    <typedef-decl name='GLclampd' type-id='type-id-579' size-in-bits='64' filepath='../../../include/GL/gl.h' line='163' column='1' hash='61477c4d1fd8d94d' id='type-id-580'/>
-    <typedef-decl name='GLdouble' type-id='type-id-579' size-in-bits='64' filepath='../../../include/GL/gl.h' line='162' column='1' hash='61477c4d1fd8d94d' id='type-id-501'/>
-    <pointer-type-def type-id='type-id-501' size-in-bits='64' hash='8c9c70b7ed49b9fa' id='type-id-572'/>
-    <pointer-type-def type-id='type-id-82' size-in-bits='64' hash='51cc169fe57082f7' id='type-id-581'/>
-    <qualified-type-def type-id='type-id-501' const='yes' hash='a7bff73e6de772ab' id='type-id-582'/>
-    <pointer-type-def type-id='type-id-582' size-in-bits='64' hash='f84f53375907be57' id='type-id-583'/>
-    <qualified-type-def type-id='type-id-82' const='yes' hash='82cfcd2ac4483f01' id='type-id-584'/>
-    <pointer-type-def type-id='type-id-584' size-in-bits='64' hash='eaa6429dc15b431c' id='type-id-84'/>
+    <type-decl name='double' size-in-bits='64' hash='ab419e666b76dba5' id='type-id-581'/>
+    <typedef-decl name='GLclampd' type-id='type-id-581' size-in-bits='64' filepath='../../../include/GL/gl.h' line='163' column='1' hash='61477c4d1fd8d94d' id='type-id-582'/>
+    <typedef-decl name='GLdouble' type-id='type-id-581' size-in-bits='64' filepath='../../../include/GL/gl.h' line='162' column='1' hash='61477c4d1fd8d94d' id='type-id-501'/>
+    <pointer-type-def type-id='type-id-501' size-in-bits='64' hash='8c9c70b7ed49b9fa' id='type-id-574'/>
+    <pointer-type-def type-id='type-id-82' size-in-bits='64' hash='51cc169fe57082f7' id='type-id-583'/>
+    <qualified-type-def type-id='type-id-501' const='yes' hash='a7bff73e6de772ab' id='type-id-584'/>
+    <pointer-type-def type-id='type-id-584' size-in-bits='64' hash='f84f53375907be57' id='type-id-585'/>
+    <qualified-type-def type-id='type-id-82' const='yes' hash='82cfcd2ac4483f01' id='type-id-586'/>
+    <pointer-type-def type-id='type-id-586' size-in-bits='64' hash='eaa6429dc15b431c' id='type-id-84'/>
     <function-decl name='gluOrtho2D' mangled-name='gluOrtho2D' filepath='libutil/project.c' line='57' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluOrtho2D' hash='ba687bdd05d466a5'>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='65' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='65' column='1'/>
@@ -4762,24 +4768,24 @@
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='234' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='234' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='234' column='1'/>
-      <parameter type-id='type-id-583' filepath='libutil/project.c' line='235' column='1'/>
-      <parameter type-id='type-id-583' filepath='libutil/project.c' line='236' column='1'/>
+      <parameter type-id='type-id-585' filepath='libutil/project.c' line='235' column='1'/>
+      <parameter type-id='type-id-585' filepath='libutil/project.c' line='236' column='1'/>
       <parameter type-id='type-id-84' filepath='libutil/project.c' line='237' column='1'/>
-      <parameter type-id='type-id-572' filepath='libutil/project.c' line='238' column='1'/>
-      <parameter type-id='type-id-572' filepath='libutil/project.c' line='238' column='1'/>
-      <parameter type-id='type-id-572' filepath='libutil/project.c' line='238' column='1'/>
+      <parameter type-id='type-id-574' filepath='libutil/project.c' line='238' column='1'/>
+      <parameter type-id='type-id-574' filepath='libutil/project.c' line='238' column='1'/>
+      <parameter type-id='type-id-574' filepath='libutil/project.c' line='238' column='1'/>
       <return type-id='type-id-82'/>
     </function-decl>
     <function-decl name='gluUnProject' mangled-name='gluUnProject' filepath='libutil/project.c' line='269' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluUnProject' hash='7c80bca8a8d7b8a9'>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='234' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='234' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='234' column='1'/>
-      <parameter type-id='type-id-583' filepath='libutil/project.c' line='235' column='1'/>
-      <parameter type-id='type-id-583' filepath='libutil/project.c' line='236' column='1'/>
+      <parameter type-id='type-id-585' filepath='libutil/project.c' line='235' column='1'/>
+      <parameter type-id='type-id-585' filepath='libutil/project.c' line='236' column='1'/>
       <parameter type-id='type-id-84' filepath='libutil/project.c' line='237' column='1'/>
-      <parameter type-id='type-id-572' filepath='libutil/project.c' line='238' column='1'/>
-      <parameter type-id='type-id-572' filepath='libutil/project.c' line='238' column='1'/>
-      <parameter type-id='type-id-572' filepath='libutil/project.c' line='238' column='1'/>
+      <parameter type-id='type-id-574' filepath='libutil/project.c' line='238' column='1'/>
+      <parameter type-id='type-id-574' filepath='libutil/project.c' line='238' column='1'/>
+      <parameter type-id='type-id-574' filepath='libutil/project.c' line='238' column='1'/>
       <return type-id='type-id-82'/>
     </function-decl>
     <function-decl name='gluUnProject4' mangled-name='gluUnProject4' filepath='libutil/project.c' line='308' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluUnProject4' hash='986769162520a919'>
@@ -4787,15 +4793,15 @@
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='308' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='308' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='308' column='1'/>
-      <parameter type-id='type-id-583' filepath='libutil/project.c' line='309' column='1'/>
-      <parameter type-id='type-id-583' filepath='libutil/project.c' line='310' column='1'/>
+      <parameter type-id='type-id-585' filepath='libutil/project.c' line='309' column='1'/>
+      <parameter type-id='type-id-585' filepath='libutil/project.c' line='310' column='1'/>
       <parameter type-id='type-id-84' filepath='libutil/project.c' line='311' column='1'/>
-      <parameter type-id='type-id-580' filepath='libutil/project.c' line='312' column='1'/>
-      <parameter type-id='type-id-580' filepath='libutil/project.c' line='312' column='1'/>
-      <parameter type-id='type-id-572' filepath='libutil/project.c' line='313' column='1'/>
-      <parameter type-id='type-id-572' filepath='libutil/project.c' line='313' column='1'/>
-      <parameter type-id='type-id-572' filepath='libutil/project.c' line='313' column='1'/>
-      <parameter type-id='type-id-572' filepath='libutil/project.c' line='314' column='1'/>
+      <parameter type-id='type-id-582' filepath='libutil/project.c' line='312' column='1'/>
+      <parameter type-id='type-id-582' filepath='libutil/project.c' line='312' column='1'/>
+      <parameter type-id='type-id-574' filepath='libutil/project.c' line='313' column='1'/>
+      <parameter type-id='type-id-574' filepath='libutil/project.c' line='313' column='1'/>
+      <parameter type-id='type-id-574' filepath='libutil/project.c' line='313' column='1'/>
+      <parameter type-id='type-id-574' filepath='libutil/project.c' line='314' column='1'/>
       <return type-id='type-id-82'/>
     </function-decl>
     <function-decl name='gluPickMatrix' mangled-name='gluPickMatrix' filepath='libutil/project.c' line='348' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluPickMatrix' hash='65c5e6c9cb242a17'>
@@ -4803,12 +4809,12 @@
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='348' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='348' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/project.c' line='348' column='1'/>
-      <parameter type-id='type-id-581' filepath='libutil/project.c' line='349' column='1'/>
+      <parameter type-id='type-id-583' filepath='libutil/project.c' line='349' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
   </abi-instr>
   <abi-instr address-size='64' path='libutil/quad.c' comp-dir-path='/tmp/legendre/spack-stage/spack-stage-T0fsxk/Mesa-8.0.5/src/glu/sgi' language='LANG_C99'>
-    <class-decl name='GLUquadric' is-struct='yes' visibility='default' size-in-bits='192' filepath='libutil/quad.c' line='45' column='1' hash='4eb5368bf7a8ffda' id='type-id-585'>
+    <class-decl name='GLUquadric' is-struct='yes' visibility='default' size-in-bits='192' filepath='libutil/quad.c' line='45' column='1' hash='4eb5368bf7a8ffda' id='type-id-587'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='normals' type-id='type-id-82' visibility='default' filepath='libutil/quad.c' line='46' column='1'/>
       </data-member>
@@ -4822,50 +4828,50 @@
         <var-decl name='drawStyle' type-id='type-id-82' visibility='default' filepath='libutil/quad.c' line='49' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='128'>
-        <var-decl name='errorCallback' type-id='type-id-586' visibility='default' filepath='libutil/quad.c' line='50' column='1'/>
+        <var-decl name='errorCallback' type-id='type-id-588' visibility='default' filepath='libutil/quad.c' line='50' column='1'/>
       </data-member>
     </class-decl>
-    <typedef-decl name='GLUquadric' type-id='type-id-585' size-in-bits='192' filepath='../../../include/GL/glu.h' line='275' column='1' hash='ee05d1c8801adb83' id='type-id-587'/>
-    <typedef-decl name='GLboolean' type-id='type-id-574' size-in-bits='8' filepath='../../../include/GL/gl.h' line='150' column='1' hash='a001c849ab2c5776' id='type-id-74'/>
+    <typedef-decl name='GLUquadric' type-id='type-id-587' size-in-bits='192' filepath='../../../include/GL/glu.h' line='275' column='1' hash='ee05d1c8801adb83' id='type-id-589'/>
+    <typedef-decl name='GLboolean' type-id='type-id-576' size-in-bits='8' filepath='../../../include/GL/gl.h' line='150' column='1' hash='a001c849ab2c5776' id='type-id-74'/>
     <typedef-decl name='_GLUfuncptr' type-id='type-id-12' size-in-bits='64' filepath='../../../include/GL/glu.h' line='287' column='1' hash='61477c4d1fd8d94d' id='type-id-85'/>
-    <pointer-type-def type-id='type-id-587' size-in-bits='64' hash='60a13b667dc22aa8' id='type-id-588'/>
-    <pointer-type-def type-id='type-id-589' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-586'/>
-    <pointer-type-def type-id='type-id-573' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-12'/>
+    <pointer-type-def type-id='type-id-589' size-in-bits='64' hash='60a13b667dc22aa8' id='type-id-590'/>
+    <pointer-type-def type-id='type-id-591' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-588'/>
+    <pointer-type-def type-id='type-id-575' size-in-bits='64' hash='c66cdd9c5848f363' id='type-id-12'/>
     <function-decl name='gluNewQuadric' mangled-name='gluNewQuadric' filepath='libutil/quad.c' line='54' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluNewQuadric' hash='8d6dd888776a11fb'>
-      <return type-id='type-id-588'/>
+      <return type-id='type-id-590'/>
     </function-decl>
     <function-decl name='gluDeleteQuadric' mangled-name='gluDeleteQuadric' filepath='libutil/quad.c' line='73' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluDeleteQuadric' hash='8d6dd888776a11fb'>
-      <parameter type-id='type-id-588' filepath='libutil/quad.c' line='73' column='1'/>
+      <parameter type-id='type-id-590' filepath='libutil/quad.c' line='73' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluQuadricCallback' mangled-name='gluQuadricCallback' filepath='libutil/quad.c' line='86' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluQuadricCallback' hash='988687854d7612fd'>
-      <parameter type-id='type-id-588' filepath='libutil/quad.c' line='86' column='1'/>
+      <parameter type-id='type-id-590' filepath='libutil/quad.c' line='86' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/quad.c' line='86' column='1'/>
       <parameter type-id='type-id-85' filepath='libutil/quad.c' line='86' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluQuadricNormals' mangled-name='gluQuadricNormals' filepath='libutil/quad.c' line='99' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluQuadricNormals' hash='648097d4f5419b81'>
-      <parameter type-id='type-id-588' filepath='libutil/quad.c' line='99' column='1'/>
+      <parameter type-id='type-id-590' filepath='libutil/quad.c' line='99' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/quad.c' line='99' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluQuadricTexture' mangled-name='gluQuadricTexture' filepath='libutil/quad.c' line='114' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluQuadricTexture' hash='eb79cda71d370601'>
-      <parameter type-id='type-id-588' filepath='libutil/quad.c' line='114' column='1'/>
+      <parameter type-id='type-id-590' filepath='libutil/quad.c' line='114' column='1'/>
       <parameter type-id='type-id-74' filepath='libutil/quad.c' line='114' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluQuadricOrientation' mangled-name='gluQuadricOrientation' filepath='libutil/quad.c' line='120' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluQuadricOrientation' hash='648097d4f5419b81'>
-      <parameter type-id='type-id-588' filepath='libutil/quad.c' line='99' column='1'/>
+      <parameter type-id='type-id-590' filepath='libutil/quad.c' line='99' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/quad.c' line='99' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluQuadricDrawStyle' mangled-name='gluQuadricDrawStyle' filepath='libutil/quad.c' line='134' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluQuadricDrawStyle' hash='648097d4f5419b81'>
-      <parameter type-id='type-id-588' filepath='libutil/quad.c' line='99' column='1'/>
+      <parameter type-id='type-id-590' filepath='libutil/quad.c' line='99' column='1'/>
       <parameter type-id='type-id-41' filepath='libutil/quad.c' line='99' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluCylinder' mangled-name='gluCylinder' filepath='libutil/quad.c' line='150' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluCylinder' hash='ca443fb31e86abfd'>
-      <parameter type-id='type-id-588' filepath='libutil/quad.c' line='150' column='1'/>
+      <parameter type-id='type-id-590' filepath='libutil/quad.c' line='150' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/quad.c' line='150' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/quad.c' line='150' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/quad.c' line='151' column='1'/>
@@ -4874,7 +4880,7 @@
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluDisk' mangled-name='gluDisk' filepath='libutil/quad.c' line='424' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluDisk' hash='cda4f56ff443bd89'>
-      <parameter type-id='type-id-588' filepath='libutil/quad.c' line='424' column='1'/>
+      <parameter type-id='type-id-590' filepath='libutil/quad.c' line='424' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/quad.c' line='424' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/quad.c' line='424' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/quad.c' line='425' column='1'/>
@@ -4882,7 +4888,7 @@
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluPartialDisk' mangled-name='gluPartialDisk' filepath='libutil/quad.c' line='431' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluPartialDisk' hash='46a97b209458543b'>
-      <parameter type-id='type-id-588' filepath='libutil/quad.c' line='431' column='1'/>
+      <parameter type-id='type-id-590' filepath='libutil/quad.c' line='431' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/quad.c' line='431' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/quad.c' line='432' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/quad.c' line='432' column='1'/>
@@ -4892,13 +4898,13 @@
       <return type-id='type-id-19'/>
     </function-decl>
     <function-decl name='gluSphere' mangled-name='gluSphere' filepath='libutil/quad.c' line='694' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluSphere' hash='39996f110352638e'>
-      <parameter type-id='type-id-588' filepath='libutil/quad.c' line='694' column='1'/>
+      <parameter type-id='type-id-590' filepath='libutil/quad.c' line='694' column='1'/>
       <parameter type-id='type-id-501' filepath='libutil/quad.c' line='694' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/quad.c' line='694' column='1'/>
       <parameter type-id='type-id-82' filepath='libutil/quad.c' line='694' column='1'/>
       <return type-id='type-id-19'/>
     </function-decl>
-    <function-type size-in-bits='64' hash='d97f95fe79cacdf1' id='type-id-589'>
+    <function-type size-in-bits='64' hash='d97f95fe79cacdf1' id='type-id-591'>
       <parameter type-id='type-id-82'/>
       <return type-id='type-id-19'/>
     </function-type>
@@ -4906,11 +4912,11 @@
   <abi-instr address-size='64' path='libutil/registry.c' comp-dir-path='/tmp/legendre/spack-stage/spack-stage-T0fsxk/Mesa-8.0.5/src/glu/sgi' language='LANG_C99'>
     <function-decl name='gluGetString' mangled-name='gluGetString' filepath='libutil/registry.c' line='44' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluGetString' hash='648097d4f5419b81'>
       <parameter type-id='type-id-41' filepath='libutil/error.c' line='66' column='1'/>
-      <return type-id='type-id-577'/>
+      <return type-id='type-id-579'/>
     </function-decl>
     <function-decl name='gluCheckExtension' mangled-name='gluCheckExtension' filepath='libutil/registry.c' line='63' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='gluCheckExtension' hash='e8e528911feeed4f'>
-      <parameter type-id='type-id-577' filepath='libutil/registry.c' line='63' column='1'/>
-      <parameter type-id='type-id-577' filepath='libutil/registry.c' line='63' column='1'/>
+      <parameter type-id='type-id-579' filepath='libutil/registry.c' line='63' column='1'/>
+      <parameter type-id='type-id-579' filepath='libutil/registry.c' line='63' column='1'/>
       <return type-id='type-id-74'/>
     </function-decl>
   </abi-instr>
