@@ -630,6 +630,31 @@ die_function_type_is_method_type(const reader& rdr,
 				 bool& is_static);
 
 static string
+die_union_flat_representation(reader&		rdr,
+			      const Dwarf_Die*	die,
+			      const string&	indent,
+			      bool		one_line,
+			      bool		qualified_names,
+			      size_t		where_offset);
+
+static string
+die_class_flat_representation(reader&		rdr,
+			      const Dwarf_Die*	die,
+			      const string&	indent,
+			      bool		one_line,
+			      bool		qualified_names,
+			      size_t		where_offset);
+
+static string
+die_class_or_union_flat_representation(reader&		rdr,
+				       const Dwarf_Die* die,
+				       const string&	indent,
+				       bool		one_line,
+				       bool		qualified_names,
+				       size_t		where_offset);
+
+
+static string
 die_pretty_print_type(reader& rdr,
 		      const Dwarf_Die* die,
 		      size_t where_offset);
@@ -10147,6 +10172,291 @@ die_function_signature(const reader& rdr,
   return repr;
 }
 
+static string
+die_union_flat_representation(reader&		rdr,
+			      const Dwarf_Die*	die,
+			      const string&	indent,
+			      bool		one_line,
+			      bool		qualified_names,
+			      size_t		where_offset)
+{
+  int tag = dwarf_tag(const_cast<Dwarf_Die*>(die));
+
+  string repr = indent;
+  string local_indent = "  ";
+
+  if (tag == DW_TAG_union_type)
+    repr += "union";
+  else
+    ABG_ASSERT_NOT_REACHED;
+
+  repr += " ";
+
+  if (!die_is_anonymous(die))
+    repr += qualified_names
+      ? die_qualified_name(rdr, die, where_offset)
+      : die_name(die);
+
+  repr += "{";
+
+  Dwarf_Die child;
+  if (get_member_child_die(die, &child))
+    {
+    }
+
+  if (one_line)
+    repr += "}";
+  else
+    repr += indent + "}";
+
+  return repr;
+}
+
+static string
+die_class_flat_representation(reader&		rdr,
+			      const Dwarf_Die*	die,
+			      const string&	indent,
+			      bool		one_line,
+			      bool		qualified_names,
+			      size_t		where_offset)
+{
+  int tag = dwarf_tag(const_cast<Dwarf_Die*>(die));
+
+  string repr = indent;
+  string local_indent = "  ";
+
+  if (tag == DW_TAG_union_type)
+    repr += "union";
+  else if (tag == DW_TAG_structure_type)
+    repr += "struct";
+  else if (tag == DW_TAG_class_type)
+    repr += "class";
+  else
+    ABG_ASSERT_NOT_REACHED;
+
+  repr += " ";
+
+  if (!die_is_anonymous(die))
+    repr += qualified_names
+      ? die_qualified_name(rdr, die, where_offset)
+      : die_name(die);
+
+  repr += "{";
+
+  if (one_line)
+    repr += "}";
+  else
+    repr += indent + "}";
+
+  return repr;
+}
+
+// TODO: FINISHI THIS!
+static string
+die_class_or_union_flat_representation(reader&		rdr,
+				       const Dwarf_Die* die,
+				       const string&	indent,
+				       bool		one_line,
+				       bool		qualified_names,
+				       size_t		where_offset)
+{
+  if (!die)
+    return string();
+
+  int tag = dwarf_tag(const_cast<Dwarf_Die*>(die));
+  if (tag != DW_TAG_class_type
+      && tag != DW_TAG_structure_type
+      && tag != DW_TAG_union_type)
+    return string();
+
+  switch (tag)
+    {
+    case DW_TAG_structure_type:
+    case DW_TAG_class_type:
+      return die_class_flat_representation(rdr, die, indent, one_line,
+					   qualified_names, where_offset);
+      break;
+    case DW_TAG_union_type:
+      return die_union_flat_representation(rdr, die, indent, one_line,
+					   qualified_names, where_offset);
+      break;
+    default:
+      ABG_ASSERT_NOT_REACHED;
+    }
+}
+
+// TODO: finish this!
+#if 0
+
+static string
+die_type_name(reader&		rdr,
+	      const Dwarf_Die*	die,
+	      bool		qualified,
+	      size_t		where_offset)
+{
+    if (!die
+      || (!die_is_type(die)
+	  && dwarf_tag(const_cast<Dwarf_Die*>(die)) != DW_TAG_subprogram))
+    return "";
+
+  string repr;
+
+  int tag = dwarf_tag(const_cast<Dwarf_Die*>(die));
+  switch (tag)
+    {
+    case DW_TAG_string_type:
+      // For now, we won't try to go get the actual representation of
+      // the string because this would make things more complicated;
+      // for that we'd need to interpret some location expressions to
+      // get the length of the string.  And for dynamically allocated
+      // strings, the result of the location expression evaluation
+      // might not even be a constant.  So at the moment I consider
+      // this to be a lot of hassle for no great return.  Until proven
+      // otherwise, of course.
+      repr = "string type";
+
+    case DW_TAG_unspecified_type:
+    case DW_TAG_ptr_to_member_type:
+      break;
+
+    case DW_TAG_namespace:
+      repr =
+	qualified
+	? rdr.get_die_qualified_type_name(die, where_offset)
+	: die_name(die);
+      break;
+
+    case DW_TAG_base_type:
+      repr = qualified
+	? rdr.get_die_qualified_type_name(die, where_offset)
+	: die_name(die);
+      break;
+
+    case DW_TAG_typedef:
+      repr = qualified
+	? die_qualified_type_name_empty(rdr, die,
+					where_offset,
+					qualified_name)
+	: die_name(die);
+      break;
+
+    case DW_TAG_const_type:
+    case DW_TAG_volatile_type:
+    case DW_TAG_restrict_type:
+    case DW_TAG_pointer_type:
+    case DW_TAG_reference_type:
+    case DW_TAG_rvalue_reference_type:
+      repr = rdr.get_die_qualified_type_name(die, where_offset);
+      break;
+
+    case DW_TAG_enumeration_type:
+      {
+	string qualified_name =
+	  rdr.get_die_qualified_type_name(die, where_offset);
+	repr = "enum " + qualified_name;
+      }
+      break;
+
+    case DW_TAG_structure_type:
+    case DW_TAG_class_type:
+      {
+	string name = die_name(die);
+	string qualified_name =
+	  name.empty()
+	  ? die_class_or_union_flat_representation(rdr, die,
+						   /*indent=*/"",
+						   /*one_line=*/true,
+						   /*qualified_name=*/true,
+						   where_offset)
+	  : rdr.get_die_qualified_type_name(die, where_offset);
+	  rdr.get_die_qualified_type_name(die, where_offset);
+	repr = "class " + qualified_name;
+      }
+      break;
+
+    case DW_TAG_union_type:
+      {
+	string name = die_name(die);
+	string qualified_name =
+	  name.empty()
+	  ? die_class_or_union_flat_representation(rdr, die,
+						   /*indent=*/"",
+						   /*one_line=*/true,
+						   /*qualified_name=*/true,
+						   where_offset)
+	  : rdr.get_die_qualified_type_name(die, where_offset);
+	repr = "union " + qualified_name;
+      }
+      break;
+
+    case DW_TAG_array_type:
+      {
+	Dwarf_Die element_type_die;
+	if (!die_die_attribute(die, DW_AT_type, element_type_die))
+	  break;
+	string element_type_name =
+	  rdr.get_die_qualified_type_name(&element_type_die, where_offset);
+	if (element_type_name.empty())
+	  break;
+
+	array_type_def::subranges_type subranges;
+	build_subranges_from_array_type_die(rdr, die, subranges, where_offset,
+					    /*associate_type_to_die=*/false);
+
+	repr = element_type_name;
+	repr += array_type_def::subrange_type::vector_as_string(subranges);
+      }
+      break;
+
+    case DW_TAG_subrange_type:
+      {
+	// So this can be generated by Ada, on its own; that is, not
+	// as a subtype of an array.  In that case we need to handle
+	// it properly.
+
+	// For now, we consider that the pretty printed name of the
+	// subrange type is its name.  We might need something more
+	// advance, should the needs of the users get more
+	// complicated.
+	repr += die_qualified_type_name(rdr, die, where_offset);
+      }
+      break;
+
+    case DW_TAG_subroutine_type:
+    case DW_TAG_subprogram:
+      {
+	string return_type_name;
+	string class_name;
+	vector<string> parm_names;
+	bool is_const = false;
+	bool is_static = false;
+
+	die_return_and_parm_names_from_fn_type_die(rdr, die, where_offset,
+						   /*pretty_print=*/true,
+						   return_type_name, class_name,
+						   parm_names, is_const,
+						   is_static);
+	if (class_name.empty())
+	  repr = "function type";
+	else
+	  repr = "method type";
+	repr += " " + rdr.get_die_qualified_type_name(die, where_offset);
+      }
+      break;
+
+    case DW_TAG_set_type:
+    case DW_TAG_file_type:
+    case DW_TAG_packed_type:
+    case DW_TAG_thrown_type:
+    case DW_TAG_interface_type:
+    case DW_TAG_shared_type:
+      ABG_ASSERT_NOT_REACHED;
+    }
+
+  return repr;
+}
+#endif
+
 /// Return a pretty string representation of a type, for internal purposes.
 ///
 /// By internal purpose, we mean things like key-ing types for lookup
@@ -10165,9 +10475,9 @@ die_function_signature(const reader& rdr,
 ///
 /// @return the resulting pretty representation.
 static string
-die_pretty_print_type(reader& rdr,
-		      const Dwarf_Die* die,
-		      size_t where_offset)
+die_pretty_print_type(reader&		rdr,
+		      const Dwarf_Die*	die,
+		      size_t		where_offset)
 {
   if (!die
       || (!die_is_type(die)
@@ -10232,7 +10542,15 @@ die_pretty_print_type(reader& rdr,
     case DW_TAG_structure_type:
     case DW_TAG_class_type:
       {
+	string name = die_name(die);
 	string qualified_name =
+	  name.empty()
+	  ? die_class_or_union_flat_representation(rdr, die,
+						   /*indent=*/"",
+						   /*one_line=*/true,
+						   /*qualified_name=*/true,
+						   where_offset)
+	  : rdr.get_die_qualified_type_name(die, where_offset);
 	  rdr.get_die_qualified_type_name(die, where_offset);
 	repr = "class " + qualified_name;
       }
@@ -10240,8 +10558,15 @@ die_pretty_print_type(reader& rdr,
 
     case DW_TAG_union_type:
       {
+	string name = die_name(die);
 	string qualified_name =
-	  rdr.get_die_qualified_type_name(die, where_offset);
+	  name.empty()
+	  ? die_class_or_union_flat_representation(rdr, die,
+						   /*indent=*/"",
+						   /*one_line=*/true,
+						   /*qualified_name=*/true,
+						   where_offset)
+	  : rdr.get_die_qualified_type_name(die, where_offset);
 	repr = "union " + qualified_name;
       }
       break;
