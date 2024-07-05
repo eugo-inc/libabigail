@@ -13881,6 +13881,7 @@ add_or_update_union_type(reader&	 rdr,
 		continue;
 
 	      ssize_t offset_in_bits = 0;
+	      die_member_offset(rdr, &child, offset_in_bits);
 	      decl_base_sptr ty =
 		is_decl(build_ir_node_from_die(rdr, &type_die,
 					       called_from_public_decl,

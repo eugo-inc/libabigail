@@ -5626,11 +5626,11 @@
       <member-type access='private'>
         <!-- union MemoryRegionMap::RegionSetRep -->
         <union-decl name='RegionSetRep' size-in-bits='384' visibility='default' filepath='src/memory_region_map.cc' line='177' column='1' id='type-id-325'>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- char MemoryRegionMap::RegionSetRep::rep[48] -->
             <var-decl name='rep' type-id='type-id-326' visibility='default' filepath='src/memory_region_map.cc' line='178' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- void* MemoryRegionMap::RegionSetRep::align_it -->
             <var-decl name='align_it' type-id='type-id-56' visibility='default' filepath='src/memory_region_map.cc' line='179' column='1'/>
           </data-member>
@@ -12120,31 +12120,31 @@
               </data-member>
             </class-decl>
           </member-type>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- int _pad[28] -->
             <var-decl name='_pad' type-id='type-id-1519' visibility='default' filepath='/usr/include/bits/siginfo.h' line='60' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- struct {__pid_t si_pid; __uid_t si_uid;} _kill -->
             <var-decl name='_kill' type-id='type-id-1530' visibility='default' filepath='/usr/include/bits/siginfo.h' line='67' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- struct {int si_tid; int si_overrun; sigval_t si_sigval;} _timer -->
             <var-decl name='_timer' type-id='type-id-1531' visibility='default' filepath='/usr/include/bits/siginfo.h' line='75' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- struct {__pid_t si_pid; __uid_t si_uid; sigval_t si_sigval;} _rt -->
             <var-decl name='_rt' type-id='type-id-1528' visibility='default' filepath='/usr/include/bits/siginfo.h' line='83' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- struct {__pid_t si_pid; __uid_t si_uid; int si_status; __clock_t si_utime; __clock_t si_stime;} _sigchld -->
             <var-decl name='_sigchld' type-id='type-id-1525' visibility='default' filepath='/usr/include/bits/siginfo.h' line='93' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- struct {void* si_addr;} _sigfault -->
             <var-decl name='_sigfault' type-id='type-id-1533' visibility='default' filepath='/usr/include/bits/siginfo.h' line='99' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- struct {long int si_band; int si_fd;} _sigpoll -->
             <var-decl name='_sigpoll' type-id='type-id-1532' visibility='default' filepath='/usr/include/bits/siginfo.h' line='106' column='1'/>
           </data-member>
@@ -12181,11 +12181,11 @@
     <typedef-decl name='time_t' type-id='type-id-1534' filepath='/usr/include/time.h' line='76' column='1' id='type-id-1512'/>
     <!-- union sigval -->
     <union-decl name='sigval' size-in-bits='64' visibility='default' filepath='/usr/include/bits/siginfo.h' line='34' column='1' id='type-id-1537'>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <!-- int sigval::sival_int -->
         <var-decl name='sival_int' type-id='type-id-1' visibility='default' filepath='/usr/include/bits/siginfo.h' line='35' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <!-- void* sigval::sival_ptr -->
         <var-decl name='sival_ptr' type-id='type-id-56' visibility='default' filepath='/usr/include/bits/siginfo.h' line='36' column='1'/>
       </data-member>
@@ -13987,11 +13987,11 @@
       <member-type access='public'>
         <!-- union {unsigned int __wch; char __wchb[4];} -->
         <union-decl name='__anonymous_union__' size-in-bits='32' is-anonymous='yes' visibility='default' filepath='/usr/include/wchar.h' line='87' column='1' id='type-id-1735'>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- unsigned int __wch -->
             <var-decl name='__wch' type-id='type-id-1535' visibility='default' filepath='/usr/include/wchar.h' line='89' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- char __wchb[4] -->
             <var-decl name='__wchb' type-id='type-id-1693' visibility='default' filepath='/usr/include/wchar.h' line='93' column='1'/>
           </data-member>
@@ -15462,19 +15462,19 @@
         <member-type access='private'>
           <!-- union {const char* str; void* ptr; int64_t snum; uint64_t unum;} -->
           <union-decl name='__anonymous_union__' size-in-bits='64' is-anonymous='yes' visibility='default' filepath='src/internal_logging.h' line='91' column='1' id='type-id-1945'>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <!-- const char* str -->
               <var-decl name='str' type-id='type-id-60' visibility='default' filepath='src/internal_logging.h' line='92' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <!-- void* ptr -->
               <var-decl name='ptr' type-id='type-id-56' visibility='default' filepath='src/internal_logging.h' line='93' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <!-- int64_t snum -->
               <var-decl name='snum' type-id='type-id-78' visibility='default' filepath='src/internal_logging.h' line='94' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <!-- uint64_t unum -->
               <var-decl name='unum' type-id='type-id-16' visibility='default' filepath='src/internal_logging.h' line='95' column='1'/>
             </data-member>

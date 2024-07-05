@@ -4773,10 +4773,10 @@
                 </data-member>
               </class-decl>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='' type-id='e7f43f72' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='936' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='locale' type-id='8f92235e' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='975' column='1'/>
             </data-member>
           </union-decl>
@@ -4793,10 +4793,10 @@
                 </data-member>
               </class-decl>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='' type-id='e7f43f73' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='926' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='imsi' type-id='8f92235e' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='932' column='1'/>
             </data-member>
           </union-decl>
@@ -4813,10 +4813,10 @@
                 </data-member>
               </class-decl>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='' type-id='e7f43f74' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1064' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='screenSize' type-id='8f92235e' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1068' column='1'/>
             </data-member>
           </union-decl>
@@ -4833,10 +4833,10 @@
                 </data-member>
               </class-decl>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='' type-id='e7f43f75' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1143' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='screenSizeDp' type-id='8f92235e' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1147' column='1'/>
             </data-member>
           </union-decl>
@@ -4853,10 +4853,10 @@
                 </data-member>
               </class-decl>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='' type-id='e7f43f76' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1080' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='version' type-id='8f92235e' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1086' column='1'/>
             </data-member>
           </union-decl>
@@ -4879,10 +4879,10 @@
                 </data-member>
               </class-decl>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='' type-id='e7f43f77' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1046' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='input' type-id='8f92235e' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1052' column='1'/>
             </data-member>
           </union-decl>
@@ -4902,10 +4902,10 @@
                 </data-member>
               </class-decl>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='' type-id='e7f43f78' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1006' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='screenType' type-id='8f92235e' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1011' column='1'/>
             </data-member>
           </union-decl>
@@ -4925,10 +4925,10 @@
                 </data-member>
               </class-decl>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='' type-id='e7f43f79' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1184' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='screenConfig2' type-id='8f92235e' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1189' column='1'/>
             </data-member>
           </union-decl>
@@ -4948,10 +4948,10 @@
                 </data-member>
               </class-decl>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='' type-id='e7f43f7a' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1134' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='screenConfig' type-id='8f92235e' visibility='default' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1139' column='1'/>
             </data-member>
           </union-decl>
@@ -6516,13 +6516,13 @@
             <class-decl name='__rep' size-in-bits='96' is-struct='yes' visibility='default' filepath='external/libcxx/include/string' line='775' column='1' id='ca9cbb0d'>
               <member-type access='public'>
                 <union-decl name='__anonymous_union__' size-in-bits='96' is-anonymous='yes' visibility='default' filepath='external/libcxx/include/string' line='777' column='1' id='ac5ab59e'>
-                  <data-member access='public'>
+                  <data-member access='public' layout-offset-in-bits='0'>
                     <var-decl name='__l' type-id='eb6fbf8c' visibility='default' filepath='external/libcxx/include/string' line='779' column='1'/>
                   </data-member>
-                  <data-member access='public'>
+                  <data-member access='public' layout-offset-in-bits='0'>
                     <var-decl name='__s' type-id='801f5164' visibility='default' filepath='external/libcxx/include/string' line='780' column='1'/>
                   </data-member>
-                  <data-member access='public'>
+                  <data-member access='public' layout-offset-in-bits='0'>
                     <var-decl name='__r' type-id='b392097c' visibility='default' filepath='external/libcxx/include/string' line='781' column='1'/>
                   </data-member>
                 </union-decl>
@@ -6536,20 +6536,20 @@
             <class-decl name='__short' size-in-bits='96' is-struct='yes' visibility='default' filepath='external/libcxx/include/string' line='754' column='1' id='801f5164'>
               <member-type access='public'>
                 <union-decl name='__anonymous_union__1' size-in-bits='8' is-anonymous='yes' visibility='default' filepath='external/libcxx/include/string' line='756' column='1' id='ac5ab59f'>
-                  <data-member access='public'>
+                  <data-member access='public' layout-offset-in-bits='0'>
                     <var-decl name='__size_' type-id='002ac4a6' visibility='default' filepath='external/libcxx/include/string' line='758' column='1'/>
                   </data-member>
-                  <data-member access='public'>
+                  <data-member access='public' layout-offset-in-bits='0'>
                     <var-decl name='__lx' type-id='62e477b6' visibility='default' filepath='external/libcxx/include/string' line='759' column='1'/>
                   </data-member>
                 </union-decl>
               </member-type>
               <member-type access='public'>
                 <union-decl name='__anonymous_union__' size-in-bits='16' is-anonymous='yes' visibility='default' filepath='external/libcxx/include/string' line='756' column='1' id='ac5ab5a0'>
-                  <data-member access='public'>
+                  <data-member access='public' layout-offset-in-bits='0'>
                     <var-decl name='__size_' type-id='002ac4a6' visibility='default' filepath='external/libcxx/include/string' line='758' column='1'/>
                   </data-member>
-                  <data-member access='public'>
+                  <data-member access='public' layout-offset-in-bits='0'>
                     <var-decl name='__lx' type-id='62e477ae' visibility='default' filepath='external/libcxx/include/string' line='759' column='1'/>
                   </data-member>
                 </union-decl>
@@ -12926,10 +12926,10 @@
     <class-decl name='AAdditionalInfoEvent' size-in-bits='512' is-struct='yes' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='419' column='1' id='fa893a23'>
       <member-type access='public'>
         <union-decl name='__anonymous_union__' size-in-bits='448' is-anonymous='yes' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='422' column='1' id='ac5ab5a1'>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='data_int32' type-id='75a6af5f' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='423' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='data_float' type-id='7722ba46' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='424' column='1'/>
           </data-member>
         </union-decl>
@@ -12974,67 +12974,67 @@
         <union-decl name='__anonymous_union__' size-in-bits='512' is-anonymous='yes' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='435' column='1' id='ac5ab5a2'>
           <member-type access='public'>
             <union-decl name='__anonymous_union__' size-in-bits='512' is-anonymous='yes' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='436' column='1' id='ac5ab5a3'>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='data' type-id='73273128' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='437' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='vector' type-id='48a1b186' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='438' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='acceleration' type-id='48a1b186' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='439' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='magnetic' type-id='48a1b186' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='440' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='temperature' type-id='a6c45d85' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='441' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='distance' type-id='a6c45d85' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='442' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='light' type-id='a6c45d85' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='443' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='pressure' type-id='a6c45d85' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='444' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='relative_humidity' type-id='a6c45d85' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='445' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='uncalibrated_gyro' type-id='f1b274b1' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='446' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='uncalibrated_magnetic' type-id='f1b274b1' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='447' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='meta_data' type-id='e3dd54c6' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='448' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='heart_rate' type-id='a4ce2d4d' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='449' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='dynamic_sensor_meta' type-id='22cf32ce' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='450' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='additional_info' type-id='1f241bc2' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='451' column='1'/>
               </data-member>
             </union-decl>
           </member-type>
           <member-type access='public'>
             <union-decl name='__anonymous_union__1' size-in-bits='512' is-anonymous='yes' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='453' column='1' id='ac5ab5a4'>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='data' type-id='c5d13f42' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='454' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='step_counter' type-id='9c313c2d' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='455' column='1'/>
               </data-member>
             </union-decl>
           </member-type>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='' type-id='ac5ab5a3' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='436' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='u64' type-id='ac5ab5a4' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='456' column='1'/>
           </data-member>
         </union-decl>
@@ -13102,13 +13102,13 @@
               </data-member>
             </class-decl>
           </member-type>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='v' type-id='c723f882' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='369' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='' type-id='e7f43f7d' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='370' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='' type-id='e7f43f7c' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='375' column='1'/>
           </data-member>
         </union-decl>
@@ -13139,10 +13139,10 @@
               </data-member>
             </class-decl>
           </member-type>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='bias' type-id='c723f882' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='400' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='' type-id='e7f43f7e' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='401' column='1'/>
           </data-member>
         </union-decl>
@@ -13162,10 +13162,10 @@
               </data-member>
             </class-decl>
           </member-type>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='uncalib' type-id='c723f882' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='392' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='' type-id='e7f43f7f' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='393' column='1'/>
           </data-member>
         </union-decl>
@@ -16497,10 +16497,10 @@
           <class-decl name='fp32' size-in-bits='32' is-struct='yes' visibility='default' filepath='frameworks/native/libs/math/include/math/half.h' line='69' column='1' id='908282ea'>
             <member-type access='public'>
               <union-decl name='__anonymous_union__' size-in-bits='32' is-anonymous='yes' visibility='default' filepath='frameworks/native/libs/math/include/math/half.h' line='70' column='1' id='ac5ab5a8'>
-                <data-member access='public'>
+                <data-member access='public' layout-offset-in-bits='0'>
                   <var-decl name='bits' type-id='8f92235e' visibility='default' filepath='frameworks/native/libs/math/include/math/half.h' line='71' column='1'/>
                 </data-member>
-                <data-member access='public'>
+                <data-member access='public' layout-offset-in-bits='0'>
                   <var-decl name='fp' type-id='a6c45d85' visibility='default' filepath='frameworks/native/libs/math/include/math/half.h' line='72' column='1'/>
                 </data-member>
               </union-decl>
@@ -17249,16 +17249,16 @@
                   </data-member>
                 </class-decl>
               </member-type>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f81' visibility='default' filepath='frameworks/native/libs/math/include/math/quat.h' line='66' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='xyzw' type-id='3702b69c' visibility='default' filepath='frameworks/native/libs/math/include/math/quat.h' line='67' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='xyz' type-id='97b5500f' visibility='default' filepath='frameworks/native/libs/math/include/math/quat.h' line='68' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='xy' type-id='adb150ce' visibility='default' filepath='frameworks/native/libs/math/include/math/quat.h' line='69' column='1'/>
               </data-member>
             </union-decl>
@@ -17312,13 +17312,13 @@
                   </data-member>
                 </class-decl>
               </member-type>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f84' visibility='default' filepath='frameworks/native/libs/math/include/math/vec2.h' line='50' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f83' visibility='default' filepath='frameworks/native/libs/math/include/math/vec2.h' line='51' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f82' visibility='default' filepath='frameworks/native/libs/math/include/math/vec2.h' line='52' column='1'/>
               </data-member>
             </union-decl>
@@ -17375,13 +17375,13 @@
                   </data-member>
                 </class-decl>
               </member-type>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f87' visibility='default' filepath='frameworks/native/libs/math/include/math/vec2.h' line='50' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f86' visibility='default' filepath='frameworks/native/libs/math/include/math/vec2.h' line='51' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f85' visibility='default' filepath='frameworks/native/libs/math/include/math/vec2.h' line='52' column='1'/>
               </data-member>
             </union-decl>
@@ -17447,22 +17447,22 @@
                   </data-member>
                 </class-decl>
               </member-type>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f8a' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='48' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f89' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='49' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f88' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='50' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='xy' type-id='36acd966' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='51' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='st' type-id='36acd966' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='52' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='rg' type-id='36acd966' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='53' column='1'/>
               </data-member>
             </union-decl>
@@ -17515,22 +17515,22 @@
                   </data-member>
                 </class-decl>
               </member-type>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f7d' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='48' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f8c' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='49' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f8b' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='50' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='xy' type-id='adb150ce' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='51' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='st' type-id='adb150ce' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='52' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='rg' type-id='adb150ce' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='53' column='1'/>
               </data-member>
             </union-decl>
@@ -17589,31 +17589,31 @@
                   </data-member>
                 </class-decl>
               </member-type>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f81' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='48' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f8e' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='49' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='' type-id='e7f43f8d' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='50' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='xy' type-id='adb150ce' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='51' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='st' type-id='adb150ce' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='52' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='rg' type-id='adb150ce' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='53' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='xyz' type-id='97b5500f' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='54' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='stp' type-id='97b5500f' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='55' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='rgb' type-id='97b5500f' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='56' column='1'/>
               </data-member>
             </union-decl>

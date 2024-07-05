@@ -5689,11 +5689,11 @@
       <member-type access='public'>
         <!-- union {unsigned int __wch; char __wchb[4];} -->
         <union-decl name='__anonymous_union__' size-in-bits='32' is-anonymous='yes' visibility='default' filepath='/usr/include/wchar.h' line='87' column='1' id='type-id-88'>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- unsigned int __wch -->
             <var-decl name='__wch' type-id='type-id-51' visibility='default' filepath='/usr/include/wchar.h' line='89' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <!-- char __wchb[4] -->
             <var-decl name='__wchb' type-id='type-id-8' visibility='default' filepath='/usr/include/wchar.h' line='93' column='1'/>
           </data-member>
@@ -9177,15 +9177,15 @@
           </data-member>
         </class-decl>
       </member-type>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <!-- pthread_mutex_t::__pthread_mutex_s pthread_mutex_t::__data -->
         <var-decl name='__data' type-id='type-id-405' visibility='default' filepath='/usr/include/bits/pthreadtypes.h' line='101' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <!-- char pthread_mutex_t::__size[40] -->
         <var-decl name='__size' type-id='type-id-378' visibility='default' filepath='/usr/include/bits/pthreadtypes.h' line='102' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <!-- long int pthread_mutex_t::__align -->
         <var-decl name='__align' type-id='type-id-41' visibility='default' filepath='/usr/include/bits/pthreadtypes.h' line='103' column='1'/>
       </data-member>

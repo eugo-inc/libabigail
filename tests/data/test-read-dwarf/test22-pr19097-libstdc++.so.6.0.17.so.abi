@@ -5651,13 +5651,13 @@
           </data-member>
         </class-decl>
       </member-type>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__data' type-id='type-id-250' visibility='default' filepath='/usr/include/bits/pthreadtypes.h' line='101' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__size' type-id='type-id-238' visibility='default' filepath='/usr/include/bits/pthreadtypes.h' line='102' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__align' type-id='type-id-143' visibility='default' filepath='/usr/include/bits/pthreadtypes.h' line='103' column='1'/>
       </data-member>
     </union-decl>
@@ -6967,10 +6967,10 @@
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' size-in-bits='64' is-struct='yes' is-anonymous='yes' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/type_traits' line='1650' column='1' id='type-id-695'/>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='__data' type-id='type-id-491' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/type_traits' line='1649' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='__align' type-id='type-id-695' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/type_traits' line='1650' column='1'/>
             </data-member>
           </union-decl>
@@ -7468,10 +7468,10 @@
     <class-decl name='__mbstate_t' size-in-bits='64' is-struct='yes' naming-typedef-id='type-id-751' visibility='default' filepath='/usr/include/wchar.h' line='84' column='1' id='type-id-759'>
       <member-type access='public'>
         <union-decl name='__anonymous_union__' size-in-bits='32' is-anonymous='yes' visibility='default' filepath='/usr/include/wchar.h' line='87' column='1' id='type-id-760'>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='__wch' type-id='type-id-43' visibility='default' filepath='/usr/include/wchar.h' line='89' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='__wchb' type-id='type-id-741' visibility='default' filepath='/usr/include/wchar.h' line='93' column='1'/>
           </data-member>
         </union-decl>
@@ -14984,13 +14984,13 @@
           </data-member>
         </class-decl>
       </member-type>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__data' type-id='type-id-1398' visibility='default' filepath='/usr/include/bits/pthreadtypes.h' line='127' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__size' type-id='type-id-1393' visibility='default' filepath='/usr/include/bits/pthreadtypes.h' line='128' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__align' type-id='type-id-322' visibility='default' filepath='/usr/include/bits/pthreadtypes.h' line='129' column='1'/>
       </data-member>
     </union-decl>
@@ -15241,16 +15241,16 @@
                     </data-member>
                   </class-decl>
                 </member-type>
-                <data-member access='public'>
+                <data-member access='public' layout-offset-in-bits='0'>
                   <var-decl name='_M_iterator' type-id='type-id-1478' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/debug/formatter.h' line='166' column='1'/>
                 </data-member>
-                <data-member access='public'>
+                <data-member access='public' layout-offset-in-bits='0'>
                   <var-decl name='_M_sequence' type-id='type-id-1479' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/debug/formatter.h' line='174' column='1'/>
                 </data-member>
-                <data-member access='public'>
+                <data-member access='public' layout-offset-in-bits='0'>
                   <var-decl name='_M_integer' type-id='type-id-1477' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/debug/formatter.h' line='181' column='1'/>
                 </data-member>
-                <data-member access='public'>
+                <data-member access='public' layout-offset-in-bits='0'>
                   <var-decl name='_M_string' type-id='type-id-1476' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/debug/formatter.h' line='188' column='1'/>
                 </data-member>
               </union-decl>
@@ -18455,24 +18455,24 @@
       </class-decl>
       <class-decl name='unary_function&lt;const std::__regex::_PatternCursor&amp;, bool&gt;' size-in-bits='8' is-struct='yes' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/bits/stl_function.h' line='103' column='1' id='type-id-1883'/>
       <union-decl name='_Any_data' size-in-bits='128' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/functional' line='1660' column='1' id='type-id-1707'>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_unused' type-id='type-id-1902' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/functional' line='1675' column='1'/>
         </data-member>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_pod_data' type-id='type-id-1690' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/functional' line='1676' column='1'/>
         </data-member>
       </union-decl>
       <union-decl name='_Nocopy_types' size-in-bits='128' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/functional' line='1652' column='1' id='type-id-1902'>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_object' type-id='type-id-38' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/functional' line='1654' column='1'/>
         </data-member>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_const_object' type-id='type-id-38' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/functional' line='1655' column='1'/>
         </data-member>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_function_pointer' type-id='type-id-111' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/functional' line='1656' column='1'/>
         </data-member>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_member_pointer' type-id='type-id-1692' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/functional' line='1657' column='1'/>
         </data-member>
       </union-decl>
@@ -32135,7 +32135,7 @@
         </member-type>
         <member-type access='private'>
           <union-decl name='_Block_record' size-in-bits='64' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/ext/mt_allocator.h' line='197' column='1' id='type-id-3574'>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='_M_next' type-id='type-id-3575' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/ext/mt_allocator.h' line='200' column='1'/>
             </data-member>
           </union-decl>
@@ -32208,10 +32208,10 @@
         </member-type>
         <member-type access='private'>
           <union-decl name='_Block_record' size-in-bits='64' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/ext/mt_allocator.h' line='282' column='1' id='type-id-3582'>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='_M_next' type-id='type-id-3583' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/ext/mt_allocator.h' line='285' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='_M_thread_id' type-id='type-id-110' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/ext/mt_allocator.h' line='288' column='1'/>
             </data-member>
           </union-decl>
@@ -32790,10 +32790,10 @@
         </member-type>
         <member-type access='protected'>
           <union-decl name='_Obj' size-in-bits='64' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/ext/pool_allocator.h' line='85' column='1' id='type-id-3663'>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='_M_free_list_link' type-id='type-id-3652' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/ext/pool_allocator.h' line='87' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='_M_client_data' type-id='type-id-738' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-wfh0ig/gcc-4.7.4/x86_64-unknown-linux-gnu/libstdc++-v3/include/ext/pool_allocator.h' line='88' column='1'/>
             </data-member>
           </union-decl>

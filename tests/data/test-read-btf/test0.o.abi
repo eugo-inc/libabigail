@@ -52,10 +52,10 @@
     <typedef-decl name='foo_type' type-id='type-id-9' id='type-id-20'/>
     <typedef-decl name='u_type' type-id='type-id-21' id='type-id-22'/>
     <union-decl name='u_type' size-in-bits='64' visibility='default' id='type-id-21'>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='m0' type-id='type-id-23' visibility='default'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='m1' type-id='type-id-24' visibility='default'/>
       </data-member>
     </union-decl>

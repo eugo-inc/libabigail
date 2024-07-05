@@ -16,10 +16,10 @@
       </data-member>
     </class-decl>
     <union-decl name='A' size-in-bits='64' visibility='default' filepath='tests/data/test-read-common/test-PR26568-2.c' line='4' column='1' id='type-id-5'>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='' type-id='type-id-3' visibility='default'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='' type-id='type-id-4' visibility='default'/>
       </data-member>
     </union-decl>

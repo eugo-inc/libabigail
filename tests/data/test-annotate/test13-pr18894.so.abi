@@ -3237,11 +3237,11 @@
     <typedef-decl name='DBusWatchToggledFunction' type-id='type-id-109' filepath='../dbus/dbus-connection.h' line='97' column='1' id='type-id-138'/>
     <!-- union DBusGUID -->
     <union-decl name='DBusGUID' size-in-bits='128' visibility='default' filepath='../dbus/dbus-internals.h' line='351' column='1' id='type-id-168'>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <!-- dbus_uint32_t DBusGUID::as_uint32s[4] -->
         <var-decl name='as_uint32s' type-id='type-id-157' visibility='default' filepath='../dbus/dbus-internals.h' line='352' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <!-- char DBusGUID::as_bytes[16] -->
         <var-decl name='as_bytes' type-id='type-id-155' visibility='default' filepath='../dbus/dbus-internals.h' line='353' column='1'/>
       </data-member>

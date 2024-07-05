@@ -4156,6 +4156,7 @@ write_union_decl(const union_decl_sptr& d,
 				   /*is_const=*/false,
 				   /*is_static=*/is_static,
 				   o);
+	  write_layout_offset(*data, o);
 	  o << ">\n";
 
 	  write_var_decl(*data, ctxt, is_static,

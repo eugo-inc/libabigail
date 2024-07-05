@@ -1795,10 +1795,10 @@
     <class-decl name='__mbstate_t' size-in-bits='64' is-struct='yes' naming-typedef-id='type-id-50' visibility='default' filepath='/usr/include/wchar.h' line='82' column='1' id='type-id-51'>
       <member-type access='public'>
         <union-decl name='__anonymous_union__' size-in-bits='32' is-anonymous='yes' visibility='default' filepath='/usr/include/wchar.h' line='85' column='1' id='type-id-52'>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='__wch' type-id='type-id-53' visibility='default' filepath='/usr/include/wchar.h' line='88' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='__wchb' type-id='type-id-23' visibility='default' filepath='/usr/include/wchar.h' line='92' column='1'/>
           </data-member>
         </union-decl>
@@ -1947,13 +1947,13 @@
           </data-member>
         </class-decl>
       </member-type>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__data' type-id='type-id-106' visibility='default' filepath='/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h' line='151' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__size' type-id='type-id-21' visibility='default' filepath='/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h' line='152' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__align' type-id='type-id-45' visibility='default' filepath='/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h' line='153' column='1'/>
       </data-member>
     </union-decl>
@@ -1986,13 +1986,13 @@
           </data-member>
         </class-decl>
       </member-type>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__data' type-id='type-id-108' visibility='default' filepath='/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h' line='125' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__size' type-id='type-id-19' visibility='default' filepath='/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h' line='126' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__align' type-id='type-id-44' visibility='default' filepath='/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h' line='127' column='1'/>
       </data-member>
     </union-decl>
@@ -11071,10 +11071,10 @@
       <class-decl name='aligned_storage&lt;16, 8&gt;' size-in-bits='8' is-struct='yes' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1881' column='1' id='type-id-2737'>
         <member-type access='public'>
           <union-decl name='type' size-in-bits='128' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1883' column='1' id='type-id-2738'>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='__data' type-id='type-id-111' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1885' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='__align' type-id='type-id-3073' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1886' column='1'/>
             </data-member>
           </union-decl>
@@ -11083,10 +11083,10 @@
       <class-decl name='aligned_storage&lt;32, 8&gt;' size-in-bits='8' is-struct='yes' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1881' column='1' id='type-id-2739'>
         <member-type access='public'>
           <union-decl name='type' size-in-bits='256' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1883' column='1' id='type-id-2740'>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='__data' type-id='type-id-112' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1885' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='__align' type-id='type-id-3073' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1886' column='1'/>
             </data-member>
           </union-decl>
@@ -11098,10 +11098,10 @@
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' size-in-bits='64' is-struct='yes' is-anonymous='yes' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1886' column='1' id='type-id-3073'/>
             </member-type>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='__data' type-id='type-id-114' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1885' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='__align' type-id='type-id-3073' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='1886' column='1'/>
             </data-member>
           </union-decl>
@@ -12117,10 +12117,10 @@
       <typedef-decl name='size_t' type-id='type-id-96' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/x86_64-linux-gnu/c++/4.9/bits/c++config.h' line='188' column='1' id='type-id-97'/>
       <typedef-decl name='true_type' type-id='type-id-1169' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/type_traits' line='87' column='1' id='type-id-3307'/>
       <union-decl name='_Any_data' size-in-bits='128' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/functional' line='1764' column='1' id='type-id-474'>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_unused' type-id='type-id-3308' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/functional' line='1779' column='1'/>
         </data-member>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_pod_data' type-id='type-id-11' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/functional' line='1780' column='1'/>
         </data-member>
         <member-function access='public' static='yes'>
@@ -12263,16 +12263,16 @@
         </member-function>
       </union-decl>
       <union-decl name='_Nocopy_types' size-in-bits='128' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/functional' line='1756' column='1' id='type-id-3308'>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_object' type-id='type-id-57' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/functional' line='1758' column='1'/>
         </data-member>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_const_object' type-id='type-id-57' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/functional' line='1759' column='1'/>
         </data-member>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_function_pointer' type-id='type-id-2498' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/functional' line='1760' column='1'/>
         </data-member>
-        <data-member access='public'>
+        <data-member access='public' layout-offset-in-bits='0'>
           <var-decl name='_M_member_pointer' type-id='type-id-124' visibility='default' filepath='/usr/bin/../lib/gcc/x86_64-linux-gnu/4.9/../../../../include/c++/4.9/functional' line='1761' column='1'/>
         </data-member>
       </union-decl>
@@ -16001,10 +16001,10 @@
         <class-decl name='aligned_storage&lt;mongo::executor::RemoteCommandResponse&gt;' size-in-bits='320' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='120' column='1' id='type-id-176'>
           <member-type access='private'>
             <union-decl name='dummy_u' size-in-bits='320' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='128' column='1' id='type-id-3434'>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='data' type-id='type-id-19' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='130' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='aligner_' type-id='type-id-3423' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='132' column='1'/>
               </data-member>
             </union-decl>
@@ -16028,10 +16028,10 @@
         <class-decl name='aligned_storage&lt;mongo::executor::TaskExecutor::CallbackHandle&gt;' size-in-bits='128' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='120' column='1' id='type-id-178'>
           <member-type access='private'>
             <union-decl name='dummy_u' size-in-bits='128' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='128' column='1' id='type-id-3435'>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='data' type-id='type-id-11' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='130' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='aligner_' type-id='type-id-3423' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='132' column='1'/>
               </data-member>
             </union-decl>
@@ -16055,10 +16055,10 @@
         <class-decl name='aligned_storage&lt;mongo::executor::TaskExecutor::EventHandle&gt;' size-in-bits='128' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='120' column='1' id='type-id-180'>
           <member-type access='private'>
             <union-decl name='dummy_u' size-in-bits='128' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='128' column='1' id='type-id-3436'>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='data' type-id='type-id-11' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='130' column='1'/>
               </data-member>
-              <data-member access='public'>
+              <data-member access='public' layout-offset-in-bits='0'>
                 <var-decl name='aligner_' type-id='type-id-3423' visibility='default' filepath='src/third_party/boost-1.56.0/boost/optional/optional.hpp' line='132' column='1'/>
               </data-member>
             </union-decl>

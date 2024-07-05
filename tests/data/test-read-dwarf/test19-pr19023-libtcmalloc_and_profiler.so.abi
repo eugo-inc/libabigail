@@ -3423,10 +3423,10 @@
       </member-type>
       <member-type access='private'>
         <union-decl name='RegionSetRep' size-in-bits='384' visibility='default' filepath='src/memory_region_map.cc' line='177' column='1' id='type-id-325'>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='rep' type-id='type-id-326' visibility='default' filepath='src/memory_region_map.cc' line='178' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='align_it' type-id='type-id-56' visibility='default' filepath='src/memory_region_map.cc' line='179' column='1'/>
           </data-member>
         </union-decl>
@@ -7349,25 +7349,25 @@
               </data-member>
             </class-decl>
           </member-type>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='_pad' type-id='type-id-1519' visibility='default' filepath='/usr/include/bits/siginfo.h' line='60' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='_kill' type-id='type-id-1530' visibility='default' filepath='/usr/include/bits/siginfo.h' line='67' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='_timer' type-id='type-id-1531' visibility='default' filepath='/usr/include/bits/siginfo.h' line='75' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='_rt' type-id='type-id-1528' visibility='default' filepath='/usr/include/bits/siginfo.h' line='83' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='_sigchld' type-id='type-id-1525' visibility='default' filepath='/usr/include/bits/siginfo.h' line='93' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='_sigfault' type-id='type-id-1533' visibility='default' filepath='/usr/include/bits/siginfo.h' line='99' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='_sigpoll' type-id='type-id-1532' visibility='default' filepath='/usr/include/bits/siginfo.h' line='106' column='1'/>
           </data-member>
         </union-decl>
@@ -7392,10 +7392,10 @@
     <typedef-decl name='sigval_t' type-id='type-id-1537' filepath='/usr/include/bits/siginfo.h' line='37' column='1' id='type-id-1529'/>
     <typedef-decl name='time_t' type-id='type-id-1534' filepath='/usr/include/time.h' line='76' column='1' id='type-id-1512'/>
     <union-decl name='sigval' size-in-bits='64' visibility='default' filepath='/usr/include/bits/siginfo.h' line='34' column='1' id='type-id-1537'>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='sival_int' type-id='type-id-1' visibility='default' filepath='/usr/include/bits/siginfo.h' line='35' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='sival_ptr' type-id='type-id-56' visibility='default' filepath='/usr/include/bits/siginfo.h' line='36' column='1'/>
       </data-member>
     </union-decl>
@@ -8519,10 +8519,10 @@
     <class-decl name='__mbstate_t' size-in-bits='64' is-struct='yes' visibility='default' filepath='/usr/include/wchar.h' line='84' column='1' id='type-id-1734'>
       <member-type access='public'>
         <union-decl name='__anonymous_union__' size-in-bits='32' is-anonymous='yes' visibility='default' filepath='/usr/include/wchar.h' line='87' column='1' id='type-id-1735'>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='__wch' type-id='type-id-1535' visibility='default' filepath='/usr/include/wchar.h' line='89' column='1'/>
           </data-member>
-          <data-member access='public'>
+          <data-member access='public' layout-offset-in-bits='0'>
             <var-decl name='__wchb' type-id='type-id-1693' visibility='default' filepath='/usr/include/wchar.h' line='93' column='1'/>
           </data-member>
         </union-decl>
@@ -9452,16 +9452,16 @@
         </member-type>
         <member-type access='private'>
           <union-decl name='__anonymous_union__' size-in-bits='64' is-anonymous='yes' visibility='default' filepath='src/internal_logging.h' line='91' column='1' id='type-id-1945'>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='str' type-id='type-id-60' visibility='default' filepath='src/internal_logging.h' line='92' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='ptr' type-id='type-id-56' visibility='default' filepath='src/internal_logging.h' line='93' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='snum' type-id='type-id-78' visibility='default' filepath='src/internal_logging.h' line='94' column='1'/>
             </data-member>
-            <data-member access='public'>
+            <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='unum' type-id='type-id-16' visibility='default' filepath='src/internal_logging.h' line='95' column='1'/>
             </data-member>
           </union-decl>

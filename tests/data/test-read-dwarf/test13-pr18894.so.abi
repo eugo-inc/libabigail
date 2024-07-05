@@ -1907,10 +1907,10 @@
     <typedef-decl name='DBusWatch' type-id='type-id-133' filepath='../dbus/dbus-connection.h' line='43' column='1' id='type-id-90'/>
     <typedef-decl name='DBusWatchToggledFunction' type-id='type-id-109' filepath='../dbus/dbus-connection.h' line='97' column='1' id='type-id-138'/>
     <union-decl name='DBusGUID' size-in-bits='128' visibility='default' filepath='../dbus/dbus-internals.h' line='351' column='1' id='type-id-168'>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='as_uint32s' type-id='type-id-157' visibility='default' filepath='../dbus/dbus-internals.h' line='352' column='1'/>
       </data-member>
-      <data-member access='public'>
+      <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='as_bytes' type-id='type-id-155' visibility='default' filepath='../dbus/dbus-internals.h' line='353' column='1'/>
       </data-member>
     </union-decl>

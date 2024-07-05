@@ -5718,6 +5718,7 @@ build_union_decl(reader& rdr,
 	  size_t offset_in_bits = 0;
 	  bool is_static = false;
 	  read_static(n, is_static);
+	  read_offset_in_bits(n, offset_in_bits);
 
 	  for (xmlNodePtr p = xmlFirstElementChild(n);
 	       p;
