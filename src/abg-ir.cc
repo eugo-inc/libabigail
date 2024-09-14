@@ -3685,6 +3685,7 @@ environment::debug_die_canonicalization_is_on() const
 {return priv_->debug_die_canonicalization_;}
 #endif // WITH_DEBUG_TYPE_CANONICALIZATION
 
+#if 0
 /// Get the vector of canonical types which have a given "string
 /// representation".
 ///
@@ -3699,9 +3700,9 @@ environment::debug_die_canonicalization_is_on() const
 /// representation @p name, or nullptr if no type with that
 /// representation exists.
 const vector<type_base_sptr>*
-environment::get_canonical_types(const char* name) const
+environment::get_canonical_types(const uint64_t h) const
 {
-  auto ti = get_canonical_types_map().find(name);
+  auto ti = get_canonical_types_map().find(h);
   if (ti == get_canonical_types_map().end())
     return nullptr;
   return &ti->second;
@@ -3729,6 +3730,7 @@ environment::get_canonical_type(const char* name, unsigned index)
     return nullptr;
   return (*types)[index].get();
 }
+#endif
 
 #ifdef WITH_DEBUG_SELF_COMPARISON
 /// Get the set of abixml type-id and the pointer value of the
@@ -15524,6 +15526,8 @@ type_base::get_canonical_type_for(type_base_sptr t)
   // "class Foo", regardless of its struct-ness. This also applies to
   // composite types which would have "class Foo" as a sub-type.
   string repr = t->get_cached_pretty_representation(/*internal=*/true);
+  hash_t h = peek_hash_value(*t);
+  ABG_ASSERT(h);
 
   // If 't' already has a canonical type 'inside' its corpus
   // (t_corpus), then this variable is going to contain that canonical
@@ -15533,13 +15537,13 @@ type_base::get_canonical_type_for(type_base_sptr t)
     env.get_canonical_types_map();
 
   type_base_sptr result;
-  environment::canonical_types_map_type::iterator i = types.find(repr);
+  environment::canonical_types_map_type::iterator i = types.find(*h);
 
   if (i == types.end())
     {
       vector<type_base_sptr> v;
       v.push_back(t);
-      types[repr] = v;
+      types[*h] = v;
       result = t;
     }
   else
@@ -19204,7 +19208,8 @@ equals(const array_type_def::subrange_type& l,
 
   if (l.get_lower_bound() != r.get_lower_bound()
       || l.get_upper_bound() != r.get_upper_bound()
-      || l.get_name() != r.get_name())
+      || l.get_name() != r.get_name()
+      || l.get_length() != r.get_length())
     {
       result = false;
       if (k)

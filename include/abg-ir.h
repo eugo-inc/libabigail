@@ -157,11 +157,11 @@ public:
   std::unique_ptr<priv> priv_;
 
   /// A convenience typedef for a map of canonical types.  The key is
-  /// the pretty representation string of a particular type and the
-  /// value is the vector of canonical types that have the same pretty
-  /// representation string.
-  typedef std::unordered_map<string, std::vector<type_base_sptr> >
-      canonical_types_map_type;
+  /// the hash value of a particular type and the value is the vector
+  /// of canonical types that have the same pretty representation
+  /// string.
+  typedef std::unordered_map<uint64_t, std::vector<type_base_sptr> >
+  canonical_types_map_type;
 
   environment();
 
@@ -265,9 +265,11 @@ public:
   debug_die_canonicalization_is_on() const;
 #endif
 
+#if 0
   const vector<type_base_sptr>* get_canonical_types(const char* name) const;
 
   type_base* get_canonical_type(const char* name, unsigned index);
+#endif
 
 #ifdef WITH_DEBUG_SELF_COMPARISON
   const unordered_map<string, uintptr_t>&
