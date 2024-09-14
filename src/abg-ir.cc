@@ -15621,8 +15621,14 @@ type_base::get_canonical_type_for(type_base_sptr t)
 		{
 		  uintptr_t ptr_val = reinterpret_cast<uintptr_t>(t.get());
 		  string type_id = env.get_type_id_from_pointer(ptr_val);
+		  type_base * canonical_type = nullptr;
 		  if (type_id.empty())
 		    type_id = "type-id-<not-found>";
+		  else
+		  canonical_type =
+		    reinterpret_cast<type_base*>
+		    (env.get_canonical_type_from_type_id (type_id.c_str()));
+
 		  // We are in the case where 't' is different from all
 		  // the canonical types of the same name that come from
 		  // the first corpus.
@@ -15644,6 +15650,8 @@ type_base::get_canonical_type_for(type_base_sptr t)
 			    << "' from second corpus"
 			    << ", ptr: " << std::hex << t.get()
 			    << " type-id: " << type_id
+			    << "\nshould have been canonical_type: "
+			    << canonical_type
 			    << " /hash="
 			    << *t->hash_value()
 			    << std::dec
@@ -16225,7 +16233,7 @@ operator&=(real_type::modifiers_type& l, real_type::modifiers_type r)
 /// @return true iff @word was successfully parsed.
 static bool
 parse_real_type_modifier(const string& word,
-			     real_type::modifiers_type &modifiers)
+			 real_type::modifiers_type &modifiers)
 {
     if (word == "signed")
       modifiers |= real_type::SIGNED_MODIFIER;
@@ -16254,7 +16262,7 @@ parse_real_type_modifier(const string& word,
 /// type.
 static bool
 parse_base_real_type(const string& type_name,
-			 real_type::base_type& base)
+		     real_type::base_type& base)
 {
   if (type_name == "int")
     base = real_type::INT_BASE_TYPE;
@@ -16302,8 +16310,8 @@ parse_base_real_type(const string& type_name,
 /// type_name.
 static bool
 parse_real_type(const string&			type_name,
-		    real_type::base_type&		base,
-		    real_type::modifiers_type&	modifiers)
+		real_type::base_type&	base,
+		real_type::modifiers_type&	modifiers)
 {
   string input = type_name;
   string::size_type len = input.length();
@@ -16651,9 +16659,11 @@ type_decl::operator==(const type_base& o) const
 bool
 type_decl::operator==(const decl_base& o) const
 {
-  const type_decl* other = dynamic_cast<const type_decl*>(&o);
+  const type_decl* other = is_type_decl(peel_typedef_type(is_type(&o)));
   if (!other)
-    return false;
+    {
+      return false;
+    }
   return try_canonical_compare(this, other);
 }
 
@@ -17354,7 +17364,7 @@ bool
 qualified_type_def::operator==(const decl_base& o) const
 {
   const qualified_type_def* other =
-    dynamic_cast<const qualified_type_def*>(&o);
+    is_qualified_type(peel_typedef_type(is_type(&o)));
   if (!other)
     return false;
   return try_canonical_compare(this, other);
@@ -17809,8 +17819,13 @@ equals(const pointer_type_def& l, const pointer_type_def& r, change_kind* k)
   // T and a pointer to typedef-of-T are the same.  Otherwise, that
   // leads to subtle irrelevant comparison errors down the road.
   type_base_sptr p1 = l.get_pointed_to_type(), p2 = r.get_pointed_to_type();
-  p1 = peel_typedef_type(p1);
-  p2 = peel_typedef_type(p2);
+#if 0
+  if (types_are_compatible(p1, p2))
+    {
+      p1 = peel_typedef_type(p1);
+      p2 = peel_typedef_type(p2);
+    }
+#endif
   bool result = p1 == p2;
   if (!result)
     if (k)
@@ -17833,7 +17848,8 @@ equals(const pointer_type_def& l, const pointer_type_def& r, change_kind* k)
 bool
 pointer_type_def::operator==(const decl_base& o) const
 {
-  const pointer_type_def* other = is_pointer_type(&o);
+  const pointer_type_def* other =
+    is_pointer_type(peel_typedef_type(is_type(&o)));
   if (!other)
     return false;
   return try_canonical_compare(this, other);
@@ -18269,7 +18285,7 @@ bool
 reference_type_def::operator==(const decl_base& o) const
 {
   const reference_type_def* other =
-    dynamic_cast<const reference_type_def*>(&o);
+    is_reference_type(peel_typedef_type(is_type(&o)));
   if (!other)
     return false;
   return try_canonical_compare(this, other);
@@ -18621,7 +18637,7 @@ bool
 ptr_to_mbr_type::operator==(const decl_base& o) const
 {
   const ptr_to_mbr_type* other =
-    dynamic_cast<const ptr_to_mbr_type*>(&o);
+    is_ptr_to_mbr_type(peel_typedef_type(is_type(&o)));
   if (!other)
     return false;
   return try_canonical_compare(this, other);
@@ -19221,7 +19237,7 @@ bool
 array_type_def::subrange_type::operator==(const decl_base& o) const
 {
   const subrange_type* other =
-    dynamic_cast<const subrange_type*>(&o);
+    is_subrange_type(peel_typedef_type(is_type(&o)));
   if (!other)
     return false;
   return try_canonical_compare(this, other);
@@ -19615,8 +19631,7 @@ array_type_def::get_language() const
 bool
 array_type_def::operator==(const decl_base& o) const
 {
-  const array_type_def* other =
-    dynamic_cast<const array_type_def*>(&o);
+  const array_type_def* other = is_array_type(peel_typedef_type(is_type(&o)));
   if (!other)
     return false;
   return try_canonical_compare(this, other);
@@ -20352,7 +20367,7 @@ equals(const enum_type_decl& l, const enum_type_decl& r, change_kind* k)
 bool
 enum_type_decl::operator==(const decl_base& o) const
 {
-  const enum_type_decl* op = dynamic_cast<const enum_type_decl*>(&o);
+  const enum_type_decl* op = is_enum_type(peel_typedef_type(is_type(&o)));
   if (!op)
     return false;
   return try_canonical_compare(this, op);
@@ -20708,7 +20723,7 @@ equals(const typedef_decl& l, const typedef_decl& r, change_kind* k)
 
   // No need to go further if the types have different names or
   // different size / alignment.
-  if (!(l.decl_base::operator==(r)))
+  if (!(l.decl_base::operator==(r)) || !(l.type_base::operator==(r)))
     {
       result = false;
       if (k)
@@ -20737,9 +20752,16 @@ equals(const typedef_decl& l, const typedef_decl& r, change_kind* k)
 bool
 typedef_decl::operator==(const decl_base& o) const
 {
-  const typedef_decl* other = dynamic_cast<const typedef_decl*>(&o);
+  const typedef_decl* other = is_typedef(&o);
   if (!other)
-    return false;
+    {
+      const type_base* t1 = peel_typedef_type(is_type(this));
+      ABG_ASSERT(t1);
+      const type_base* t2 = is_type(&o);
+      if (!t2)
+	return false;
+      return *t1 == *t2;
+    }
   return try_canonical_compare(this, other);
 }
 
@@ -20805,6 +20827,7 @@ typedef_decl::set_underlying_type(const type_base_sptr& t)
   priv_->underlying_type_ = t;
   set_size_in_bits(t->get_size_in_bits());
   set_alignment_in_bits(t->get_alignment_in_bits());
+  update_qualified_name(this);
 }
 
 /// Implementation of the virtual "get_qualified_name" method.
@@ -21922,7 +21945,7 @@ function_type::get_cached_name(bool internal) const
 bool
 function_type::operator==(const type_base& other) const
 {
-  const function_type* o = dynamic_cast<const function_type*>(&other);
+  const function_type* o = is_function_type(peel_typedef_type(&other));
   if (!o)
     return false;
   return try_canonical_compare(this, o);
@@ -24064,7 +24087,8 @@ class_or_union::insert_member_decl(decl_base_sptr d)
 bool
 class_or_union::operator==(const decl_base& other) const
 {
-  const class_or_union* op = dynamic_cast<const class_or_union*>(&other);
+  const class_or_union* op =
+    is_class_or_union_type(peel_typedef_type(is_type(&other)));
   if (!op)
     return false;
 
@@ -25420,7 +25444,7 @@ fixup_virtual_member_function(method_decl_sptr method)
   if (!method || !get_member_function_is_virtual(method))
     return;
 
-  class_decl_sptr klass = is_class_type(method->get_type()->get_class_type());
+  class_decl* klass = is_class_type(method->get_scope());
 
   class_decl::member_functions::const_iterator m;
   for (m = klass->priv_->virtual_mem_fns_.begin();
@@ -25811,10 +25835,11 @@ copy_member_function(const class_decl_sptr& clazz, const method_decl* f)
 bool
 class_decl::operator==(const decl_base& other) const
 {
-  const class_decl* op = is_class_type(&other);
+  const class_decl* op = is_class_type(peel_typedef_type(is_type(&other)));
   if (!op)
     {
-      if (class_or_union* cou = is_class_or_union_type(&other))
+      if (class_or_union* cou =
+	  is_class_or_union_type(peel_typedef_type(is_type(&other))))
 	return class_or_union::operator==(*cou);
       return false;
     }
@@ -26686,7 +26711,7 @@ union_decl::get_pretty_representation(bool internal,
 bool
 union_decl::operator==(const decl_base& other) const
 {
-  const union_decl* op = dynamic_cast<const union_decl*>(&other);
+  const union_decl* op = is_union_type(peel_typedef_type(is_type(&other)));
   if (!op)
     return false;
   return try_canonical_compare(this, op);
@@ -28078,6 +28103,24 @@ peek_hash_value(const type_or_decl_base& artefact)
   return hash_t();
 }
 
+bool
+hash_value_equals(const type_or_decl_base* artifact, uint64_t val)
+{
+  if (!artifact)
+    return false;
+
+  if (hash_t h = peek_hash_value(*artifact))
+    return * h == val;
+
+  return false;
+}
+
+bool
+type_pointer_equals(const type_base* t, uintptr_t val)
+{
+  return reinterpret_cast<uintptr_t>(t) == val;
+}
+
 /// Test if a given type is allowed to be non canonicalized
 ///
 /// This is a subroutine of hash_as_canonical_type_or_constant.
@@ -28098,7 +28141,7 @@ is_non_canonicalized_type(const type_base *t)
 	  // entire ABI corpus.  Thus, no need to canonicalize them.
 	  // Maybe we could say otherwise and canonicalize them once
 	  // for all so that they can be removed from here.
-	  is_unique_type(t)
+	  //is_unique_type(t)
 
 	  // An IR node for the types below can be equal to several
 	  // other types (i.e, a decl-only type t equals a fully
@@ -28108,8 +28151,8 @@ is_non_canonicalized_type(const type_base *t)
 	  // TODO: Maybe add a mode that would detect ODR violations
 	  // that would make a decl-only type co-exists with several
 	  // different definitions of the type in the ABI corpus.
-	  || is_void_pointer_type_equivalent(t)
-	  || is_declaration_only_class_or_union_type(t,
+	  //|| is_void_pointer_type_equivalent(t)
+	  is_declaration_only_class_or_union_type(t,
 						     /*look_through_decl_only=*/true)
 	  || is_typedef_ptr_or_ref_to_decl_only_class_or_union_type(t));
 

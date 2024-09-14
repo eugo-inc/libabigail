@@ -580,6 +580,7 @@ pointer_type_def::hash::operator()(const pointer_type_def& t) const
   hashing::set_hashing_state(t, hashing::HASHING_STARTED_STATE);
 
   type_base_sptr u = look_through_decl_only_type(t.get_pointed_to_type());
+
   hash_t v = do_hash_value(u);
   MAYBE_FLAG_TYPE_AS_RECURSIVE(t, u, v);
   v = hashing::combine_hashes(v, type_base_hash(t));

@@ -924,6 +924,9 @@ public:
   std::unordered_set<function_decl*>*
   lookup_functions(const interned_string& id);
 
+  std::unordered_set<function_decl*>*
+  lookup_functions(const char* id);
+
   ~priv();
 }; // end struct corpus::priv
 

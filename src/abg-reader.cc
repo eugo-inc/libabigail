@@ -375,6 +375,22 @@ public:
     return 0;
   }
 
+  bool
+  xml_node_is_void_type(xmlNodePtr node)
+  {
+    if (!node)
+      return false;
+
+    if (!xmlStrEqual(node->name, BAD_CAST("type-decl")))
+      return false;
+
+    string name;
+    if (read_name(node, name) && name == "void")
+      return true;
+
+    return false;
+  }
+
   scope_decl_sptr
   get_scope_for_node(xmlNodePtr node,
 		     access_specifier& access);
@@ -1507,7 +1523,8 @@ static ptr_to_mbr_type_sptr
 build_ptr_to_mbr_type(reader&, const xmlNodePtr, bool);
 
 static shared_ptr<function_type>
-build_function_type(reader&, const xmlNodePtr, bool);
+build_function_type(reader&, const xmlNodePtr,
+		    class_or_union_sptr, bool);
 
 static array_type_def::subrange_sptr
 build_subrange_type(reader&, const xmlNodePtr, bool);
@@ -3819,6 +3836,18 @@ build_function_decl(reader&		rdr,
   if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "name"))
     name = xml::unescape_xml_string(CHAR_STR(s));
 
+  string type_id;
+  if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "type-id"))
+    type_id = CHAR_STR(s);
+  type_base_sptr fn_type;
+  if (!type_id.empty())
+    {
+      fn_type = rdr.build_or_get_type_decl(type_id,
+					   add_to_current_scope);
+      ABG_ASSERT(fn_type);
+      ABG_ASSERT(is_function_type(fn_type));
+    }
+
   string mangled_name;
   if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "mangled-name"))
     mangled_name = xml::unescape_xml_string(CHAR_STR(s));
@@ -3850,42 +3879,43 @@ build_function_decl(reader&		rdr,
   location loc;
   read_location(rdr, node, loc);
 
-  const environment& env = rdr.get_environment();
-
-  std::vector<function_decl::parameter_sptr> parms;
-  type_base_sptr return_type = env.get_void_type();
-
-  for (xmlNodePtr n = xmlFirstElementChild(node);
-       n ;
-       n = xmlNextElementSibling(n))
+  if (!fn_type)
     {
-      if (xmlStrEqual(n->name, BAD_CAST("parameter")))
+      const environment& env = rdr.get_environment();
+      std::vector<function_decl::parameter_sptr> parms;
+      type_base_sptr return_type = env.get_void_type();
+
+      for (xmlNodePtr n = xmlFirstElementChild(node);
+	   n ;
+	   n = xmlNextElementSibling(n))
 	{
-	  if (function_decl::parameter_sptr p =
-	      build_function_parameter(rdr, n))
-	    parms.push_back(p);
+	  if (xmlStrEqual(n->name, BAD_CAST("parameter")))
+	    {
+	      if (function_decl::parameter_sptr p =
+		  build_function_parameter(rdr, n))
+		parms.push_back(p);
+	    }
+	  else if (xmlStrEqual(n->name, BAD_CAST("return")))
+	    {
+	      string type_id;
+	      if (xml_char_sptr s =
+		  xml::build_sptr(xmlGetProp(n, BAD_CAST("type-id"))))
+		type_id = CHAR_STR(s);
+	      if (!type_id.empty())
+		return_type = rdr.build_or_get_type_decl(type_id, true);
+	    }
 	}
-      else if (xmlStrEqual(n->name, BAD_CAST("return")))
-	{
-	  string type_id;
-	  if (xml_char_sptr s =
-	      xml::build_sptr(xmlGetProp(n, BAD_CAST("type-id"))))
-	    type_id = CHAR_STR(s);
-	  if (!type_id.empty())
-	    return_type = rdr.build_or_get_type_decl(type_id, true);
-	}
+
+      fn_type.reset(as_method_decl
+		    ? new method_type(return_type, as_method_decl,
+				      parms, /*is_const=*/false,
+				      size, align)
+		    : new function_type(return_type,
+					parms, size, align));
+      ABG_ASSERT(fn_type);
+      read_hash_and_stash(node, fn_type);
+      rdr.get_translation_unit()->bind_function_type_life_time(is_function_type(fn_type));
     }
-
-  function_type_sptr fn_type(as_method_decl
-			     ? new method_type(return_type, as_method_decl,
-					       parms, /*is_const=*/false,
-					       size, align)
-			     : new function_type(return_type,
-						 parms, size, align));
-
-  ABG_ASSERT(fn_type);
-
-  read_hash_and_stash(node, fn_type);
 
   fn_type->set_is_artificial(true);
 
@@ -3901,7 +3931,9 @@ build_function_decl(reader&		rdr,
   maybe_set_artificial_location(rdr, node, fn_decl);
   rdr.push_decl_to_scope(fn_decl,
 			 add_to_current_scope
-			 ? rdr.get_scope_ptr_for_node(node)
+			 ? (as_method_decl
+			    ? as_method_decl.get()
+			    : rdr.get_scope_ptr_for_node(node))
 			 : nullptr);
   RECORD_ARTIFACTS_AS_USED_IN_FN_DECL(rdr, fn_decl);
 
@@ -3912,7 +3944,7 @@ build_function_decl(reader&		rdr,
   if (fn_decl->get_symbol() && fn_decl->get_symbol()->is_public())
     fn_decl->set_is_in_public_symbol_table(true);
 
-  rdr.get_translation_unit()->bind_function_type_life_time(fn_type);
+  //  rdr.get_translation_unit()->bind_function_type_life_time(is_function_type(fn_type));
 
   rdr.schedule_type_for_canonicalization(fn_type);
 
@@ -4122,8 +4154,8 @@ build_var_decl(reader&	rdr,
   string type_id;
   if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "type-id"))
     type_id = CHAR_STR(s);
-  type_base_sptr underlying_type = rdr.build_or_get_type_decl(type_id,
-							       true);
+  type_base_sptr underlying_type =
+    rdr.build_or_get_type_decl(type_id, /*add_to_current_scope=*/true);
   ABG_ASSERT(underlying_type);
 
   string mangled_name;
@@ -4359,6 +4391,13 @@ build_qualified_type_decl(reader&	rdr,
 
   ABG_ASSERT(!id.empty());
 
+  if (type_base_sptr t = rdr.get_type_decl(id))
+    {
+      qualified_type_def_sptr result = is_qualified_type(t);
+      ABG_ASSERT(result);
+      return result;
+    }
+
   location loc;
   read_location(rdr, node, loc);
 
@@ -4390,34 +4429,28 @@ build_qualified_type_decl(reader&	rdr,
     type_id = CHAR_STR(s);
   ABG_ASSERT(!type_id.empty());
 
-  shared_ptr<type_base> underlying_type =
+  qualified_type_def_sptr decl(new qualified_type_def(rdr.get_environment(),
+						       cv, loc));
+  maybe_set_artificial_location(rdr, node, decl);
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, decl);
+  is_type(decl)->priv_->set_construction_state_in_construction();
+  rdr.key_type_decl(decl, id);
+  rdr.map_xml_node_to_decl(node, decl);
+
+  type_base_sptr underlying_type =
     rdr.build_or_get_type_decl(type_id, true);
   ABG_ASSERT(underlying_type);
 
-  if (type_base_sptr t = rdr.get_type_decl(id))
-    {
-      qualified_type_def_sptr result = is_qualified_type(t);
-      ABG_ASSERT(result);
-      return result;
-    }
+  decl->set_underlying_type(underlying_type);
+  RECORD_ARTIFACT_AS_USED_BY(rdr, underlying_type, decl);
 
-  qualified_type_def_sptr decl;
-  if (type_base_sptr t = rdr.get_type_decl(id))
-    {
-      decl = is_qualified_type(t);
-      ABG_ASSERT(decl);
-    }
-  else
-    {
-      decl.reset(new qualified_type_def(underlying_type, cv, loc));
-      maybe_set_artificial_location(rdr, node, decl);
-      rdr.push_and_key_type_decl(decl, node, add_to_current_scope);
-      RECORD_ARTIFACT_AS_USED_BY(rdr, underlying_type, decl);
-    }
-  // Read the stash from the XML node and stash it into the IR node.
-  read_hash_and_stash(node, decl);
+  is_type(decl)->priv_->set_construction_state_constructed();
 
-  rdr.map_xml_node_to_decl(node, decl);
+  rdr.push_decl_to_scope(decl,
+			 add_to_current_scope
+			 ? rdr.get_scope_ptr_for_node(node)
+			 : nullptr);
 
   return decl;
 }
@@ -4434,12 +4467,12 @@ build_qualified_type_decl(reader&	rdr,
 /// @return a pointer to a newly built pointer_type_def upon
 /// successful completion, a null pointer otherwise.
 static pointer_type_def_sptr
-build_pointer_type_def(reader&	rdr,
+build_pointer_type_def(reader&		rdr,
 		       const xmlNodePtr node,
 		       bool		add_to_current_scope)
 {
 
-  shared_ptr<pointer_type_def> nil;
+  pointer_type_def_sptr nil;
 
   if (!xmlStrEqual(node->name, BAD_CAST("pointer-type-def")))
     return nil;
@@ -4457,12 +4490,8 @@ build_pointer_type_def(reader&	rdr,
     id = CHAR_STR(s);
   ABG_ASSERT(!id.empty());
 
-  if (type_base_sptr t = rdr.get_type_decl(id))
-    {
-      pointer_type_def_sptr result = is_pointer_type(t);
-      ABG_ASSERT(result);
-      return result;
-    }
+  if (pointer_type_def_sptr result = is_pointer_type(rdr.get_type_decl(id)))
+    return result;
 
   string type_id;
   if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "type-id"))
@@ -4474,40 +4503,46 @@ build_pointer_type_def(reader&	rdr,
   location loc;
   read_location(rdr, node, loc);
 
+  if (xmlNodePtr xml_node = rdr.get_xml_node_from_id(type_id))
+    if (rdr.xml_node_is_void_type(xml_node))
+      {
+	pointer_type_def_sptr t =
+	  is_pointer_type(build_ir_node_for_void_pointer_type(rdr));
+	rdr.key_type_decl(t, id);
+	rdr.map_xml_node_to_decl(node, t);
+	return t;
+      }
+
+  // Create the pointer type /before/ the pointed-to type.  After the
+  // creation, the type is 'keyed' using rdr.push_and_key_type_decl.
+  // This means that the type can be retrieved from its type ID.  This
+  // is so that if the pointed-to type indirectly uses this pointer
+  // type (via recursion) then that is made possible.
+  pointer_type_def_sptr t(new pointer_type_def(rdr.get_environment(),
+					       size_in_bits,
+					       alignment_in_bits,
+					       loc));
+  is_type(t)->priv_->set_construction_state_in_construction();
+  // Read the stash from the XML node and stash it into the IR node.
+  read_hash_and_stash(node, t);
+  maybe_set_artificial_location(rdr, node, t);
+  rdr.key_type_decl(t, id);
+  rdr.map_xml_node_to_decl(node, t);
+
   type_base_sptr pointed_to_type =
     rdr.build_or_get_type_decl(type_id, true);
   ABG_ASSERT(pointed_to_type);
 
-  if (type_base_sptr t = rdr.get_type_decl(id))
-    {
-      pointer_type_def_sptr result = is_pointer_type(t);
-      ABG_ASSERT(result);
-      return result;
-    }
-
-  pointer_type_def_sptr t;
-  if (rdr.get_environment().is_void_type(pointed_to_type))
-    t = is_pointer_type(build_ir_node_for_void_pointer_type(rdr));
-  else
-    // Create the pointer type /before/ the pointed-to type.  After the
-    // creation, the type is 'keyed' using rdr.push_and_key_type_decl.
-    // This means that the type can be retrieved from its type ID.  This
-    // is so that if the pointed-to type indirectly uses this pointer
-    // type (via recursion) then that is made possible.
-    t.reset(new pointer_type_def(pointed_to_type,
-				 size_in_bits,
-				 alignment_in_bits,
-				 loc));
-
-  maybe_set_artificial_location(rdr, node, t);
-
-  rdr.push_and_key_type_decl(t, node, add_to_current_scope);
-  rdr.map_xml_node_to_decl(node, t);
-
-  // Read the stash from the XML node and stash it into the IR node.
-  read_hash_and_stash(node, t);
-
+  t->set_pointed_to_type(pointed_to_type);
   RECORD_ARTIFACT_AS_USED_BY(rdr, pointed_to_type, t);
+
+  is_type(t)->priv_->set_construction_state_constructed();
+
+  rdr.push_decl_to_scope(t,
+			 add_to_current_scope
+			 ? rdr.get_scope_ptr_for_node(node)
+			 : nullptr);
+
   return t;
 }
 
@@ -4569,37 +4604,35 @@ build_reference_type_def(reader&		rdr,
     type_id = CHAR_STR(s);
   ABG_ASSERT(!type_id.empty());
 
-
-  type_base_sptr pointed_to_type =
-    rdr.build_or_get_type_decl(type_id, /*add_to_current_scope=*/ true);
-  ABG_ASSERT(pointed_to_type);
-
-  // The call to rdr.build_or_get_type_decl above might have triggered
-  // the building of the current type.  If so, then return it.
-  if (type_base_sptr t = rdr.get_type_decl(id))
-    {
-      reference_type_def_sptr result = is_reference_type(t);
-      ABG_ASSERT(result);
-      return result;
-    }
-
   // Create the reference type /before/ the pointed-to type.  After
   // the creation, the type is 'keyed' using
   // rdr.push_and_key_type_decl.  This means that the type can be
   // retrieved from its type ID.  This is so that if the pointed-to
   // type indirectly uses this reference type (via recursion) then
   // that is made possible.
-  reference_type_def_sptr t(new reference_type_def(pointed_to_type,
+  reference_type_def_sptr t(new reference_type_def(rdr.get_environment(),
 						   is_lvalue, size_in_bits,
 						   alignment_in_bits, loc));
+  is_type(t)->priv_->set_construction_state_in_construction();
   maybe_set_artificial_location(rdr, node, t);
-  ABG_ASSERT(rdr.push_and_key_type_decl(t, node, add_to_current_scope));
+  rdr.key_type_decl(t, id);
   rdr.map_xml_node_to_decl(node, t);
-
   // Read the stash from the XML node and stash it into the IR node.
   read_hash_and_stash(node, t);
 
+  type_base_sptr pointed_to_type =
+    rdr.build_or_get_type_decl(type_id, /*add_to_current_scope=*/ true);
+  ABG_ASSERT(pointed_to_type);
+
+  t->set_pointed_to_type(pointed_to_type);
   RECORD_ARTIFACT_AS_USED_BY(rdr, pointed_to_type, t);
+
+  is_type(t)->priv_->set_construction_state_constructed();
+
+  rdr.push_decl_to_scope(t,
+			 add_to_current_scope
+			 ? rdr.get_scope_ptr_for_node(node)
+			 : nullptr);
 
   return t;
 }
@@ -4715,8 +4748,9 @@ build_ptr_to_mbr_type(reader&		rdr,
 /// @return a pointer to a newly built function_type upon
 /// successful completion, a null pointer otherwise.
 static function_type_sptr
-build_function_type(reader&	rdr,
+build_function_type(reader&		rdr,
 		    const xmlNodePtr	node,
+		    class_or_union_sptr as_method,
 		    bool /*add_to_current_scope*/)
 {
   function_type_sptr nil;
@@ -4724,16 +4758,30 @@ build_function_type(reader&	rdr,
   if (!xmlStrEqual(node->name, BAD_CAST("function-type")))
     return nil;
 
+  if (decl_base_sptr d = rdr.get_decl_for_xml_node(node))
+    {
+      function_type_sptr result = is_function_type(d);
+      ABG_ASSERT(result);
+      return result;
+    }
+
   string id;
   if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "id"))
     id = CHAR_STR(s);
-  ABG_ASSERT(!id.empty());
+
+  if (!id.empty())
+    if (type_base_sptr t = rdr.get_type_decl(id))
+      {
+	function_type_sptr result = is_function_type(t);
+	ABG_ASSERT(result);
+	return result;
+      }
 
   string method_class_id;
   if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "method-class-id"))
     method_class_id = CHAR_STR(s);
 
-  bool is_method_t = !method_class_id.empty();
+  bool is_method_t = !method_class_id.empty() || as_method;
 
   size_t size = rdr.get_translation_unit()->get_address_size(), align = 0;
   read_size_and_alignment(node, size, align);
@@ -4742,14 +4790,18 @@ build_function_type(reader&	rdr,
   std::vector<shared_ptr<function_decl::parameter> > parms;
   type_base_sptr return_type = env.get_void_type();
 
-  class_or_union_sptr method_class_type;
-  if (is_method_t)
+  class_or_union_sptr method_class_type = as_method;
+  if (is_method_t && !method_class_type)
     {
+      ABG_ASSERT(!method_class_id.empty());
       method_class_type =
 	is_class_or_union_type(rdr.build_or_get_type_decl(method_class_id,
 							  /*add_decl_to_scope=*/true));
       ABG_ASSERT(method_class_type);
     }
+
+  if (is_method_t)
+    ABG_ASSERT(method_class_type);
 
   function_type_sptr fn_type(is_method_t
 			     ? new method_type(method_class_type,
@@ -5032,10 +5084,8 @@ build_array_type_def(reader&	rdr,
 	  {
 	    MAYBE_MAP_TYPE_WITH_TYPE_ID(s, n);
 	    if (add_to_current_scope)
-	      {
-		add_decl_to_scope(s, rdr.get_cur_scope());
-		rdr.schedule_type_for_canonicalization(s);
-	      }
+	      add_decl_to_scope(s, rdr.get_cur_scope());
+	    rdr.schedule_type_for_canonicalization(s);
 	    subranges.push_back(s);
 	  }
       }
@@ -5271,12 +5321,12 @@ build_enum_type_decl(reader&	rdr,
 ///
 /// @return a pointer to a newly built typedef_decl upon successful
 /// completion, a null pointer otherwise.
-static shared_ptr<typedef_decl>
-build_typedef_decl(reader&	rdr,
+static typedef_decl_sptr
+build_typedef_decl(reader&		rdr,
 		   const xmlNodePtr	node,
 		   bool		add_to_current_scope)
 {
-  shared_ptr<typedef_decl> nil;
+  typedef_decl_sptr nil;
 
   if (!xmlStrEqual(node->name, BAD_CAST("typedef-decl")))
     return nil;
@@ -5312,27 +5362,27 @@ build_typedef_decl(reader&	rdr,
     type_id = CHAR_STR(s);
   ABG_ASSERT(!type_id.empty());
 
-  type_base_sptr underlying_type(rdr.build_or_get_type_decl(type_id, true));
-  ABG_ASSERT(underlying_type);
-
-  // Maybe the building of the underlying type triggered the building
-  // of the current type.  If so, then return it.
-  if (type_base_sptr t = rdr.get_type_decl(id))
-    {
-      typedef_decl_sptr result = is_typedef(t);
-      ABG_ASSERT(result);
-      return result;
-    }
-
-  typedef_decl_sptr t(new typedef_decl(name, underlying_type, loc));
+  typedef_decl_sptr t(new typedef_decl(name, rdr.get_environment(), loc));
   maybe_set_artificial_location(rdr, node, t);
+  is_type(t)->priv_->set_construction_state_in_construction();
 
   // Read the hash from the XML node and stash it into the IR node.
   read_hash_and_stash(node, t);
-
-  rdr.push_and_key_type_decl(t, node, add_to_current_scope);
+  rdr.key_type_decl(t, id);
   rdr.map_xml_node_to_decl(node, t);
+
+  type_base_sptr underlying_type(rdr.build_or_get_type_decl(type_id, true));
+  ABG_ASSERT(underlying_type);
+
+  t->set_underlying_type(underlying_type);
   RECORD_ARTIFACT_AS_USED_BY(rdr, underlying_type, t);
+
+  is_type(t)->priv_->set_construction_state_constructed();
+
+  rdr.push_decl_to_scope(t,
+			 add_to_current_scope
+			 ? rdr.get_scope_ptr_for_node(node)
+			 : nullptr);
 
   return t;
 }
@@ -5427,7 +5477,14 @@ build_class_decl(reader&		rdr,
   string id;
   if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "id"))
     id = CHAR_STR(s);
-
+#if 0
+  if (type_base_sptr t = rdr.get_type_decl(id))
+    {
+      class_decl_sptr result = is_class_type(t);
+      ABG_ASSERT(result);
+      return result;
+    }
+#endif
   location loc;
   read_location(rdr, node, loc);
 
@@ -5519,6 +5576,7 @@ build_class_decl(reader&		rdr,
 
   maybe_set_artificial_location(rdr, node, decl);
   decl->set_is_artificial(is_artificial);
+  is_type(decl)->priv_->set_construction_state_in_construction();
 
   // Read the stash from the XML node and stash it into the IR node.
   read_hash_and_stash(node, decl);
@@ -5753,6 +5811,13 @@ build_class_decl(reader&		rdr,
 	  bool is_ctor = false, is_dtor = false, is_const = false;
 	  read_cdtor_const(n, is_ctor, is_dtor, is_const);
 
+	  if (hash_t h = peek_hash_value(*decl))
+	    if (*h == 0xcc593112124cff14)
+	      {
+		if (is_virtual)
+		  string stop = "";
+	      }
+
 	  for (xmlNodePtr p = xmlFirstElementChild(n);
 	       p;
 	       p = xmlNextElementSibling(p))
@@ -5821,6 +5886,8 @@ build_class_decl(reader&		rdr,
 	}
     }
 
+  is_type(decl)->priv_->set_construction_state_constructed();
+
   rdr.pop_scope_or_abort(decl);
 
   return decl;
@@ -5871,7 +5938,14 @@ build_union_decl(reader& rdr,
   string id;
   if (xml_char_sptr s = XML_NODE_GET_ATTRIBUTE(node, "id"))
     id = CHAR_STR(s);
-
+#if 0
+  if (type_base_sptr t = rdr.get_type_decl(id))
+    {
+      union_decl_sptr result = is_union_type(t);
+      ABG_ASSERT(result);
+      return result;
+    }
+#endif
   location loc;
   read_location(rdr, node, loc);
 
@@ -6607,7 +6681,7 @@ build_template_parameter(reader&		rdr,
 /// @return a pointer to the newly built type_base upon successful
 /// completion, a null pointer otherwise.
 static type_base_sptr
-build_type(reader&	rdr,
+build_type(reader&		rdr,
 	   const xmlNodePtr	node,
 	   bool		add_to_current_scope)
 {
@@ -6618,7 +6692,7 @@ build_type(reader&	rdr,
    || (t = build_pointer_type_def(rdr, node, add_to_current_scope))
    || (t = build_reference_type_def(rdr, node , add_to_current_scope))
    || (t = build_ptr_to_mbr_type(rdr, node , add_to_current_scope))
-   || (t = build_function_type(rdr, node, add_to_current_scope))
+   || (t = build_function_type(rdr, node, nullptr, add_to_current_scope))
    || (t = build_array_type_def(rdr, node, add_to_current_scope))
    || (t = build_subrange_type(rdr, node, add_to_current_scope))
    || (t = build_enum_type_decl_if_not_suppressed(rdr, node,
@@ -6739,12 +6813,12 @@ handle_reference_type_def(reader& rdr,
 ///
 /// function_type is added to.
 static type_base_sptr
-handle_function_type(reader&	rdr,
+handle_function_type(reader&		rdr,
 		     xmlNodePtr	node,
 		     bool		add_to_current_scope)
 {
-  function_type_sptr type = build_function_type(rdr, node,
-						  add_to_current_scope);
+  function_type_sptr type = build_function_type(rdr, node, nullptr,
+						add_to_current_scope);
   MAYBE_MAP_TYPE_WITH_TYPE_ID(type, node);
   rdr.schedule_type_for_canonicalization(type);
   return type;

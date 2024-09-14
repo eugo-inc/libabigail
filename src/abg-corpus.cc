@@ -262,7 +262,13 @@ struct func_comp
       second_name = second->get_name();
     ABG_ASSERT(!second_name.empty());
 
-    return first_name < second_name;
+    if (first_name != second_name)
+      return first_name < second_name;
+
+    hash_t h1 = peek_hash_value(*first->get_type());
+    hash_t h2 = peek_hash_value(*second->get_type());
+
+    return *h1 < *h2;
   }
 };
 
@@ -675,6 +681,16 @@ corpus::priv::lookup_functions(const interned_string& id)
       return &i->second;
     }
   return nullptr;
+}
+
+std::unordered_set<function_decl*>*
+corpus::priv::lookup_functions(const char* id)
+{
+  if (!id)
+    return nullptr;
+
+  interned_string i = env.intern(id);
+  return lookup_functions(i);
 }
 
 /// Destructor of the @ref corpus::priv type.

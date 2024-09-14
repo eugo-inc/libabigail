@@ -591,9 +591,13 @@ public:
   {
     for (const auto t : get_referenced_types())
       if (!type_is_emitted(t))
-	  return false;
+	  return true;
 
-    return true;
+    for (const auto t : get_referenced_function_types())
+      if (!type_is_emitted(t))
+	  return true;
+
+    return false;
   }
 
   /// Record a given type as being referenced by a pointer, a
@@ -901,7 +905,7 @@ static bool write_elf_symbols_table(const elf_symbols&,
 static bool write_var_decl(const var_decl_sptr&,
 			   write_context&, bool, unsigned);
 static bool write_function_decl(const function_decl_sptr&,
-				write_context&, bool, unsigned);
+				write_context&,  unsigned);
 static bool write_function_type(const function_type_sptr&,
 				write_context&, unsigned);
 static bool write_member_type_opening_tag(const type_base_sptr&,
@@ -2036,11 +2040,8 @@ write_decl(const decl_base_sptr& decl, write_context& ctxt, unsigned indent)
 			    ctxt, indent)
       || write_var_decl(dynamic_pointer_cast<var_decl>(decl), ctxt,
 			/*write_linkage_name=*/true, indent)
-      || write_function_decl(dynamic_pointer_cast<method_decl>
-			     (decl), ctxt, /*skip_first_parameter=*/true,
-			     indent)
-      || write_function_decl(dynamic_pointer_cast<function_decl>(decl),
-			     ctxt, /*skip_first_parameter=*/false, indent)
+      || write_function_decl(is_method_decl(decl), ctxt, indent)
+      || write_function_decl(is_function_decl(decl), ctxt, indent)
       || write_class_decl(is_class_type(decl), ctxt, indent)
       || write_union_decl(is_union_type(decl), ctxt, indent)
       || (write_function_tdecl
@@ -2467,6 +2468,10 @@ write_referenced_types(write_context &		ctxt,
 	  // We handle types which have declarations *and* function
 	  // types here.
 	  type_base* t = *i;
+	  string tid = ctxt.get_id_for_type(t);
+	  if (tid == "type-id-25781")
+	    string stop = "";
+
 	  if (!ctxt.type_is_emitted(t))
 	    {
 	      if (decl_base* d = get_type_declaration(t))
@@ -2541,7 +2546,7 @@ write_translation_unit(write_context&		ctxt,
 
   if (is_last
       && tu.is_empty()
-      && ctxt.has_non_emitted_referenced_types())
+      && !ctxt.has_non_emitted_referenced_types())
     return false;
 
   ostream& o = ctxt.get_ostream();
@@ -3570,8 +3575,9 @@ write_fn_parm_and_return_types(const function_type_sptr& fun_type,
 ///
 /// @return true upon succesful completion, false otherwise.
 static bool
-write_function_decl(const function_decl_sptr& decl, write_context& ctxt,
-		    bool skip_first_parm, unsigned indent)
+write_function_decl(const function_decl_sptr& decl,
+		    write_context& ctxt,
+		    unsigned indent)
 {
   if (!decl)
     return false;
@@ -3586,6 +3592,15 @@ write_function_decl(const function_decl_sptr& decl, write_context& ctxt,
     << xml::escape_xml_string(decl->get_name())
     << "'";
 
+  type_base_sptr fn_type = decl->get_type();
+
+  string tid = ctxt.get_id_for_type(fn_type);
+  if (tid == "type-id-25781")
+    string stop = "";
+
+  o << " type-id='" << tid << "'";
+  ctxt.record_type_as_referenced(fn_type);
+
   if (!decl->get_linkage_name().empty())
     o << " mangled-name='"
       << xml::escape_xml_string(decl->get_linkage_name()) << "'";
@@ -3599,25 +3614,11 @@ write_function_decl(const function_decl_sptr& decl, write_context& ctxt,
 
   write_binding(decl, o);
 
-  write_size_and_alignment(decl->get_type(), o,
-			   (ctxt.get_write_default_sizes()
-			    ? 0
-			    : decl->get_translation_unit()->get_address_size()),
-			   0);
   if (elf_symbol_sptr sym = decl->get_symbol())
     if (corpus* abi = decl->get_corpus())
       write_elf_symbol_reference(ctxt, decl->get_symbol(), *abi, o);
 
-  write_type_hash_and_cti(decl->get_type(), o);
-
-  o << ">\n";
-
-  write_fn_parm_and_return_types(decl->get_type(),
-				 skip_first_parm,
-				 ctxt, indent);
-
-  do_indent(o, indent);
-  o << "</function-decl>\n";
+  o << "/>\n";
 
   ctxt.record_decl_as_emitted(decl);
 
@@ -4001,9 +4002,7 @@ write_class_decl(const class_decl_sptr& d,
 				    o);
 	  o << ">\n";
 
-	  write_function_decl(fn, ctxt,
-			      /*skip_first_parameter=*/false,
-			      get_indent_to_level(ctxt, indent, 2));
+	  write_function_decl(fn, ctxt, get_indent_to_level(ctxt, indent, 2));
 
 	  do_indent_to_level(ctxt, indent, 1);
 	  o << "</member-function>\n";
@@ -4029,9 +4028,7 @@ write_class_decl(const class_decl_sptr& d,
 	  write_voffset(fn, o);
 	  o << ">\n";
 
-	  write_function_decl(fn, ctxt,
-			      /*skip_first_parameter=*/false,
-			      get_indent_to_level(ctxt, indent, 2));
+	  write_function_decl(fn, ctxt, get_indent_to_level(ctxt, indent, 2));
 
 	  do_indent_to_level(ctxt, indent, 1);
 	  o << "</member-function>\n";
@@ -4184,9 +4181,7 @@ write_union_decl(const union_decl_sptr& d,
 				    o);
 	  o << ">\n";
 
-	  write_function_decl(fn, ctxt,
-			      /*skip_first_parameter=*/false,
-			      get_indent_to_level(ctxt, indent, 2));
+	  write_function_decl(fn, ctxt, get_indent_to_level(ctxt, indent, 2));
 
 	  do_indent_to_level(ctxt, indent, 1);
 	  o << "</member-function>\n";
@@ -4567,7 +4562,6 @@ write_function_tdecl(const shared_ptr<function_tdecl> decl,
   write_template_parameters(decl, ctxt, indent);
 
   write_function_decl(decl->get_pattern(), ctxt,
-		      /*skip_first_parameter=*/false,
 		      get_indent_to_level(ctxt, indent, 1));
 
   do_indent_to_level(ctxt, indent, 0);

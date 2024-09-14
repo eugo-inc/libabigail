@@ -107,6 +107,12 @@ typedef abg_compat::optional<uint64_t> hash_t;
 hash_t
 peek_hash_value(const type_or_decl_base&);
 
+bool
+hash_value_equals(const type_or_decl_base*, uint64_t);
+
+bool
+type_pointer_equals(const type_base*, uintptr_t);
+
 /// Functor to hash a canonical type by using its pointer value.
 struct canonical_type_hash
 {

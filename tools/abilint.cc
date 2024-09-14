@@ -888,7 +888,7 @@ main(int argc, char* argv[])
 
       std::ostream& of = opts.diff ? tmp_file->get_stream() : cout;
       const write_context_sptr ctxt = create_write_context(env, of);
-
+      set_annotate(*ctxt, opts.annotate);
       bool is_ok = true;
 
       if (tu)

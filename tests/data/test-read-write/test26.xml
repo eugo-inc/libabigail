@@ -22,13 +22,13 @@
       </data-member>
     </class-decl>
     <pointer-type-def type-id='type-id-5' size-in-bits='64' alignment-in-bits='64' hash='9fbcd4a06ff83888' id='type-id-6'/>
-    <pointer-type-def type-id='type-id-4' size-in-bits='64' alignment-in-bits='64' hash='8def4eb7befabf5a' id='type-id-3'/>
     <pointer-type-def type-id='type-id-2' size-in-bits='64' alignment-in-bits='64' hash='6a21751687403940' id='type-id-7'/>
-    <function-decl name='foo' mangled-name='foo' filepath='/home/dodji/tests/test-v0.c' line='9' column='1' visibility='default' binding='global' size-in-bits='64' alignment-in-bits='64' elf-symbol-id='foo' hash='e56ab5b4ac41bccf'>
+    <type-decl name='void' hash='864585f1ea06c302' id='type-id-8'/>
+    <pointer-type-def type-id='type-id-4' size-in-bits='64' alignment-in-bits='64' hash='8def4eb7befabf5a' id='type-id-3'/>
+    <function-type size-in-bits='64' alignment-in-bits='64' hash='e56ab5b4ac41bccf' id='type-id-9'>
       <parameter type-id='type-id-7' name='p' filepath='/home/dodji/tests/test-v0.c' line='9' column='1'/>
       <parameter type-id='type-id-6' name='t' filepath='/home/dodji/tests/test-v0.c' line='10' column='1'/>
       <return type-id='type-id-8'/>
-    </function-decl>
-    <type-decl name='void' id='type-id-8'/>
+    </function-type>
   </abi-instr>
 </abi-corpus>

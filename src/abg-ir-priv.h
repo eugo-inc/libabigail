@@ -459,6 +459,13 @@ get_canonical_type_index(const type_base_sptr& t);
 /// Definition of the private data of @ref type_base.
 struct type_base::priv
 {
+  enum constr_state_type
+  {
+    CONSTRUCTION_STATE_CONSTRUCTED,
+    CONSTRUCTION_STATE_IN_CONSTRUCTION
+  };
+
+  constr_state_type	construction_state;
   size_t		size_in_bits;
   size_t		alignment_in_bits;
   size_t		canonical_type_index;
@@ -477,7 +484,8 @@ struct type_base::priv
   interned_string	cached_repr_;
 
   priv()
-    : size_in_bits(),
+    : construction_state(),
+      size_in_bits(),
       alignment_in_bits(),
       canonical_type_index(),
       naked_canonical_type()
@@ -492,6 +500,22 @@ struct type_base::priv
       canonical_type(c),
       naked_canonical_type(c.get())
   {}
+
+  void
+  set_construction_state_constructed()
+  {construction_state = CONSTRUCTION_STATE_CONSTRUCTED;}
+
+  void
+  set_construction_state_in_construction()
+  {construction_state = CONSTRUCTION_STATE_IN_CONSTRUCTION;}
+
+  bool
+  construction_state_in_construction() const
+  {return construction_state == CONSTRUCTION_STATE_IN_CONSTRUCTION;}
+
+  bool
+  construction_state_constructed() const
+  {return construction_state == CONSTRUCTION_STATE_CONSTRUCTED;}
 }; // end struct type_base::priv
 
 bool
