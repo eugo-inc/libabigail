@@ -1578,6 +1578,9 @@ type_or_void(const type_base_sptr, const environment&);
 type_base_sptr
 canonicalize(type_base_sptr type, bool do_log= false, bool show_stats= false);
 
+type_base_sptr
+hash_and_canonicalize(type_base_sptr t, bool do_log = false, bool show_stats = false) ;
+
 type_base*
 type_has_non_canonicalized_subtype(type_base_sptr t);
 

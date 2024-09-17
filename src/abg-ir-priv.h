@@ -367,7 +367,7 @@ do_hash_value(const T* tod)
 {
   if (!tod)
     return hash_t();
-  return hash_value(*tod);
+  return do_hash_value(*tod);
 }
 
 /// Compute the hash value of an IR node and return it.
@@ -1569,7 +1569,7 @@ hash_and_canonicalize_types(IteratorType	begin,
 
   for (IteratorType t = begin; t != end; ++t)
     if (!peek_hash_value(*deref(t)))
-      (*t)->hash_value();
+      deref(t)->hash_value();
 
   if (do_log)
     {

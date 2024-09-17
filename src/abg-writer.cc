@@ -3413,6 +3413,13 @@ write_typedef_decl(const typedef_decl_sptr&	decl,
 
   type_base_sptr underlying_type = decl->get_underlying_type();
   string type_id = ctxt.get_id_for_type(underlying_type);
+
+  if (id == "type-id-165" && type_id == "type-id-165")
+    string stop = "";
+
+  if (type_id == "type-id-165")
+    string stop = "";
+
   o << " type-id='" <<  type_id << "'";
   ctxt.record_type_as_referenced(underlying_type);
 

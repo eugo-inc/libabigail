@@ -652,10 +652,13 @@ reference_type_def::hash::operator()(const reference_type_def* t) const
 hash_t
 array_type_def::subrange_type::hash::operator()(const array_type_def::subrange_type& t) const
 {
+  MAYBE_RETURN_EARLY_IF_HASH_EXISTS(t);
+
   hashing::set_hashing_state(t, hashing::HASHING_STARTED_STATE);
 
   hash_t v = hashing::hash(t.get_lower_bound());
   v = hashing::combine_hashes(v, hashing::hash(t.get_upper_bound()));
+  v = hashing::combine_hashes(v, hashing::hash(t.get_length()));
   v = hashing::combine_hashes(v, hashing::hash(t.get_name()));
 
   hashing::set_hashing_state(t, hashing::HASHING_NOT_DONE_STATE);

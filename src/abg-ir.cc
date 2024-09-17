@@ -6720,8 +6720,10 @@ strip_typedef(const type_base_sptr type)
   if (!t->get_translation_unit())
     t->set_translation_unit(type->get_translation_unit());
 
-  if (!(type->get_canonical_type() && canonicalize(t)))
-    keep_type_alive(t);
+  if (type->get_canonical_type())
+    hash_and_canonicalize(t);
+
+  keep_type_alive(t);
 
   return t->get_canonical_type() ? t->get_canonical_type() : t;
 }
@@ -6894,6 +6896,9 @@ peel_typedef_type(const type_base_sptr& type)
   typedef_decl_sptr t = is_typedef(type);
   if (!t)
     return type;
+
+  if (t->get_underlying_type().get() == t.get())
+    return t;
 
   if (is_typedef(t->get_underlying_type()))
     return peel_typedef_type(t->get_underlying_type());
@@ -7275,16 +7280,32 @@ peel_typedef_pointer_or_reference_type(const type_base* type)
 	 || is_array_type(type))
     {
       if (const typedef_decl* t = is_typedef(type))
-	type = peel_typedef_type(t);
+	{
+	  type = peel_typedef_type(t);
+	  if (type == t)
+	    break;
+	}
 
       if (const pointer_type_def* t = is_pointer_type(type))
-	type = peel_pointer_type(t);
+	{
+	  type = peel_pointer_type(t);
+	  if (type == t)
+	    break;
+	}
 
       if (const reference_type_def* t = is_reference_type(type))
-	type = peel_reference_type(t);
+	{
+	  type = peel_reference_type(t);
+	  if (type == t)
+	    break;
+	}
 
       if (const array_type_def* t = is_array_type(type))
-	type = peel_array_type(t);
+	{
+	  type = peel_array_type(t);
+	  if (type == t)
+	    break;
+	}
     }
 
   return const_cast<type_base*>(type);
@@ -7308,20 +7329,40 @@ peel_typedef_pointer_or_reference_type(const type_base* type,
 	 || (peel_qual_type && is_qualified_type(type)))
     {
       if (const typedef_decl* t = is_typedef(type))
-	type = peel_typedef_type(t);
+	{
+	  type = peel_typedef_type(t);
+	  if (type == t)
+	    break;
+	}
 
       if (const pointer_type_def* t = is_pointer_type(type))
-	type = peel_pointer_type(t);
+	{
+	  type = peel_pointer_type(t);
+	  if (type == t)
+	    break;
+	}
 
       if (const reference_type_def* t = is_reference_type(type))
-	type = peel_reference_type(t);
+	{
+	  type = peel_reference_type(t);
+	  if (type == t)
+	    break;
+	}
 
       if (const array_type_def* t = is_array_type(type))
-	type = peel_array_type(t);
+	{
+	  type = peel_array_type(t);
+	  if (type == t)
+	    break;
+	}
 
       if (peel_qual_type)
 	if (const qualified_type_def* t = is_qualified_type(type))
-	  type = peel_qualified_type(t);
+	  {
+	    type = peel_qualified_type(t);
+	    if (type == t)
+	      break;
+	  }
     }
 
   return const_cast<type_base*>(type);
@@ -7346,17 +7387,33 @@ peel_pointer_or_reference_type(const type_base *type,
 	 || (peel_qual_type && is_qualified_type(type)))
     {
       if (const pointer_type_def* t = is_pointer_type(type))
-	type = peel_pointer_type(t);
+	{
+	  type = peel_pointer_type(t);
+	  if (type == t)
+	    break;
+	}
 
       if (const reference_type_def* t = is_reference_type(type))
-	type = peel_reference_type(t);
+	{
+	  type = peel_reference_type(t);
+	  if (type == t)
+	    break;
+	}
 
       if (const array_type_def* t = is_array_type(type))
-	type = peel_array_type(t);
+	{
+	  type = peel_array_type(t);
+	  if (type == t)
+	    break;
+	}
 
       if (peel_qual_type)
 	if (const qualified_type_def* t = is_qualified_type(type))
-	  type = peel_qualified_type(t);
+	  {
+	    type = peel_qualified_type(t);
+	    if (type == t)
+	      break;
+	  }
     }
 
   return const_cast<type_base*>(type);
@@ -15278,6 +15335,10 @@ static bool
 compare_canonical_type_against_candidate(const type_base& canonical_type,
 					 const type_base& candidate_type)
 {
+  if (canonical_type.get_cached_pretty_representation(/*internal=*/true)
+      != candidate_type.get_cached_pretty_representation(/*internal=*/true))
+    return false;
+
   environment& env = const_cast<environment&>(canonical_type.get_environment());
 
   // Before the "*it == it" comparison below is done, let's
@@ -15341,6 +15402,9 @@ static bool
 compare_canonical_type_against_candidate(const type_base* canonical_type,
 					 const type_base* candidate_type)
 {
+  canonical_type = peel_typedef_type(canonical_type);
+  candidate_type = peel_typedef_type(candidate_type);
+
   return compare_canonical_type_against_candidate(*canonical_type,
 						  *candidate_type);
 }
@@ -15939,6 +16003,17 @@ canonicalize(type_base_sptr t, bool do_log, bool show_stats)
 
   t->on_canonical_type_set();
   return canonical;
+}
+
+type_base_sptr
+hash_and_canonicalize(type_base_sptr t, bool do_log, bool show_stats)
+{
+  if (!t)
+    return nullptr;
+
+  if (!peek_hash_value(*t))
+    t->hash_value();
+  return canonicalize(t, do_log, show_stats);
 }
 
 /// Set the definition of this declaration-only @ref decl_base.
@@ -20679,8 +20754,10 @@ typedef_decl::get_size_in_bits() const
 {
   if (!get_underlying_type())
     return 0;
-  size_t s = get_underlying_type()->get_size_in_bits();
-  if (s != type_base::get_size_in_bits())
+  size_t s = 0;
+  if (get_underlying_type().get() != this)
+    s = get_underlying_type()->get_size_in_bits();
+  if (s && s != type_base::get_size_in_bits())
     const_cast<typedef_decl*>(this)->set_size_in_bits(s);
   return type_base::get_size_in_bits();
 }
@@ -20696,8 +20773,10 @@ typedef_decl::get_alignment_in_bits() const
 {
   if (!get_underlying_type())
     return 0;
-  size_t s = get_underlying_type()->get_alignment_in_bits();
-  if (s != type_base::get_alignment_in_bits())
+  size_t s = 0;
+  if (get_underlying_type().get() != this)
+    s = get_underlying_type()->get_alignment_in_bits();
+  if (s && s != type_base::get_alignment_in_bits())
     const_cast<typedef_decl*>(this)->set_alignment_in_bits(s);
   return type_base::get_alignment_in_bits();
 }
@@ -20766,6 +20845,7 @@ typedef_decl::operator==(const decl_base& o) const
       if (!t2)
 	return false;
       return *t1 == *t2;
+      return false;
     }
   return try_canonical_compare(this, other);
 }
