@@ -1489,6 +1489,8 @@ canonicalize_types(const input_iterator& begin,
 	std::cerr << "#" << std::dec << i << " ";
 
       canonicalize(deref(t));
+      ABG_ASSERT(deref(t)->get_canonical_type()
+		 || is_non_canonicalized_type(deref(t)));
     }
 
   env.canonicalization_is_done(true);

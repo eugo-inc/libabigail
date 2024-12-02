@@ -250,7 +250,7 @@ run_tests(const size_t num_tests, const InOutSpec* specs,
        ++ti)
     {
       test_task_sptr t = dynamic_pointer_cast<test_task>(*ti);
-      if (!t->is_ok)
+      if (!t->error_message.empty() || !t->is_ok)
         {
           is_ok = false;
           if (!t->error_message.empty())

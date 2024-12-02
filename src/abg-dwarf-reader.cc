@@ -91,13 +91,37 @@ enum die_source
 				// enumerator
 };
 
+std::ostream&
+operator<<(std::ostream& o, die_source s)
+{
+  string r;
+  switch(s)
+    {
+    case PRIMARY_DEBUG_INFO_DIE_SOURCE:
+      r = "PRIMARY_DEBUG_INFO";
+      break;
+    case ALT_DEBUG_INFO_DIE_SOURCE:
+      r = "ALT_DEBUG_INFO";
+      break;
+    case TYPE_UNIT_DIE_SOURCE:
+      r = "TYPE_UNIT";
+      break;
+    case NUMBER_OF_DIE_SOURCES:
+    case NO_DEBUG_INFO_DIE_SOURCE:
+      break;
+    }
+  o << r;
+  return o;
+}
 
 /// A convenience typedef for a vector of Dwarf_Off.
 typedef vector<Dwarf_Off> dwarf_offsets_type;
 
+typedef vector<void*> die_addresses_type;
+
 /// Convenience typedef for a map which key is the offset of a dwarf
 /// die and which value is the corresponding artefact.
-typedef unordered_map<Dwarf_Off, type_or_decl_base_sptr> die_artefact_map_type;
+typedef unordered_map<void*, type_or_decl_base_sptr> die_artefact_map_type;
 
 /// Convenience typedef for a map which key is the offset of a dwarf
 /// die, (given by dwarf_dieoffset()) and which value is the
@@ -122,9 +146,9 @@ typedef unordered_map<Dwarf_Off, function_type_sptr> die_function_type_map_type;
 /// translation_unit_sptr.
 typedef unordered_map<Dwarf_Off, translation_unit_sptr> die_tu_map_type;
 
-/// Convenience typedef for a map which key is the offset of a DIE and
-/// the value is the corresponding qualified name of the DIE.
-typedef unordered_map<Dwarf_Off, interned_string> die_istring_map_type;
+/// Convenience typedef for a map which key is the address of a DIE
+/// and the value is the corresponding qualified name of the DIE.
+typedef unordered_map<void*, interned_string> die_istring_map_type;
 
 /// Convenience typedef for a map which is an interned_string and
 /// which value is a vector of offsets.
@@ -132,6 +156,25 @@ typedef unordered_map<interned_string,
 		      dwarf_offsets_type,
 		      hash_interned_string>
 istring_dwarf_offsets_map_type;
+
+typedef unordered_map<uint64_t, dwarf_offsets_type>
+uint64_t_dwarf_offsets_map_type;
+
+typedef unordered_map<uint64_t, die_addresses_type>
+uint64_t_dwarf_die_addresses_map_type;
+
+struct type_hash
+{
+  uint64_t
+  operator()(const type_base_sptr t) const
+  {return operator()(t.get());}
+
+    uint64_t
+  operator()(const type_base* t) const
+  {return reinterpret_cast<uint64_t>(t);}
+}; // end struct type_hash
+
+typedef unordered_set<type_base_sptr, type_hash> type_set_type;
 
 /// A hasher for a pair of Dwarf_Off.  This is used as a hasher for
 /// the type @ref dwarf_offset_pair_set_type.
@@ -207,45 +250,54 @@ struct offset_pair_hash
 /// A convenience typedef for an unordered set of DIE offsets.
 typedef unordered_set<offset_type, offset_hash> offset_set_type;
 
-///A convenience typedef for an unordered set of pairs of offset_type.
-typedef unordered_set<std::pair<offset_type,
-				offset_type>,
-		      offset_pair_hash> offset_pair_set_type;
+/// A convenience typedef of pair of DIE addresses.
+typedef std::pair<void*, void*> address_pair_type;
 
-/// A convenience typedef for a vector of pairs of offset_type.
-typedef vector<std::pair<offset_type, offset_type>> offset_pair_vector_type;
+/// Hashing functor for address_pair_type.
+struct address_pair_hash
+{
+  size_t
+  operator()(const address_pair_type& p) const
+  {return *hashing::combine_hashes(hashing::hash(reinterpret_cast<size_t>(p.first)),
+				   hashing::hash(reinterpret_cast<size_t>(p.second)));}
+
+  size_t
+  operator()(const address_pair_type* p) const
+  {return operator()(*p);}
+}; // end struct address_pair_hash.
+
+/// A convenience typedef for a map of DIE address pair associated
+/// with comparison_result.
+typedef std::unordered_map<address_pair_type,
+			   abigail::ir::comparison_result,
+			   address_pair_hash>
+address_pair_comparison_result_map_type;
+
+/// A convenience typedef for an unordered set of pairs of DIE
+/// addresses.
+typedef unordered_set<address_pair_type,
+		      address_pair_hash> address_pair_set_type;
+
+/// A convenience typedef for a vector of pairs of DIE addresses.
+typedef vector<address_pair_type> address_pair_vector_type;
 
 /// A convenience typedef for an unordered map that associates a pair
 /// of offset_type to a vector of pairs offset_type.
-typedef unordered_map<std::pair<offset_type, offset_type>,
-		      offset_pair_vector_type,
-		      offset_pair_hash> offset_pair_vect_map_type;
-
-/// A convenience typedef for an unordered_map that associates a pair
-/// of offset_type to a set of pairs of offset_type.
-typedef unordered_map<std::pair<offset_type, offset_type>,
-		      offset_pair_set_type,
-		      offset_pair_hash> offset_pair_set_map_type;
+typedef unordered_map<address_pair_type,
+		      address_pair_vector_type,
+		      address_pair_hash> address_pair_vect_map_type;
 
 /// A convenience typedef for a vector of pairs of offset_type.
 typedef vector<std::pair<offset_type, offset_type>> offset_pair_vector_type;
 
 class reader;
 
+using namespace abigail::hashing;
+
 static translation_unit_sptr
 build_translation_unit_and_add_to_ir(reader&	rdr,
-				     Dwarf_Die*	die,
-				     char		address_size);
-
-static void
-maybe_propagate_canonical_type(const reader& rdr,
-			       const Dwarf_Die* l,
-			       const Dwarf_Die* r);
-
-static void
-propagate_canonical_type(const reader& rdr,
-			 const Dwarf_Die* l,
-			 const Dwarf_Die* r);
+				     Dwarf_Die* die,
+				     char	address_size);
 
 static void
 maybe_set_member_type_access_specifier(decl_base_sptr member_type_declaration,
@@ -569,6 +621,11 @@ static bool
 subrange_die_indirectly_references_subrange_die(const Dwarf_Die *die,
 						unsigned attr_name,
 						Dwarf_Die& referenced_subrange);
+static void
+get_length_values_from_subrange_type_die(const Dwarf_Die* die,
+					 array_type_def::subrange_type::bound_value &lower_bound,
+					 uint64_t &count,
+					 uint64_t &size_in_bits);
 static string
 get_internal_anonymous_die_prefix_name(const Dwarf_Die *die);
 
@@ -737,15 +794,26 @@ compare_dies(const reader& rdr,
 	     bool update_canonical_dies_on_the_fly);
 
 static bool
-compare_dies_during_canonicalization(reader& rdr,
-				     const Dwarf_Die *l, const Dwarf_Die *r,
-				     bool update_canonical_dies_on_the_fly);
-
-static bool
 get_member_child_die(const Dwarf_Die *die, Dwarf_Die *child);
 
 static bool
 get_next_member_sibling_die(const Dwarf_Die *die, Dwarf_Die *member);
+
+hash_t
+hash_string_attribute_value(const Dwarf_Die *die,
+			    unsigned attr_name);
+
+hash_t
+hash_size_in_bits(const Dwarf_Die *die);
+
+hash_t
+hash_as_generic_decl_die(const reader& rdr, const Dwarf_Die* die);
+
+hash_t
+hash_as_generic_type_die(const reader& rdr, const Dwarf_Die* die);
+
+hash_t
+hash_as_generic_decl_and_type_die(const reader& rdr, const Dwarf_Die* die);
 
 /// Get the language used to generate a given DIE.
 ///
@@ -1877,105 +1945,6 @@ class reader : public elf_based_reader
 {
 public:
 
-  /// A set of containers that contains one container per kind of @ref
-  /// die_source.  This allows to associate DIEs to things, depending
-  /// on the source of the DIE.
-  template <typename ContainerType>
-  class die_source_dependant_container_set
-  {
-    ContainerType primary_debug_info_container_;
-    ContainerType alt_debug_info_container_;
-    ContainerType type_unit_container_;
-
-  public:
-
-    /// Getter for the container associated to DIEs coming from a
-    /// given @ref die_source.
-    ///
-    /// @param source the die_source for which we want the container.
-    ///
-    /// @return the container that associates DIEs coming from @p
-    /// source to something.
-    ContainerType&
-    get_container(die_source source)
-    {
-      ContainerType *result = 0;
-      switch (source)
-	{
-	case PRIMARY_DEBUG_INFO_DIE_SOURCE:
-	  result = &primary_debug_info_container_;
-	  break;
-	case ALT_DEBUG_INFO_DIE_SOURCE:
-	  result = &alt_debug_info_container_;
-	  break;
-	case TYPE_UNIT_DIE_SOURCE:
-	  result = &type_unit_container_;
-	  break;
-	case NO_DEBUG_INFO_DIE_SOURCE:
-	case NUMBER_OF_DIE_SOURCES:
-	  ABG_ASSERT_NOT_REACHED;
-	}
-      return *result;
-    }
-
-    /// Getter for the container associated to DIEs coming from a
-    /// given @ref die_source.
-    ///
-    /// @param source the die_source for which we want the container.
-    ///
-    /// @return the container that associates DIEs coming from @p
-    /// source to something.
-    const ContainerType&
-    get_container(die_source source) const
-    {
-      return const_cast<die_source_dependant_container_set*>(this)->
-	get_container(source);
-    }
-
-    /// Getter for the container associated to DIEs coming from the
-    /// same source as a given DIE.
-    ///
-    /// @param rdr the DWARF reader to consider.
-    ///
-    /// @param die the DIE which should have the same source as the
-    /// source of the container we want.
-    ///
-    /// @return the container that associates DIEs coming from the
-    /// same source as @p die.
-    ContainerType&
-    get_container(const reader& rdr, const Dwarf_Die *die)
-    {
-      const die_source source = rdr.get_die_source(die);
-      return get_container(source);
-    }
-
-    /// Getter for the container associated to DIEs coming from the
-    /// same source as a given DIE.
-    ///
-    /// @param rdr the DWARF reader to consider.
-    ///
-    /// @param die the DIE which should have the same source as the
-    /// source of the container we want.
-    ///
-    /// @return the container that associates DIEs coming from the
-    /// same source as @p die.
-    const ContainerType&
-    get_container(const reader& rdr, const Dwarf_Die *die) const
-    {
-      return const_cast<die_source_dependant_container_set*>(this)->
-	get_container(rdr, die);
-    }
-
-    /// Clear the container set.
-    void
-    clear()
-    {
-      primary_debug_info_container_.clear();
-      alt_debug_info_container_.clear();
-      type_unit_container_.clear();
-    }
-  }; // end die_dependant_container_set
-
   /// Statistics to help for debugging purposes.
   struct stats
   {
@@ -1995,51 +1964,593 @@ public:
     }
   };
 
+  class die_type;
+  typedef shared_ptr<die_type> die_type_sptr;
+  typedef weak_ptr<die_type> die_type_wptr;
+
+  /// An abigail::dwarf specific abstraction of a DWARF DIE.
+  /// It can be converted to and from a Dwarf_Die type.
+  ///
+  /// This type can be stored in containers and are valid during the
+  /// life time of the Dwarf* associated with the input Dwarf_Die.
+  class die_type
+  {
+    const reader& reader_;
+    die_type_wptr canonical_die_;
+    die_type_wptr parent_die_;
+    hash_t hash_;
+    hashing_state hashing_state_ = HASHING_NOT_DONE_STATE;
+    Dwarf_Die die_ = {};
+
+    void
+    do_compute_hash_value()
+    {
+      int tag = dwarf_tag(&die_);
+      hash_t h = hashing::hash(tag);
+
+      switch (tag)
+	{
+	case DW_TAG_base_type:
+	  h = combine_hashes(h, hash_as_generic_decl_and_type_die(reader_,
+								  &die_));
+	  hashing_state_ = HASHING_FINISHED_STATE;
+	  break;
+
+
+	  break;
+
+	case DW_TAG_unspecified_type:
+	  hashing_state_ = HASHING_FINISHED_STATE;
+	  break;
+
+	case DW_TAG_typedef:
+	case DW_TAG_pointer_type:
+	case DW_TAG_reference_type:
+	case DW_TAG_rvalue_reference_type:
+	case DW_TAG_const_type:
+	case DW_TAG_volatile_type:
+	case DW_TAG_restrict_type:
+	case DW_TAG_atomic_type:
+	  {
+	    if (hashing_state_ == HASHING_NOT_DONE_STATE)
+	      {
+		hashing_state_ = HASHING_STARTED_STATE;
+
+		if (tag == DW_TAG_typedef)
+		  // The hash of a typedef type is the same as the hash of
+		  // its underlying type.
+		  h = 0;
+		else
+		  h =
+		    combine_hashes(h,
+				   hash_as_generic_decl_and_type_die(reader_,
+								     &die_));
+
+		Dwarf_Die subtype_dd;
+		if (die_die_attribute(&die_, DW_AT_type, subtype_dd))
+		  h = reader_.hash(&subtype_dd, h);
+
+		hashing_state_ = HASHING_FINISHED_STATE;
+	      }
+	    else if (hashing_state_ == HASHING_STARTED_STATE)
+	      hashing_state_ = HASHING_CYCLED_TYPE_STATE;
+	  }
+	  break;
+
+	case DW_TAG_enumeration_type:
+	  {
+	    if (hashing_state_ == HASHING_NOT_DONE_STATE)
+	      {
+		hashing_state_ = HASHING_STARTED_STATE;
+
+		h = combine_hashes(h,
+				   hash_as_generic_decl_and_type_die(reader_,
+								     &die_));
+
+		bool found_enumerator = false;
+		Dwarf_Die enumerator_die;
+		for (found_enumerator = dwarf_child(&die_, &enumerator_die) == 0;
+		     found_enumerator;
+		     found_enumerator = dwarf_siblingof(&enumerator_die,
+							&enumerator_die) == 0)
+		  {
+		    uint64_t enumerator_value = 0;
+		    if (die_unsigned_constant_attribute(&enumerator_die,
+							DW_AT_const_value,
+							enumerator_value))
+		      h = combine_hashes(h, hashing::hash(enumerator_value));
+		  }
+
+		hashing_state_ = HASHING_FINISHED_STATE;
+	      }
+	    else if (hashing_state_ == HASHING_STARTED_STATE)
+	      hashing_state_ = HASHING_CYCLED_TYPE_STATE;
+	  }
+	  break;
+
+	case DW_TAG_array_type:
+	  {
+	    if (hashing_state_ == HASHING_NOT_DONE_STATE)
+	      {
+		hashing_state_ = HASHING_STARTED_STATE;
+
+		// Hash the type of the elements of the array.
+		Dwarf_Die element_type_die;
+		if (die_die_attribute(&die_, DW_AT_type, element_type_die))
+		  h = reader_.hash(&element_type_die, h);
+
+		// Hash the sub-ranges of the array.
+		Dwarf_Die child_die;
+		bool found_child_die;
+		for (found_child_die = dwarf_child(&die_, &child_die) == 0;
+		     found_child_die;
+		     found_child_die = dwarf_siblingof(&child_die, &child_die) == 0)
+		  if (dwarf_tag(&child_die) == DW_TAG_subrange_type)
+		    h = reader_.hash(&child_die, h);
+
+		hashing_state_ = HASHING_FINISHED_STATE;
+	      }
+	    else if (hashing_state_ == HASHING_STARTED_STATE)
+	      hashing_state_ = HASHING_CYCLED_TYPE_STATE;
+	  }
+	  break;
+
+	case DW_TAG_subrange_type:
+	  {
+	    if (hashing_state_ == HASHING_NOT_DONE_STATE)
+	      {
+		hashing_state_ = HASHING_STARTED_STATE;
+
+		hash_t h1;
+
+		string name = die_name(&die_);
+		if (!name.empty())
+		  h1 = hashing::hash(name);
+
+		Dwarf_Die basis_type_die;
+		if (die_die_attribute(&die_, DW_AT_type, basis_type_die))
+		  h1 = reader_.hash(&basis_type_die, h1);
+
+		array_type_def::subrange_type::bound_value lower_bound;
+		uint64_t size_in_bits = 0;
+		uint64_t count = 0;
+		bool is_non_finite = false;
+
+		get_length_values_from_subrange_type_die(&die_, lower_bound,
+							 count, size_in_bits);
+		if (!count)
+		  is_non_finite = true;
+
+		h1 = combine_hashes(h1, hashing::hash(size_in_bits));
+		h1 = combine_hashes(h1, hashing::hash(lower_bound.get_unsigned_value()));
+		h1 = combine_hashes(h1, hashing::hash(count));
+		h1 = combine_hashes(h1, hashing::hash(is_non_finite));
+
+		h = combine_hashes(h, h1);
+
+		hashing_state_ = HASHING_FINISHED_STATE;
+	      }
+	    else if (hashing_state_ == HASHING_STARTED_STATE)
+	      hashing_state_ = HASHING_CYCLED_TYPE_STATE;
+	  }
+	  break;
+
+	case DW_TAG_ptr_to_member_type:
+	  {
+	    if (hashing_state_ == HASHING_NOT_DONE_STATE)
+	      {
+		hashing_state_ = HASHING_STARTED_STATE;
+
+		string name = die_name(&die_);
+		hash_t h1;
+		if (!name.empty())
+		  h1 = hashing::hash(name);
+
+		h = combine_hashes(h, h1);
+
+		Dwarf_Die member_type_die;
+		if (die_die_attribute(&die_, DW_AT_type, member_type_die))
+		  h = reader_.hash(&member_type_die, h);
+
+		Dwarf_Die containing_type_die;
+		if (die_die_attribute(&die_, DW_AT_containing_type,
+				      containing_type_die))
+		  h = reader_.hash(&containing_type_die, h);
+
+		hashing_state_ = HASHING_FINISHED_STATE;
+	      }
+	    else if (hashing_state_ == HASHING_STARTED_STATE)
+	      hashing_state_ = HASHING_CYCLED_TYPE_STATE;
+	  }
+	  break;
+
+	case DW_TAG_structure_type:
+	case DW_TAG_union_type:
+	case DW_TAG_class_type:
+	  {
+	    if (hashing_state_ == HASHING_NOT_DONE_STATE)
+	      {
+		hashing_state_ = HASHING_STARTED_STATE;
+
+		h = combine_hashes(h, hash_as_generic_decl_and_type_die(reader_,
+									&die_));
+		bool found = true;
+		Dwarf_Die member_die;
+		for (found = get_member_child_die(&die_, &member_die);
+		     found;
+		     found = get_next_member_sibling_die(&member_die, &member_die))
+		  {
+		    hash_t h1;
+		    int t = dwarf_tag(&member_die);
+		    if (t == DW_TAG_member
+			|| t == DW_TAG_variable
+			|| t == DW_TAG_inheritance
+			//TODO: Handle member functions to take the
+			// virtual ones into account.
+			)
+		      {
+			if (t == DW_TAG_member || t == DW_TAG_variable)
+			  {
+			    int64_t member_offset = 0;
+			    bool is_laid_out = die_member_offset(reader_,
+								 &member_die,
+								 member_offset);
+			    if (!is_laid_out)
+			      continue;
+			  }
+			h1 = hashing::hash(t);
+			h = combine_hashes(h, h1);
+			// Fix this by hashing the type die and name of
+			// the member / inheritance.
+			h1 = hash_as_generic_decl_die(reader_, &member_die);
+			h = combine_hashes(h, h1);
+
+			Dwarf_Die type_die;
+			if (die_die_attribute(&member_die, DW_AT_type, type_die))
+			  h = reader_.hash(&type_die, h);
+		      }
+
+		    if (t == DW_TAG_inheritance)
+		      {
+			uint64_t a = 0, v = 0;
+			die_unsigned_constant_attribute(&member_die,
+							DW_AT_accessibility, a);
+			die_unsigned_constant_attribute(&member_die,
+							DW_AT_virtuality, v);
+			h1 = hashing::hash(a);
+			h = combine_hashes(h, h1);
+			h1 = hashing::hash(v);
+			h = combine_hashes(h, h1);
+		      }
+		  }
+
+		hashing_state_ = HASHING_FINISHED_STATE;
+	      }
+	    else if (hashing_state_ == HASHING_STARTED_STATE)
+	      hashing_state_ = HASHING_CYCLED_TYPE_STATE;
+	  }
+	  break;
+
+	case DW_TAG_variable:
+	  {
+	    if (hashing_state_ == HASHING_NOT_DONE_STATE)
+	      {
+		hashing_state_ = HASHING_STARTED_STATE;
+
+		hash_t h1 = hash_as_generic_decl_die(reader_, &die_);
+		h = combine_hashes(h, h1);
+
+		Dwarf_Die type_die;
+		if (die_die_attribute(&die_, DW_AT_type, type_die))
+		  h = reader_.hash(&type_die, h);
+
+		hashing_state_ = HASHING_FINISHED_STATE;
+	      }
+	    else if (hashing_state_ == HASHING_STARTED_STATE)
+	      hashing_state_ = HASHING_CYCLED_TYPE_STATE;
+	  }
+	  break;
+
+	case DW_TAG_member:
+	case DW_TAG_inheritance:
+	  // This must have been handled as part of
+	  // DW_TAG_{structure,union,class}_type.
+	  ABG_ASSERT_NOT_REACHED;
+	  break;
+
+	case DW_TAG_subroutine_type:
+	case DW_TAG_subprogram:
+	  {
+	    if (hashing_state_ == HASHING_NOT_DONE_STATE)
+	      {
+		hashing_state_ = HASHING_STARTED_STATE;
+		hash_t h1;
+		if (tag == DW_TAG_subprogram)
+		  {
+		    h1 = hash_as_generic_decl_die(reader_, &die_);
+		    h = combine_hashes(h, h1);
+		  }
+
+		// Hash return type
+		{
+		  Dwarf_Die return_type_die;
+		  if (die_die_attribute(&die_, DW_AT_type, return_type_die))
+		    h = reader_.hash(&return_type_die, h);
+		}
+
+		{
+		  // Hash parameters
+		  Dwarf_Die child_die;
+		  bool found_child = false;
+		  for (found_child = dwarf_child(&die_, &child_die) == 0;
+		       found_child;
+		       found_child = dwarf_siblingof(&child_die, &child_die) == 0)
+		    {
+		      int t = dwarf_tag(&child_die);
+		      if (t == DW_TAG_unspecified_parameters
+			  || t == DW_TAG_formal_parameter)
+			{
+			  h1 = hashing::hash(t);
+			  h = combine_hashes(h, h1);
+			  if (t == DW_TAG_formal_parameter)
+			    {
+			      Dwarf_Die parm_type_die;
+			      if (die_die_attribute(&child_die,
+						    DW_AT_type,
+						    parm_type_die))
+				h = reader_.hash(&parm_type_die, h);
+			    }
+			}
+		    }
+		}
+
+		hashing_state_ = HASHING_FINISHED_STATE;
+
+	      }
+	    else if (hashing_state_ == HASHING_STARTED_STATE)
+	      hashing_state_ = HASHING_CYCLED_TYPE_STATE;
+
+	  }
+	  break;
+
+
+	case DW_TAG_formal_parameter:
+	case DW_TAG_string_type:
+	case DW_TAG_enumerator:
+	case DW_TAG_packed_type:
+	case DW_TAG_set_type:
+	case DW_TAG_file_type:
+	case DW_TAG_thrown_type:
+	case DW_TAG_interface_type:
+	case DW_TAG_shared_type:
+	case DW_TAG_compile_unit:
+	case DW_TAG_namespace:
+	case DW_TAG_module:
+	case DW_TAG_constant:
+	case DW_TAG_partial_unit:
+	case DW_TAG_imported_unit:
+	case DW_TAG_dwarf_procedure:
+	case DW_TAG_imported_declaration:
+	case DW_TAG_entry_point:
+	case DW_TAG_label:
+	case DW_TAG_lexical_block:
+	case DW_TAG_unspecified_parameters:
+	case DW_TAG_variant:
+	case DW_TAG_common_block:
+	case DW_TAG_common_inclusion:
+	case DW_TAG_inlined_subroutine:
+	case DW_TAG_with_stmt:
+	case DW_TAG_access_declaration:
+	case DW_TAG_catch_block:
+	case DW_TAG_friend:
+	case DW_TAG_namelist:
+	case DW_TAG_namelist_item:
+	case DW_TAG_template_type_parameter:
+	case DW_TAG_template_value_parameter:
+	case DW_TAG_try_block:
+	case DW_TAG_variant_part:
+	case DW_TAG_imported_module:
+	case DW_TAG_condition:
+	case DW_TAG_type_unit:
+	case DW_TAG_template_alias:
+	case DW_TAG_lo_user:
+	case DW_TAG_MIPS_loop:
+	case DW_TAG_format_label:
+	case DW_TAG_function_template:
+	case DW_TAG_class_template:
+	case DW_TAG_GNU_BINCL:
+	case DW_TAG_GNU_EINCL:
+	case DW_TAG_GNU_template_template_param:
+	case DW_TAG_GNU_template_parameter_pack:
+	case DW_TAG_GNU_formal_parameter_pack:
+	case DW_TAG_GNU_call_site:
+	case DW_TAG_GNU_call_site_parameter:
+	case DW_TAG_hi_user:
+	  ABG_ASSERT_NOT_REACHED;
+	  break;
+	}
+
+      if (hashing_state_ == HASHING_FINISHED_STATE)
+	hash_ = h;
+    }
+
+    die_type(const Dwarf_Die* die, const reader& reader)
+      : reader_(reader)
+    {
+      ABG_ASSERT(die);
+
+      Dwarf_Die cu_die;
+      uint8_t address_size = 0, offset_size = 0;
+      if (!dwarf_diecu(const_cast<Dwarf_Die*>(die),
+		       &cu_die, &address_size,
+		       &offset_size))
+	ABG_ASSERT_NOT_REACHED;
+
+      Dwarf* dwarf = dwarf_cu_getdwarf(cu_die.cu);
+      ABG_ASSERT(dwarf);
+
+      Dwarf_Die *result = dwarf_die_addr_die(dwarf, die->addr, &die_);
+
+      ABG_ASSERT(result);
+    }
+
+    die_type(const Dwarf* dwarf, const void* die_address, const reader& reader)
+      : reader_(reader)
+    {
+      Dwarf_Die *result = dwarf_die_addr_die(const_cast<Dwarf*>(dwarf),
+					     const_cast<void*>(die_address),
+					     &die_);
+      ABG_ASSERT(result);
+    }
+
+  public:
+
+    die_type() = delete;
+
+    static die_type_sptr
+    create(const Dwarf* dwarf, const void* die_address, reader& reader)
+    {
+      if (!die_address)
+	return die_type_sptr();
+
+      die_type_sptr result;
+      auto i = reader.dies_map().find(const_cast<void*>(die_address));
+      if (i == reader.dies_map().end())
+	{
+	  result.reset(new die_type(dwarf, die_address, reader));
+	  reader.dies_map()[const_cast<void*>(die_address)] = result;
+	}
+      else
+	result = i->second;
+
+      return result;
+    }
+
+    static die_type_sptr
+    create(const Dwarf_Die* die, reader& reader)
+    {
+      if (!die)
+	return die_type_sptr();
+
+      Dwarf_Die cu_die;
+      uint8_t address_size = 0, offset_size = 0;
+      if (!dwarf_diecu(const_cast<Dwarf_Die*>(die),
+		       &cu_die, &address_size,
+		       &offset_size))
+	ABG_ASSERT_NOT_REACHED;
+
+      Dwarf* dwarf = dwarf_cu_getdwarf(cu_die.cu);
+      ABG_ASSERT(dwarf);
+      return create(dwarf, die->addr, reader);
+    }
+
+    Dwarf*
+    get_dwarf()
+    {
+      Dwarf_Die cu_die;
+      uint8_t address_size = 0, offset_size = 0;
+      if (!dwarf_diecu(const_cast<Dwarf_Die*>(&die_),
+		       &cu_die, &address_size,
+		       &offset_size))
+	return nullptr;
+
+      Dwarf* dwarf = dwarf_cu_getdwarf(cu_die.cu);
+      ABG_ASSERT(dwarf);
+
+      return dwarf;
+    }
+
+    const Dwarf*
+    get_dwarf() const
+    {return const_cast<die_type*>(this)->get_dwarf();}
+
+    operator Dwarf_Die* ()
+    {return &die_;}
+
+    operator const Dwarf_Die* () const
+    {return &die_;}
+
+    die_type_sptr
+    get_canonical_die()
+    {return canonical_die_.lock();}
+
+    void
+    set_canonical_die(die_type_sptr& c)
+    {canonical_die_ = c;}
+
+    die_type_sptr
+    get_parent_die()
+    {return parent_die_.lock();}
+
+    void
+    set_parent_die(die_type_sptr& p)
+    {parent_die_ = p;}
+
+    const void*
+    get_address() const
+    {return die_.addr;}
+
+    void*
+    get_address()
+    {return die_.addr;}
+
+    hashing_state
+    get_hashing_state() const
+    {return hashing_state_;}
+
+    hash_t
+    hash()
+    {
+      if (!hash_.has_value())
+	do_compute_hash_value();
+
+      ABG_ASSERT(hash_.has_value()
+		 || hashing_state_ == HASHING_CYCLED_TYPE_STATE);
+
+      return hash_;
+    }
+
+    bool
+    operator==(const die_type& other) const
+    {
+      if (compare_dies(reader_, *this, other,
+		       /*update_canonical_dies_on_the_fly=*/false)
+	  == COMPARISON_RESULT_EQUAL)
+	return true;
+      return false;
+    }
+
+    ~die_type()
+    {
+    }
+  }; // end class die_type
+
   unsigned short		dwarf_version_;
   Dwarf_Die*			cur_tu_die_;
   mutable dwarf_expr_eval_context	dwarf_expr_eval_context_;
-  // A set of maps (one per kind of die source) that associates a decl
-  // string representation with the DIEs (offsets) representing that
-  // decl.
-  mutable die_source_dependant_container_set<istring_dwarf_offsets_map_type>
-  decl_die_repr_die_offsets_maps_;
-  // A set of maps (one per kind of die source) that associates a type
-  // string representation with the DIEs (offsets) representing that
-  // type.
-  mutable die_source_dependant_container_set<istring_dwarf_offsets_map_type>
-  type_die_repr_die_offsets_maps_;
-  mutable die_source_dependant_container_set<die_istring_map_type>
-  die_qualified_name_maps_;
-  mutable die_source_dependant_container_set<die_istring_map_type>
-  die_pretty_repr_maps_;
-  mutable die_source_dependant_container_set<die_istring_map_type>
-  die_pretty_type_repr_maps_;
-  // A set of maps (one per kind of die source) that associates the
-  // offset of a decl die to its corresponding decl artifact.
-  mutable die_source_dependant_container_set<die_artefact_map_type>
-  decl_die_artefact_maps_;
-  // A set of maps (one per kind of die source) that associates the
-  // offset of a type die to its corresponding type artifact.
-  mutable die_source_dependant_container_set<die_artefact_map_type>
-  type_die_artefact_maps_;
-  /// A set of vectors (one per kind of die source) that associates
-  /// the offset of a type DIE to the offset of its canonical DIE.
-  mutable die_source_dependant_container_set<offset_offset_map_type>
-  canonical_type_die_offsets_;
-  /// A set of vectors (one per kind of die source) that associates
-  /// the offset of a decl DIE to the offset of its canonical DIE.
-  mutable die_source_dependant_container_set<offset_offset_map_type>
-  canonical_decl_die_offsets_;
+  mutable uint64_t_dwarf_die_addresses_map_type canonical_type_dies_;
+  mutable die_istring_map_type die_qualified_name_map_;
+  mutable die_istring_map_type die_pretty_repr_map_;
+  mutable die_istring_map_type die_pretty_type_repr_map_;
+  // A map that associates the address of a decl die to its corresponding decl artifact.
+  mutable die_artefact_map_type decl_die_artefact_map_;
+  // A map that associates the address of a type die to its corresponding type artifact.
+  die_artefact_map_type type_die_artefact_map_;
   /// A map that associates a function type representations to
   /// function types, inside a translation unit.
   mutable istring_fn_type_map_type per_tu_repr_to_fn_type_maps_;
   /// A map that associates a pair of DIE offsets to the result of the
   /// comparison of that pair.
+
+  // TODO: replace std::pair<offset_type, offset_type> with
+  // std::pair<void*, void*>, i.e, use DIE addresses rather than DIE
+  // offsets in the comparison result cache.
+#if 0
   mutable std::unordered_map<std::pair<offset_type,offset_type>,
 			     abigail::ir::comparison_result,
 			     dwarf_offset_pair_hash> die_comparison_results_;
-  // The set of types pair that have been canonical-type-propagated.
-  mutable offset_pair_set_type propagated_types_;
+#endif
+  mutable address_pair_comparison_result_map_type die_comparison_results_;
   die_class_or_union_map_type	die_wip_classes_map_;
   die_class_or_union_map_type	alternate_die_wip_classes_map_;
   die_class_or_union_map_type	type_unit_die_wip_classes_map_;
@@ -2047,14 +2558,15 @@ public:
   die_function_type_map_type	alternate_die_wip_function_types_map_;
   die_function_type_map_type	type_unit_die_wip_function_types_map_;
   die_function_decl_map_type	die_function_with_no_symbol_map_;
+  type_set_type		unique_types_to_canonicalize_;
   vector<type_base_sptr>	types_to_canonicalize_;
   string_classes_or_unions_map	decl_only_classes_map_;
   string_enums_map		decl_only_enums_map_;
   die_tu_map_type		die_tu_map_;
+  mutable unordered_map<void*, die_type_sptr> dies_;
   translation_unit_sptr	cur_tu_;
   scope_decl_sptr		nil_scope_;
   scope_stack_type		scope_stack_;
-  offset_offset_map_type	primary_die_parent_map_;
   // A map that associates each tu die to a vector of unit import
   // points, in the main debug info
   tu_die_imported_unit_points_map_type tu_die_imported_unit_points_map_;
@@ -2062,18 +2574,16 @@ public:
   // points, in the alternate debug info
   tu_die_imported_unit_points_map_type alt_tu_die_imported_unit_points_map_;
   tu_die_imported_unit_points_map_type type_units_tu_die_imported_unit_points_map_;
-  // A DIE -> parent map for DIEs coming from the alternate debug info
-  // file.
-  offset_offset_map_type	alternate_die_parent_map_;
-  offset_offset_map_type	type_section_die_parent_map_;
   list<var_decl_sptr>		var_decls_to_add_;
 #ifdef WITH_DEBUG_TYPE_CANONICALIZATION
   bool				debug_die_canonicalization_is_on_;
   bool				use_canonical_die_comparison_;
 #endif
   mutable size_t		compare_count_;
-  mutable size_t		canonical_propagated_count_;
-  mutable size_t		cancelled_propagation_count_;
+  mutable size_t		aggr_compare_count_;
+  mutable size_t		canonicalized_types_count_;
+  mutable size_t		canonical_comparison_count_;
+  mutable size_t		die_comparison_cache_hits_;
   mutable optional<bool>	leverage_dwarf_factorization_;
   mutable stats		stats_;
 
@@ -2129,6 +2639,15 @@ protected:
     stats_.clear();
   }
 
+  unordered_map<void*, die_type_sptr>&
+  dies_map()
+  {return dies_;}
+
+  const unordered_map<void*, die_type_sptr>&
+  dies_map() const
+  {return dies_;}
+
+
 public:
 
   /// Initializer of reader.
@@ -2148,15 +2667,13 @@ public:
   {
     dwarf_version_ = 0;
     cur_tu_die_ =  0;
-    decl_die_repr_die_offsets_maps_.clear();
-    type_die_repr_die_offsets_maps_.clear();
-    die_qualified_name_maps_.clear();
-    die_pretty_repr_maps_.clear();
-    die_pretty_type_repr_maps_.clear();
-    decl_die_artefact_maps_.clear();
-    type_die_artefact_maps_.clear();
-    canonical_type_die_offsets_.clear();
-    canonical_decl_die_offsets_.clear();
+    canonical_type_dies_map().clear();
+    dies_map().clear();
+    die_qualified_name_map_.clear();
+    die_pretty_repr_map_.clear();
+    die_pretty_type_repr_map_.clear();
+    decl_die_artefact_map_.clear();
+    type_die_artefact_map_.clear();
     die_wip_classes_map_.clear();
     alternate_die_wip_classes_map_.clear();
     type_unit_die_wip_classes_map_.clear();
@@ -2164,18 +2681,15 @@ public:
     alternate_die_wip_function_types_map_.clear();
     type_unit_die_wip_function_types_map_.clear();
     die_function_with_no_symbol_map_.clear();
-    types_to_canonicalize_.clear();
+    clear_types_to_canonicalize();
     decl_only_classes_map_.clear();
     die_tu_map_.clear();
     corpus().reset();
     corpus_group().reset();
     cur_tu_.reset();
-    primary_die_parent_map_.clear();
     tu_die_imported_unit_points_map_.clear();
     alt_tu_die_imported_unit_points_map_.clear();
     type_units_tu_die_imported_unit_points_map_.clear();
-    alternate_die_parent_map_.clear();
-    type_section_die_parent_map_.clear();
     var_decls_to_add_.clear();
     clear_per_translation_unit_data();
     clear_per_corpus_data();
@@ -2187,8 +2701,10 @@ public:
     use_canonical_die_comparison_ = true;
 #endif
     compare_count_ = 0;
-    canonical_propagated_count_ = 0;
-    cancelled_propagation_count_ = 0;
+    aggr_compare_count_ = 0;
+    canonicalized_types_count_ = 0;
+    canonical_comparison_count_ = 0;
+    die_comparison_cache_hits_ = 0;
     load_in_linux_kernel_mode(linux_kernel_mode);
     clear_stats();
   }
@@ -2422,6 +2938,7 @@ public:
 	    build_translation_unit_and_add_to_ir(*this, &unit, address_size);
 	  ABG_ASSERT(ir_node);
 	}
+
       if (do_log())
 	{
 	  t.stop();
@@ -2432,12 +2949,16 @@ public:
 	       << t
 	       << "\n";
 
+	  cerr << "DWARF Reader: type DIEs de-duplication report: \n";
+
+	  log_dwarf_dies_deduplication();
+
 	  cerr << "DWARF Reader: Number of aggregate types compared: "
+	       << aggr_compare_count_ << "\n"
+	       << "DWARF Reader: Number of types compared: "
 	       << compare_count_ << "\n"
-	       << "Number of canonical types propagated: "
-	       << canonical_propagated_count_ << "\n"
-	       << "Number of cancelled propagated canonical types:"
-	       << cancelled_propagation_count_ << "\n"
+	       << "DWARF Reader: Number of DIEs comparison cache hits: "
+	       << die_comparison_cache_hits_ << "\n"
 	       << "Number of suppressed functions: "
 	       << stats_.number_of_suppressed_functions << "\n"
 	       << "Number of allowed functions: "
@@ -2561,6 +3082,55 @@ public:
     return corpus();
   }
 
+  die_type_sptr
+  create_die(const Dwarf_Die* die) const
+  {
+    die_type_sptr result = die_type::create(die, *const_cast<reader*>(this));
+    return result;
+  }
+
+  hash_t
+  hash(const Dwarf_Die* die, hash_t hash_to_combine_with) const
+  {
+    if (!die || dwarf_tag(const_cast<Dwarf_Die*>(die)) == 0)
+      return hash_t();
+
+    die_type_sptr d = create_die(die);
+    hash_t h = d->hash();
+    hash_t result = combine_hashes(h, hash_to_combine_with);
+    return result;
+  }
+
+  uint64_t
+  get_number_of_canonical_types()
+  {
+    uint64_t result = 0;
+    for (auto& entry : canonical_type_dies_map())
+      {
+	auto& canonical_dies_addresses = entry.second;
+	result += canonical_dies_addresses.size();
+      }
+    return result;
+  }
+
+  void
+  log_dwarf_dies_deduplication()
+  {
+    if (!do_log())
+      return;
+    std::cerr << "DWARF Reader: =====  DIEs dedup info ======\n"
+	      << "DWARF Reader: Number of canonicalized type DIEs: "
+	      << canonicalized_types_count_ << "\n"
+	      << "DWARF Reader: Number of canonical type DIEs: "
+	      << get_number_of_canonical_types() << "\n"
+	      << "DWARF Reader: Number of canonical comparisons: "
+	      << canonical_comparison_count_ << "\n";
+
+    std::cerr << "DWARF Reader: total number of wrapper dies created: "
+	      << dies_map().size() << "\n";
+    std::cerr << "DWARF Reader: =====  End of DIEs dedup info ======\n";
+  }
+
   /// Clear the data that is relevant only for the current translation
   /// unit being read.  The rest of the data is relevant for the
   /// entire ABI corpus.
@@ -2578,9 +3148,11 @@ public:
   void
   clear_per_corpus_data()
   {
-    die_qualified_name_maps_.clear();
-    die_pretty_repr_maps_.clear();
-    die_pretty_type_repr_maps_.clear();
+    dies_map().clear();
+    canonical_type_dies_map().clear();
+    die_qualified_name_map_.clear();
+    die_pretty_repr_map_.clear();
+    die_pretty_type_repr_map_.clear();
     clear_types_to_canonicalize();
   }
 
@@ -2693,381 +3265,78 @@ public:
   dwarf_expr_eval_ctxt() const
   {return dwarf_expr_eval_context_;}
 
-  /// Getter of the maps set that associates a representation of a
-  /// decl DIE to a vector of offsets of DIEs having that representation.
-  ///
-  /// @return the maps set that associates a representation of a decl
-  /// DIE to a vector of offsets of DIEs having that representation.
-  const die_source_dependant_container_set<istring_dwarf_offsets_map_type>&
-  decl_die_repr_die_offsets_maps() const
-  {return decl_die_repr_die_offsets_maps_;}
+  uint64_t_dwarf_die_addresses_map_type&
+  canonical_type_dies_map()
+  {return canonical_type_dies_;}
 
-  /// Getter of the maps set that associates a representation of a
-  /// decl DIE to a vector of offsets of DIEs having that representation.
-  ///
-  /// @return the maps set that associates a representation of a decl
-  /// DIE to a vector of offsets of DIEs having that representation.
-  die_source_dependant_container_set<istring_dwarf_offsets_map_type>&
-  decl_die_repr_die_offsets_maps()
-  {return decl_die_repr_die_offsets_maps_;}
+  const uint64_t_dwarf_die_addresses_map_type&
+  canonical_type_dies_map() const
+  {return canonical_type_dies_;}
 
-  /// Getter of the maps set that associate a representation of a type
-  /// DIE to a vector of offsets of DIEs having that representation.
-  ///
-  /// @return the maps set that associate a representation of a type
-  /// DIE to a vector of offsets of DIEs having that representation.
-  const die_source_dependant_container_set<istring_dwarf_offsets_map_type>&
-  type_die_repr_die_offsets_maps() const
-  {return type_die_repr_die_offsets_maps_;}
-
-  /// Getter of the maps set that associate a representation of a type
-  /// DIE to a vector of offsets of DIEs having that representation.
-  ///
-  /// @return the maps set that associate a representation of a type
-  /// DIE to a vector of offsets of DIEs having that representation.
-  die_source_dependant_container_set<istring_dwarf_offsets_map_type>&
-  type_die_repr_die_offsets_maps()
-  {return type_die_repr_die_offsets_maps_;}
-
-
-  /// Compute the offset of the canonical DIE of a given DIE.
-  ///
-  /// @param die the DIE to consider.
-  ///
-  /// @param canonical_die_offset out parameter.  This is set to the
-  /// resulting canonical DIE that was computed.
-  ///
-  /// @param die_as_type if yes, it means @p die has to be considered
-  /// as a type.
-  void
-  compute_canonical_die_offset(const Dwarf_Die *die,
-			       Dwarf_Off &canonical_die_offset,
-			       bool die_as_type) const
+  die_type_sptr
+  get_or_compute_canonical_die(const Dwarf_Die* die) const
   {
-    offset_offset_map_type &canonical_dies =
-      die_as_type
-      ? const_cast<reader*>(this)->canonical_type_die_offsets_.
-      get_container(*this, die)
-      : const_cast<reader*>(this)->canonical_decl_die_offsets_.
-      get_container(*this, die);
+    if (!die)
+      return die_type_sptr();
 
-    Dwarf_Die canonical_die;
-    compute_canonical_die(die, canonical_dies, canonical_die, die_as_type);
+    die_type_sptr result, d;
+    d = die_type::create(die,
+			 *const_cast<reader*>(this));
+    // d represents the same DIE as die.
 
-    canonical_die_offset = dwarf_dieoffset(&canonical_die);
-  }
+    if ((result= d->get_canonical_die()))
+      // d already has a canonical DIE.  Let's return it.
+      return result;
 
-  /// Compute (find) the canonical DIE of a given DIE.
-  ///
-  /// @param die the DIE to consider.
-  ///
-  /// @param canonical_dies the vector in which the canonical dies ar
-  /// stored.  The index of each element is the offset of the DIE we
-  /// want the canonical DIE for.  And the value of the element at
-  /// that index is the canonical DIE offset we are looking for.
-  ///
-  /// @param canonical_die_offset out parameter.  This is set to the
-  /// resulting canonical DIE that was computed.
-  ///
-  /// @param die_as_type if yes, it means @p die has to be considered
-  /// as a type.
-  void
-  compute_canonical_die(const Dwarf_Die *die,
-			offset_offset_map_type& canonical_dies,
-			Dwarf_Die &canonical_die,
-			bool die_as_type) const
-  {
-    const die_source source = get_die_source(die);
-
-    Dwarf_Off die_offset = dwarf_dieoffset(const_cast<Dwarf_Die*>(die));
-
-    compute_canonical_die(die_offset, source,
-			  canonical_dies,
-			  canonical_die, die_as_type);
-  }
-
-  /// Compute (find) the canonical DIE of a given DIE.
-  ///
-  /// @param die_offset the offset of the DIE to consider.
-  ///
-  /// @param source the source of the DIE to consider.
-  ///
-  /// @param canonical_dies the vector in which the canonical dies ar
-  /// stored.  The index of each element is the offset of the DIE we
-  /// want the canonical DIE for.  And the value of the element at
-  /// that index is the canonical DIE offset we are looking for.
-  ///
-  /// @param canonical_die_offset out parameter.  This is set to the
-  /// resulting canonical DIE that was computed.
-  ///
-  /// @param die_as_type if yes, it means @p die has to be considered
-  /// as a type.
-  void
-  compute_canonical_die(Dwarf_Off die_offset,
-			die_source source,
-			offset_offset_map_type& canonical_dies,
-			Dwarf_Die &canonical_die,
-			bool die_as_type) const
-  {
-    // The map that associates the string representation of 'die'
-    // with a vector of offsets of potentially equivalent DIEs.
-    istring_dwarf_offsets_map_type& map =
-      die_as_type
-      ? (const_cast<reader*>(this)->
-	 type_die_repr_die_offsets_maps().get_container(source))
-      : (const_cast<reader*>(this)->
-	 decl_die_repr_die_offsets_maps().get_container(source));
-
-    Dwarf_Die die;
-    ABG_ASSERT(dwarf_offdie(const_cast<Dwarf*>(dwarf_per_die_source(source)),
-			    die_offset, &die));
-
-    // The variable repr is the the string representation of 'die'.
-    //
-    // Even if die_as_type is true -- which means that 'die' is said
-    // to be considered as a type -- we always consider a
-    // DW_TAG_subprogram DIE as a decl here, as far as its string
-    // representation is concerned.
-    interned_string name =
-      (die_as_type)
-      ? get_die_pretty_type_representation(&die, /*where=*/0)
-      : get_die_pretty_representation(&die, /*where=*/0);
-
-    Dwarf_Off canonical_die_offset = 0;
-    istring_dwarf_offsets_map_type::iterator i = map.find(name);
-    if (i == map.end())
-      {
-	dwarf_offsets_type offsets;
-	offsets.push_back(die_offset);
-	map[name] = offsets;
-	set_canonical_die_offset(canonical_dies, die_offset, die_offset);
-	get_die_from_offset(source, die_offset, &canonical_die);
-	return;
-      }
-
-    Dwarf_Off cur_die_offset;
-    Dwarf_Die potential_canonical_die;
-    for (dwarf_offsets_type::const_iterator o = i->second.begin();
-	 o != i->second.end();
-	 ++o)
-      {
-	cur_die_offset = *o;
-	get_die_from_offset(source, cur_die_offset, &potential_canonical_die);
-	if (compare_dies(*this, &die, &potential_canonical_die,
-			 /*update_canonical_dies_on_the_fly=*/false))
-	  {
-	    canonical_die_offset = cur_die_offset;
-	    set_canonical_die_offset(canonical_dies, die_offset,
-				     canonical_die_offset);
-	    get_die_from_offset(source, canonical_die_offset, &canonical_die);
-	    return;
-	  }
-      }
-
-    canonical_die_offset = die_offset;
-    i->second.push_back(die_offset);
-    set_canonical_die_offset(canonical_dies, die_offset, die_offset);
-    get_die_from_offset(source, canonical_die_offset, &canonical_die);
-  }
-
-  /// Getter of the canonical DIE of a given DIE.
-  ///
-  /// @param die the DIE to consider.
-  ///
-  /// @param canonical_die output parameter.  Is set to the resulting
-  /// canonical die, if this function returns true.
-  ///
-  /// @param where the offset of the logical DIE we are supposed to be
-  /// calling this function from.  If set to zero this means this is
-  /// to be ignored.
-  ///
-  /// @param die_as_type if set to yes, it means @p die is to be
-  /// considered as a type DIE.
-  ///
-  /// @return true iff a canonical DIE was found for @p die.
-  bool
-  get_canonical_die(const Dwarf_Die *die,
-		    Dwarf_Die &canonical_die,
-		    size_t where,
-		    bool die_as_type)
-  {
-    const die_source source = get_die_source(die);
-
-    offset_offset_map_type &canonical_dies =
-      die_as_type
-      ? const_cast<reader*>(this)->canonical_type_die_offsets_.
-      get_container(source)
-      : const_cast<reader*>(this)->canonical_decl_die_offsets_.
-      get_container(source);
-
-    Dwarf_Off die_offset = dwarf_dieoffset(const_cast<Dwarf_Die*>(die));
-    if (Dwarf_Off canonical_die_offset =
-	get_canonical_die_offset(canonical_dies, die_offset))
-      {
-	get_die_from_offset(source, canonical_die_offset, &canonical_die);
-	return true;
-      }
-
-    // The map that associates the string representation of 'die'
-    // with a vector of offsets of potentially equivalent DIEs.
-    istring_dwarf_offsets_map_type& map =
-      die_as_type
-      ? (const_cast<reader*>(this)->
-	 type_die_repr_die_offsets_maps().get_container(*this, die))
-      : (const_cast<reader*>(this)->
-	 decl_die_repr_die_offsets_maps().get_container(*this, die));
-
-    // The variable repr is the the string representation of 'die'.
-    //
-    // Even if die_as_type is true -- which means that 'die' is said
-    // to be considered as a type -- we always consider a
-    // DW_TAG_subprogram DIE as a decl here, as far as its string
-    // representation is concerned.
-    interned_string name =
-      (die_as_type /*&& dwarf_tag(die) != DW_TAG_subprogram*/)
-      ? get_die_pretty_type_representation(die, where)
-      : get_die_pretty_representation(die, where);
-
-    istring_dwarf_offsets_map_type::iterator i = map.find(name);
-    if (i == map.end())
-      return false;
-
-    Dwarf_Off cur_die_offset;
-    for (dwarf_offsets_type::const_iterator o = i->second.begin();
-	 o != i->second.end();
-	 ++o)
-      {
-	cur_die_offset = *o;
-	get_die_from_offset(source, cur_die_offset, &canonical_die);
-	// compare die and canonical_die.
-	if (compare_dies_during_canonicalization(const_cast<reader&>(*this),
-						 die, &canonical_die,
-						 /*update_canonical_dies_on_the_fly=*/true))
-	  {
-	    set_canonical_die_offset(canonical_dies,
-				     die_offset,
-				     cur_die_offset);
-	    return true;
-	  }
-      }
-
-    return false;
-  }
-
-  /// Retrieve the canonical DIE of a given DIE.
-  ///
-  /// The canonical DIE is a DIE that is structurally equivalent to
-  /// this one.
-  ///
-  /// Note that this function caches the canonical DIE that was
-  /// computed.  Subsequent invocations of this function on the same
-  /// DIE return the same cached DIE.
-  ///
-  /// @param die the DIE to get a canonical type for.
-  ///
-  /// @param canonical_die the resulting canonical DIE.
-  ///
-  /// @param where the offset of the logical DIE we are supposed to be
-  /// calling this function from.  If set to zero this means this is
-  /// to be ignored.
-  ///
-  /// @param die_as_type if true, consider DIE is a type.
-  ///
-  /// @return true if an *existing* canonical DIE was found.
-  /// Otherwise, @p die is considered as being a canonical DIE for
-  /// itself. @p canonical_die is thus set to the canonical die in
-  /// either cases.
-  bool
-  get_or_compute_canonical_die(const Dwarf_Die* die,
-			       Dwarf_Die& canonical_die,
-			       size_t where,
-			       bool die_as_type) const
-  {
-    const die_source source = get_die_source(die);
-
-    offset_offset_map_type &canonical_dies =
-      die_as_type
-      ? const_cast<reader*>(this)->canonical_type_die_offsets_.
-      get_container(source)
-      : const_cast<reader*>(this)->canonical_decl_die_offsets_.
-      get_container(source);
-
-    Dwarf_Off initial_die_offset = dwarf_dieoffset(const_cast<Dwarf_Die*>(die));
-
-    if (Dwarf_Off canonical_die_offset =
-	get_canonical_die_offset(canonical_dies,
-				 initial_die_offset))
-      {
-	get_die_from_offset(source, canonical_die_offset, &canonical_die);
-	return true;
-      }
+    // Otherwise, let's compute the canonical DIE of die.
 
     if (!is_type_die_to_be_canonicalized(die))
-      return false;
+      return result;
 
-    // The map that associates the string representation of 'die'
-    // with a vector of offsets of potentially equivalent DIEs.
-    istring_dwarf_offsets_map_type& map =
-      die_as_type
-      ? (const_cast<reader*>(this)->
-	 type_die_repr_die_offsets_maps().get_container(*this, die))
-      : (const_cast<reader*>(this)->
-	 decl_die_repr_die_offsets_maps().get_container(*this, die));
-
-    // The variable repr is the the string representation of 'die'.
-    //
-    // Even if die_as_type is true -- which means that 'die' is said
-    // to be considered as a type -- we always consider a
-    // DW_TAG_subprogram DIE as a decl here, as far as its string
-    // representation is concerned.
-    interned_string name =
-      (die_as_type)
-      ? get_die_pretty_type_representation(die, where)
-      : get_die_pretty_representation(die, where);
-
-    istring_dwarf_offsets_map_type::iterator i = map.find(name);
-    if (i == map.end())
+    hash_t h;
+    h = hash(die, h);
+    ++canonicalized_types_count_;
+    uint64_t_dwarf_die_addresses_map_type::iterator i =
+    const_cast<reader*>(this)->canonical_type_dies_map().find(*h);
+    if (i == canonical_type_dies_map().end())
       {
-	dwarf_offsets_type offsets;
-	offsets.push_back(initial_die_offset);
-	map[name] = offsets;
-	get_die_from_offset(source, initial_die_offset, &canonical_die);
-	set_canonical_die_offset(canonical_dies,
-				 initial_die_offset,
-				 initial_die_offset);
-	return false;
+	// No canonical DIE in the system has the same hash as die.
+	// So die is its own canonical DIE.  Let's record it in the
+	// system and return it.
+	die_addresses_type addresses;
+	addresses.push_back(die->addr);
+	const_cast<reader*>(this)->canonical_type_dies_map()[*h] = addresses;
+	d->set_canonical_die(d);
+	result = d;
+	return result;
       }
 
-    // walk i->second without any iterator (using a while loop rather
-    // than a for loop) because compare_dies might add new content to
-    // the end of the i->second vector during the walking.
-    dwarf_offsets_type::size_type n = 0, s = i->second.size();
-    while (n < s)
+    // We found addresses of DIEs (in i->second) with the same hash
+    // value as die.  These are addresses of canonical DIEs.  One of
+    // them might be the canonical DIE of die.
+    for (auto die_address : i->second)
       {
-	Dwarf_Off die_offset = i->second[n];
-	get_die_from_offset(source, die_offset, &canonical_die);
-	// compare die and canonical_die.
-	if (compare_dies_during_canonicalization(const_cast<reader&>(*this),
-						 die, &canonical_die,
-						 /*update_canonical_dies_on_the_fly=*/true))
+	die_type_sptr potential_canonical_die =
+	  die_type::create(d->get_dwarf(),
+			   die_address,
+			   *const_cast<reader*>(this));
+	if (*d == *potential_canonical_die)
 	  {
-	    set_canonical_die_offset(canonical_dies,
-				     initial_die_offset,
-				     die_offset);
-	    return true;
+	    // So, die equals potential_canonical_die.  This means
+	    // that the canonical DIE of die is potential_canonical_die.
+	    d->set_canonical_die(potential_canonical_die);
+	    result = potential_canonical_die;
+	    return result;
 	  }
-	++n;
       }
 
-    // We didn't find a canonical DIE for 'die'.  So let's consider
-    // that it is its own canonical DIE.
-    get_die_from_offset(source, initial_die_offset, &canonical_die);
-    i->second.push_back(initial_die_offset);
-    set_canonical_die_offset(canonical_dies,
-			     initial_die_offset,
-			     initial_die_offset);
+    // If we reached this point, it means none of the addresses in
+    // i->second is the canonical DIE of die.  So die is its own
+    // canonical DIE.
+    i->second.push_back(static_cast<Dwarf_Die*>(*d)->addr);
+    result = d;
 
-    return false;
+    return result;
   }
 
   /// Get the source of the DIE.
@@ -3189,54 +3458,26 @@ public:
   /// representation of @p die.
   void
   associate_die_to_decl(Dwarf_Die* die,
-			decl_base_sptr decl,
-			size_t where_offset,
-			bool do_associate_by_repr = false)
+			decl_base_sptr decl)
   {
-    const die_source source = get_die_source(die);
+    die_artefact_map_type& m = decl_die_artefact_map();
 
-    die_artefact_map_type& m =
-      decl_die_artefact_maps().get_container(source);
+    void* die_addr = die->addr;
 
-    size_t die_offset;
-    if (do_associate_by_repr)
-      {
-	Dwarf_Die equiv_die;
-	if (!get_or_compute_canonical_die(die, equiv_die, where_offset,
-					  /*die_as_type=*/false))
-	  return;
-	die_offset = dwarf_dieoffset(&equiv_die);
-      }
-    else
-      die_offset = dwarf_dieoffset(die);
-
-    m[die_offset] = decl;
+    m[die_addr] = decl;
   }
 
   /// Lookup the decl for a given DIE.
   ///
-  /// The returned decl is either the decl of the DIE that as the
-  /// exact offset @p die_offset
-  /// die_offset, or
-  /// give
-  ///
-  /// @param die_offset the offset of the DIE to consider.
-  ///
-  /// @param source where the DIE represented by @p die_offset comes
-  /// from.
-  ///
-  /// Note that "alternate debug info sections" is a GNU extension as
-  /// of DWARF4 and is described at
-  /// http://www.dwarfstd.org/ShowIssue.php?issue=120604.1
+  /// @param die_addr the address of the DIE to consider.
   ///
   /// @return the resulting decl, or null if no decl is associated to
   /// the DIE represented by @p die_offset.
   decl_base_sptr
-  lookup_decl_from_die_offset(Dwarf_Off die_offset, die_source source)
+  lookup_decl_from_die_addr(void* die_addr)
   {
     decl_base_sptr result =
-      is_decl(lookup_artifact_from_die_offset(die_offset, source,
-					      /*die_as_type=*/false));
+      is_decl(lookup_artifact_from_die_addr(die_addr, /*die_as_type=*/false));
 
     return result;
   }
@@ -3264,11 +3505,9 @@ public:
 			 unordered_set<uint64_t>& guard) const
   {
     ABG_ASSERT(die);
-    die_istring_map_type& map =
-      die_qualified_name_maps_.get_container(*this, die);
+    die_istring_map_type& map = die_qualified_name_map_;
 
-    size_t die_offset = dwarf_dieoffset(die);
-    die_istring_map_type::const_iterator i = map.find(die_offset);
+    die_istring_map_type::const_iterator i = map.find(die->addr);
 
     if (i == map.end())
       {
@@ -3277,7 +3516,7 @@ public:
 						   where_offset,
 						   guard);
 	interned_string istr = env().intern(qualified_name);
-	map[die_offset] = istr;
+	map[die->addr] = istr;
 	return istr;
       }
 
@@ -3336,13 +3575,9 @@ public:
     if (die == cur_tu_die())
       return env().intern("");
 
-    die_istring_map_type& map =
-      die_qualified_name_maps_.get_container(*const_cast<reader*>(this),
-					     die);
+    die_istring_map_type& map = die_qualified_name_map_;
 
-    size_t die_offset = dwarf_dieoffset(const_cast<Dwarf_Die*>(die));
-    die_istring_map_type::const_iterator i =
-      map.find(die_offset);
+    die_istring_map_type::const_iterator i = map.find(die->addr);
 
     if (i == map.end())
       {
@@ -3365,7 +3600,7 @@ public:
 						   guard);
 
 	interned_string istr = env().intern(qualified_name);
-	map[die_offset] = istr;
+	map[die->addr] = istr;
 	return istr;
       }
 
@@ -3400,12 +3635,9 @@ public:
 				     unordered_set<uint64_t>& guard) const
   {
     ABG_ASSERT(die);
-    die_istring_map_type& map =
-      die_pretty_type_repr_maps_.get_container(*const_cast<reader*>(this),
-					       die);
+    die_istring_map_type& map = die_pretty_type_repr_map_;
 
-    size_t die_offset = dwarf_dieoffset(const_cast<Dwarf_Die*>(die));
-    die_istring_map_type::const_iterator i = map.find(die_offset);
+    die_istring_map_type::const_iterator i = map.find(die->addr);
 
     if (i == map.end())
       {
@@ -3413,14 +3645,13 @@ public:
 	string pretty_representation =
 	  die_pretty_print_type(rdr, die, where_offset, guard);
 	interned_string istr = env().intern(pretty_representation);
-	map[die_offset] = istr;
+	map[die->addr] = istr;
 	return istr;
       }
 
     return i->second;
   }
 
-  
   /// Get the pretty representation of a DIE that represents a type.
   ///
   /// For instance, for the DW_TAG_subprogram, this function computes
@@ -3469,12 +3700,9 @@ public:
   {
     ABG_ASSERT(die);
 
-    die_istring_map_type& map =
-      die_pretty_repr_maps_.get_container(*const_cast<reader*>(this),
-					  die);
+    die_istring_map_type& map = die_pretty_repr_map_;
 
-    size_t die_offset = dwarf_dieoffset(const_cast<Dwarf_Die*>(die));
-    die_istring_map_type::const_iterator i = map.find(die_offset);
+    die_istring_map_type::const_iterator i = map.find(die->addr);
 
     if (i == map.end())
       {
@@ -3482,7 +3710,7 @@ public:
 	string pretty_representation =
 	  die_pretty_print(rdr, die, where_offset, guard);
 	interned_string istr = env().intern(pretty_representation);
-	map[die_offset] = istr;
+	map[die->addr] = istr;
 	return istr;
       }
 
@@ -3556,19 +3784,21 @@ public:
   type_or_decl_base_sptr
   lookup_artifact_from_die(const Dwarf_Die *die, bool die_as_type = false) const
   {
-    Dwarf_Die equiv_die;
-    if (!get_or_compute_canonical_die(die, equiv_die, /*where=*/0, die_as_type))
-      return type_or_decl_base_sptr();
+    const die_artefact_map_type& map = die_as_type
+      ? type_die_artefact_map()
+      : decl_die_artefact_map();
 
-    const die_artefact_map_type& m =
-      die_as_type
-      ? type_die_artefact_maps().get_container(*this, &equiv_die)
-      : decl_die_artefact_maps().get_container(*this, &equiv_die);
+    die_type_sptr d = die_type::create(die, *const_cast<reader*>(this));
+    if (die_as_type)
+      {
+	die_type_sptr c = get_or_compute_canonical_die(*d);
+	if (c)
+	  d = c;
+      }
 
-    size_t die_offset = dwarf_dieoffset(&equiv_die);
-    die_artefact_map_type::const_iterator i = m.find(die_offset);
-
-    if (i == m.end())
+    void *addr = d->get_address();
+    die_artefact_map_type::const_iterator i = map.find(addr);
+    if (i == map.end())
       return type_or_decl_base_sptr();
     return i->second;
   }
@@ -3584,25 +3814,21 @@ public:
   /// Also, note that the scope of the lookup is the current ABI
   /// corpus.
   ///
-  /// @param die the DIE to consider.
-  ///
-  /// @param where_offset where in the DIE stream we logically are.
+  /// @param die_addr the address of the DIE to consider.
   ///
   /// @param die_as_type if true, it means the DIE is to be considered
   /// as a type.
   ///
   /// @return the artifact found.
   type_or_decl_base_sptr
-  lookup_artifact_from_die_offset(Dwarf_Off die_offset,
-				  die_source source,
-				  bool die_as_type = false) const
+  lookup_artifact_from_die_addr(void* die_addr, bool die_as_type = false) const
   {
     const die_artefact_map_type& m =
       die_as_type
-      ? type_die_artefact_maps().get_container(source)
-      : decl_die_artefact_maps().get_container(source);
+      ? type_die_artefact_map()
+      : decl_die_artefact_map();
 
-    die_artefact_map_type::const_iterator i = m.find(die_offset);
+    die_artefact_map_type::const_iterator i = m.find(die_addr);
     if (i == m.end())
       return type_or_decl_base_sptr();
     return i->second;
@@ -3666,41 +3892,40 @@ public:
     return odr_is_relevant(lang);
   }
 
-  /// Getter for the maps set that associates a decl DIE offset to an
+  /// Getter for the map that associates a decl DIE offset to an
   /// artifact.
   ///
-  /// @return the maps set that associates a decl DIE offset to an
+  /// @return the map that associates a decl DIE offset to an
   /// artifact.
-  die_source_dependant_container_set<die_artefact_map_type>&
-  decl_die_artefact_maps()
-  {return decl_die_artefact_maps_;}
+  die_artefact_map_type&
+  decl_die_artefact_map()
+  {return decl_die_artefact_map_;}
 
   /// Getter for the maps set that associates a decl DIE offset to an
   /// artifact.
   ///
   /// @return the maps set that associates a decl DIE offset to an
   /// artifact.
-  const die_source_dependant_container_set<die_artefact_map_type>&
-  decl_die_artefact_maps() const
-  {return decl_die_artefact_maps_;}
+  const die_artefact_map_type&
+  decl_die_artefact_map() const
+  {return decl_die_artefact_map_;}
 
-  /// Getter for the maps set that associates a type DIE offset to an
+  /// Getter for the map that associates a type DIE offset to an
   /// artifact.
   ///
-  /// @return the maps set that associates a type DIE offset to an
-  /// artifact.
-  die_source_dependant_container_set<die_artefact_map_type>&
-  type_die_artefact_maps()
-  {return type_die_artefact_maps_;}
+  /// @return the map that associates a type DIE offset to an artifact.
+  die_artefact_map_type&
+  type_die_artefact_map()
+  {return type_die_artefact_map_;}
 
-  /// Getter for the maps set that associates a type DIE offset to an
+  /// Getter for the map that associates a type DIE offset to an
   /// artifact.
   ///
-  /// @return the maps set that associates a type DIE offset to an
+  /// @return the map that associates a type DIE offset to an
   /// artifact.
-  const die_source_dependant_container_set<die_artefact_map_type>&
-  type_die_artefact_maps() const
-  {return type_die_artefact_maps_;}
+  const die_artefact_map_type&
+  type_die_artefact_map() const
+  {return type_die_artefact_map_;}
 
   /// Getter of the maps that associates function type representations
   /// to function types, inside a translation unit.
@@ -3768,148 +3993,6 @@ public:
     return i->second;
   }
 
-  /// Set the canonical DIE offset of a given DIE.
-  ///
-  /// @param canonical_dies the vector that holds canonical DIEs.
-  ///
-  /// @param die_offset the offset of the DIE to set the canonical DIE
-  /// for.
-  ///
-  /// @param canonical_die_offset the canonical DIE offset to
-  /// associate to @p die_offset.
-  void
-  set_canonical_die_offset(offset_offset_map_type &canonical_dies,
-			   Dwarf_Off die_offset,
-			   Dwarf_Off canonical_die_offset) const
-  {
-    canonical_dies[die_offset] = canonical_die_offset;}
-
-  /// Set the canonical DIE offset of a given DIE.
-  ///
-  ///
-  /// @param die_offset the offset of the DIE to set the canonical DIE
-  /// for.
-  ///
-  /// @param source the source of the DIE denoted by @p die_offset.
-  ///
-  /// @param canonical_die_offset the canonical DIE offset to
-  /// associate to @p die_offset.
-  ///
-  /// @param die_as_type if true, it means that @p die_offset has to
-  /// be considered as a type.
-  void
-  set_canonical_die_offset(Dwarf_Off die_offset,
-			   die_source source,
-			   Dwarf_Off canonical_die_offset,
-			   bool die_as_type) const
-  {
-    offset_offset_map_type &canonical_dies =
-      die_as_type
-      ? const_cast<reader*>(this)->canonical_type_die_offsets_.
-      get_container(source)
-      : const_cast<reader*>(this)->canonical_decl_die_offsets_.
-      get_container(source);
-
-    set_canonical_die_offset(canonical_dies,
-			     die_offset,
-			     canonical_die_offset);
-  }
-
-  /// Set the canonical DIE offset of a given DIE.
-  ///
-  ///
-  /// @param die the DIE to set the canonical DIE for.
-  ///
-  /// @param canonical_die_offset the canonical DIE offset to
-  /// associate to @p die_offset.
-  ///
-  /// @param die_as_type if true, it means that @p die has to be
-  /// considered as a type.
-  void
-  set_canonical_die_offset(const Dwarf_Die *die,
-			   Dwarf_Off canonical_die_offset,
-			   bool die_as_type) const
-  {
-    const die_source source = get_die_source(die);
-
-    Dwarf_Off die_offset = dwarf_dieoffset(const_cast<Dwarf_Die*>(die));
-
-    set_canonical_die_offset(die_offset, source,
-			     canonical_die_offset,
-			     die_as_type);
-  }
-
-  /// Get the canonical DIE offset of a given DIE.
-  ///
-  /// @param canonical_dies the vector that contains canonical DIES.
-  ///
-  /// @param die_offset the offset of the DIE to consider.
-  ///
-  /// @return the canonical of the DIE denoted by @p die_offset, or
-  /// zero if no canonical DIE was found.
-  Dwarf_Off
-  get_canonical_die_offset(offset_offset_map_type &canonical_dies,
-			   Dwarf_Off die_offset) const
-  {
-    offset_offset_map_type::const_iterator it = canonical_dies.find(die_offset);
-    if (it == canonical_dies.end())
-      return 0;
-    return it->second;
-  }
-
-  /// Get the canonical DIE offset of a given DIE.
-  ///
-  /// @param die_offset the offset of the DIE to consider.
-  ///
-  /// @param source the source of the DIE denoted by @p die_offset.
-  ///
-  /// @param die_as_type if true, it means that @p is to be considered
-  /// as a type DIE.
-  ///
-  /// @return the canonical of the DIE denoted by @p die_offset, or
-  /// zero if no canonical DIE was found.
-  Dwarf_Off
-  get_canonical_die_offset(Dwarf_Off die_offset,
-			   die_source source,
-			   bool die_as_type) const
-  {
-    offset_offset_map_type &canonical_dies =
-      die_as_type
-      ? const_cast<reader*>(this)->canonical_type_die_offsets_.
-      get_container(source)
-      : const_cast<reader*>(this)->canonical_decl_die_offsets_.
-      get_container(source);
-
-    return get_canonical_die_offset(canonical_dies, die_offset);
-  }
-
-  /// Erase the canonical type of a given DIE.
-  ///
-  /// @param die_offset the offset of the DIE to consider.
-  ///
-  /// @param source the source of the canonical type.
-  ///
-  /// @param die_as_type if true, it means that @p is to be considered
-  /// as a type DIE.
-  ///
-  /// @return the canonical of the DIE denoted by @p die_offset, or
-  /// zero if no canonical DIE was found and erased..
-  bool
-  erase_canonical_die_offset(Dwarf_Off die_offset,
-			     die_source source,
-			     bool die_as_type) const
-  {
-    offset_offset_map_type &canonical_dies =
-      die_as_type
-      ? const_cast<reader*>(this)->canonical_type_die_offsets_.
-      get_container(source)
-      : const_cast<reader*>(this)->canonical_decl_die_offsets_.
-      get_container(source);
-
-    return canonical_dies.erase(die_offset);
-  }
-
-
   /// Associate a DIE (representing a type) to the type that it
   /// represents.
   ///
@@ -3919,23 +4002,20 @@ public:
   ///
   /// @param where_offset where in the DIE stream we logically are.
   void
-  associate_die_to_type(const Dwarf_Die	*die,
-			type_base_sptr	type,
-			size_t		where)
+  associate_die_to_type(const Dwarf_Die *die,
+			type_base_sptr	type)
   {
     if (!type)
       return;
 
-    Dwarf_Die equiv_die;
-    if (!get_or_compute_canonical_die(die, equiv_die, where,
-				      /*die_as_type=*/true))
+    die_type_sptr canonical_die = get_or_compute_canonical_die(die);
+    if (!canonical_die)
       return;
 
-    die_artefact_map_type& m =
-      type_die_artefact_maps().get_container(*this, &equiv_die);
+    die_artefact_map_type& m = type_die_artefact_map();
 
-    size_t die_offset = dwarf_dieoffset(&equiv_die);
-    m[die_offset] = type;
+    void* address = canonical_die->get_address();
+    m[address] = type;
   }
 
   /// Lookup the type associated to a given DIE.
@@ -3956,57 +4036,6 @@ public:
     if (function_decl_sptr fn = is_function_decl(artifact))
       return fn->get_type();
     return is_type(artifact);
-  }
-
-  /// Lookup the type associated to a DIE at a given offset, from a
-  /// given source.
-  ///
-  /// Note that the DIE must have been associated to type by a
-  /// previous invocation of the function
-  /// reader::associate_die_to_type().
-  ///
-  /// @param die_offset the offset of the DIE to consider.
-  ///
-  /// @param source the source of the DIE to consider.
-  ///
-  /// @return the type associated to the DIE or NULL if no type is
-  /// associated to the DIE.
-  type_base_sptr
-  lookup_type_from_die_offset(size_t die_offset, die_source source) const
-  {
-    type_base_sptr result;
-    const die_artefact_map_type& m =
-      type_die_artefact_maps().get_container(source);
-    die_artefact_map_type::const_iterator i = m.find(die_offset);
-    if (i != m.end())
-      {
-	if (function_decl_sptr fn = is_function_decl(i->second))
-	  return fn->get_type();
-	result = is_type(i->second);
-      }
-
-    if (!result)
-      {
-	// Maybe we are looking for a class type being constructed?
-	const die_class_or_union_map_type& m = die_wip_classes_map(source);
-	die_class_or_union_map_type::const_iterator i = m.find(die_offset);
-
-	if (i != m.end())
-	  result = i->second;
-      }
-
-    if (!result)
-      {
-	// Maybe we are looking for a function type being constructed?
-	const die_function_type_map_type& m =
-	  die_wip_function_types_map(source);
-	die_function_type_map_type::const_iterator i = m.find(die_offset);
-
-	if (i != m.end())
-	  result = i->second;
-      }
-
-    return result;
   }
 
   /// Getter of a map that associates a die that represents a
@@ -4786,7 +4815,8 @@ public:
   ///
   /// Note that for the moment, only virtual member functions are
   /// fixed up like this.  This is because they really are the only
-  /// fuctions of functions that can affect types (in spurious ways).
+  /// kind of member functions that can affect types (in spurious
+  /// ways).
   void
   fixup_functions_with_no_symbols()
   {
@@ -4981,6 +5011,7 @@ public:
   clear_types_to_canonicalize()
   {
     types_to_canonicalize_.clear();
+    unique_types_to_canonicalize_.clear();
   }
 
   /// Types that were created but not tied to a particular DIE, must
@@ -4990,7 +5021,7 @@ public:
   void
   schedule_type_for_late_canonicalization(const type_base_sptr &t)
   {
-    types_to_canonicalize_.push_back(t);
+    unique_types_to_canonicalize_.insert(t);
   }
 
   /// Canonicalize types which DIE offsets are stored in vectors on
@@ -5003,15 +5034,23 @@ public:
   canonicalize_types_scheduled()
   {
     tools_utils::timer cn_timer;
+    cn_timer.start();
+    types_to_canonicalize_.reserve(types_to_canonicalize().size());
+    for (auto& t : unique_types_to_canonicalize_)
+      types_to_canonicalize_.push_back(t);
+    cn_timer.stop();
+
     if (do_log())
       {
-	cerr << "DWARF Reader is going to canonicalize "
-	     << std::dec
+	cerr << "DWARF Reader: Copied  "
 	     << types_to_canonicalize().size()
-	     << " types";
-	corpus_sptr c = corpus();
-	if (c)
-	  cerr << " from corpus " << corpus()->get_path() << "\n";
+	     << " types to be canonicalized into a vector in: "
+	     << cn_timer
+	     << "\n"
+	     << "DWARF Reader: Going to canonicalize those types";
+	if (corpus())
+	  cerr << " from corpus " << corpus()->get_path();
+	cerr << "\n";
 	cn_timer.start();
       }
 
@@ -5134,48 +5173,6 @@ public:
   void
   reset_corpus()
   {corpus().reset();}
-
-  /// Get the map that associates each DIE to its parent DIE.  This is
-  /// for DIEs coming from the main debug info sections.
-  ///
-  /// @param source where the DIEs in the map come from.
-  ///
-  /// @return the DIE -> parent map.
-  const offset_offset_map_type&
-  die_parent_map(die_source source) const
-  {return const_cast<reader*>(this)->die_parent_map(source);}
-
-  /// Get the map that associates each DIE to its parent DIE.  This is
-  /// for DIEs coming from the main debug info sections.
-  ///
-  /// @param source where the DIEs in the map come from.
-  ///
-  /// @return the DIE -> parent map.
-  offset_offset_map_type&
-  die_parent_map(die_source source)
-  {
-    switch (source)
-      {
-      case PRIMARY_DEBUG_INFO_DIE_SOURCE:
-	break;
-      case ALT_DEBUG_INFO_DIE_SOURCE:
-	return alternate_die_parent_map_;
-      case TYPE_UNIT_DIE_SOURCE:
-	return type_section_die_parent_map();
-      case NO_DEBUG_INFO_DIE_SOURCE:
-      case NUMBER_OF_DIE_SOURCES:
-	ABG_ASSERT_NOT_REACHED;
-      }
-    return primary_die_parent_map_;
-  }
-
-  const offset_offset_map_type&
-  type_section_die_parent_map() const
-  {return type_section_die_parent_map_;}
-
-  offset_offset_map_type&
-  type_section_die_parent_map()
-  {return type_section_die_parent_map_;}
 
   /// Getter of the current translation unit.
   ///
@@ -5671,15 +5668,17 @@ public:
     if (!die)
       return;
 
-    offset_offset_map_type& parent_of = die_parent_map(source);
-
     Dwarf_Die child;
     if (dwarf_child(die, &child) != 0)
       return;
 
+    die_type_sptr parent_die = die_type::create(die, *this);
+
     do
       {
-	parent_of[dwarf_dieoffset(&child)] = dwarf_dieoffset(die);
+	die_type_sptr child_die = die_type::create(&child, *this);
+	child_die->set_parent_die(parent_die);
+
 	if (dwarf_tag(&child) == DW_TAG_imported_unit)
 	  {
 	    Dwarf_Die imported_unit;
@@ -5882,24 +5881,24 @@ public:
 ///
 /// This is also useful for implementing a very important optimization
 /// that takes place during the canonicalization
-struct offset_pairs_stack_type
+struct address_pairs_stack_type
 {
   // The DWARF DWARF reader that is useful for so many things.
   const reader& rdr_;
   // The set of types that are being compared.  This is to speed up
   // searches.
-  offset_pair_set_type set_;
+  address_pair_set_type set_;
   // The stack of  types that are being compared.  The top of the
   // stack is the back of the vector.
-  offset_pair_vector_type vect_;
+  address_pair_vector_type vect_;
   // A map that associates a redundant type pair to the vector of
   // types that depends on it.
-  offset_pair_vect_map_type redundant_types_;
+  address_pair_vect_map_type redundant_types_;
   // A map that associates a dependant type to the vector of redundant
   // types it depends on.
-  offset_pair_vect_map_type dependant_types_;
+  address_pair_vect_map_type dependant_types_;
 
-  offset_pairs_stack_type(const reader& rdr)
+  address_pairs_stack_type(const reader& rdr)
     : rdr_ (rdr)
   {}
 
@@ -5908,7 +5907,7 @@ struct offset_pairs_stack_type
   ///
   /// @param p the pair of offsets of the type DIEs to consider.
   void
-  add(const offset_pair_type& p)
+  add(const address_pair_type& p)
   {
     set_.insert(p);
     vect_.push_back(p);
@@ -5921,11 +5920,11 @@ struct offset_pairs_stack_type
   ///
   /// @return true iff @p was found and erased from the stack.
   bool
-  erase(const offset_pair_type& p)
+  erase(const address_pair_type& p)
   {
     if (set_.erase(p))
       {
-	offset_pair_vector_type::iterator i;
+	address_pair_vector_type::iterator i;
 
 	for (i = vect_.begin();i < vect_.end(); ++i)
 	  if (*i == p)
@@ -5948,282 +5947,13 @@ struct offset_pairs_stack_type
   /// @return true iff @p was found in the stack of types being
   /// compared.
   bool
-  contains(const offset_pair_type &p) const
+  contains(const address_pair_type &p) const
   {
     if (set_.find(p) == set_.end())
       return false;
     return true;
   }
-
-  /// Get the set of comparison pair that depends on a given
-  /// comparison pair.
-  ///
-  /// A comparison pair T{t1,t2} depends on a comparison pair P{p1,p2}
-  /// if p1 is a subtype of t1 and p2 is a subtype of t2.  In other
-  /// words, the pair T appears in the comparison stack BEFORE the
-  /// pair P.
-  ///
-  /// So, this function returns the vector of comparison pairs that
-  /// appear in the comparison stack AFTER a given comparison pair.
-  ///
-  /// @param p the comparison pair to consider.
-  ///
-  /// @param pairs out parameter.  This is filled with the comparison
-  /// pairs that depend on @p, iff the function returns true.
-  ///
-  /// @return true iff comparison pairs depending on @p have been
-  /// found and collected in @pairs.
-  bool
-  get_pairs_that_depend_on(const offset_pair_type& p,
-			   offset_pair_vector_type& pairs) const
-  {
-    bool result = false;
-    if (!contains(p))
-      return result;
-
-    // First, get an iterator on the position of 'p'.
-    offset_pair_vector_type::const_iterator i;
-    for (i = vect_.begin(); i != vect_.end(); ++i)
-      if (*i == p)
-	break;
-
-    if (i == vect_.end())
-      return result;
-
-    // Then, harvest all the comparison pairs that come after the
-    // position of 'p'.
-    for (++i; i != vect_.end(); ++i)
-      {
-	pairs.push_back(*i);
-	result = true;
-      }
-
-    return result;
-  }
-
-  /// Record the fact that a set of comparison pairs depends on a
-  /// given comparison pair.
-  ///
-  /// Set a map that associates each dependant comparison pair to the
-  /// pair it depends on.
-  ///
-  /// @param p the comparison pair that the set depends on.
-  ///
-  /// @param dependant_types the set of types that depends on @p.
-  void
-  record_dependant_types(const offset_pair_type& p,
-			 const offset_pair_vector_type& dependant_types)
-  {
-    for (auto type_pair : dependant_types)
-      dependant_types_[type_pair].push_back(p);
-  }
-
-  /// Record a comparison pair as being redundant.
-  ///
-  ///
-  /// @param p the comparison pair to record as redundant.
-  void
-  record_redundant_type_die_pair(const offset_pair_type& p)
-  {
-    offset_pair_vector_type dependant_types;
-    get_pairs_that_depend_on(p, dependant_types);
-
-    // First, record the relationship "p -> [pairs that depend on p]".
-    auto it = redundant_types_.find(p);
-    if (it == redundant_types_.end())
-      {
-	auto entry = std::make_pair(p, dependant_types);
-	redundant_types_.insert(entry);
-      }
-    else
-      it->second.insert(it->second.end(),
-			dependant_types.begin(),
-			dependant_types.end());
-
-    // For each dependant type pair, record the association:
-    // dependant_pair --> [vect of redundant types]
-    record_dependant_types(p, dependant_types);
-  }
-
-  /// Test if a given pair has been detected as redundant.
-  ///
-  /// @param p the pair of DIEs to consider.
-  ///
-  /// @return iff @p is redundant.
-  bool
-  is_redundant(const offset_pair_type& p)
-  {
-    auto i = redundant_types_.find(p);
-    if (i != redundant_types_.end())
-      return true;
-    return false;
-  }
-
-  /// Test if a given pair is dependant on at least a redundant type.
-  ///
-  /// @param p the pair to consider.
-  ///
-  /// @return true iff @p depends on a redundant type.
-  bool
-  depends_on_redundant_types(const offset_pair_type& p)
-  {
-    auto i = dependant_types_.find(p);
-    if (i == dependant_types_.end())
-      return false;
-    return true;
-  }
-
-  /// Remove a redundant pair from the system.
-  ///
-  /// This needs updating the system to also remove the dependant
-  /// types that depend on the redundant pair (if they depend only on
-  /// that redundant pair).
-  ///
-  /// @param p the pair to consider.
-  ///
-  /// @param erase_canonical_die_offset if true then erase the cached
-  /// comparison results for the redundant pair and its dependant
-  /// types.
-  void
-  erase_redundant_type_pair_entry(const offset_pair_type& p,
-				  bool erase_cached_results = false)
-  {
-    // First, update the dependant types that depend on the redundant
-    // type pair
-    auto redundant_type = redundant_types_.find(p);
-    if (redundant_type != redundant_types_.end())
-      {
-	for (auto dependant_type : redundant_type->second)
-	  {
-	    // Each dependant_type depends on the redundant type 'p',
-	    // among others.
-	    auto dependant_types_it = dependant_types_.find(dependant_type);
-	    ABG_ASSERT(dependant_types_it != dependant_types_.end());
-	    // Erase the redundant type 'p' from the redundant types
-	    // that dependant_type depends on.
-	    {
-	      auto i = dependant_types_it->second.begin();
-	      for (; i!= dependant_types_it->second.end();++i)
-		if (*i == p)
-		  break;
-	      if (i != dependant_types_it->second.end())
-		dependant_types_it->second.erase(i);
-	    }
-	    // If the dependant type itself doesn't depend on ANY
-	    // redundant type anymore, then remove the depend type
-	    // from the map of the dependant types.
-	    if (dependant_types_it->second.empty())
-	      {
-		if (erase_cached_results)
-		  rdr_.die_comparison_results_.erase(dependant_type);
-		dependant_types_.erase(dependant_types_it);
-	      }
-	  }
-      }
-    if (erase_cached_results)
-      rdr_.die_comparison_results_.erase(p);
-    redundant_types_.erase(p);
-  }
-
-  /// If a comparison pair has been detected as redundant, stop
-  /// tracking it as well as its dependant pairs.  That will
-  /// essentially make it impossible to reset/cancel the canonical
-  /// propagated types for those depdant pairs, but will also save
-  /// ressources.
-  ///
-  /// @param p the comparison pair to consider.
-  void
-  confirm_canonical_propagated_type(const offset_pair_type& p)
-  {erase_redundant_type_pair_entry(p, /*erase_cached_results=*/true);}
-
-  /// Walk the types that depend on a comparison pair and cancel their
-  /// canonical-propagate-type, that means remove their canonical
-  /// types and mark them as not being canonically-propagated.  Also,
-  /// erase their cached comparison results that was likely set to
-  /// COMPARISON_RESULT_UNKNOWN.
-  ///
-  /// @param p the pair to consider.
-  void
-  cancel_canonical_propagated_type(const offset_pair_type& p)
-  {
-    offset_pair_set_type dependant_types;
-    get_dependant_types(p, dependant_types, /*transitive_closure=*/true);
-    for (auto dependant_type : dependant_types)
-      {
-	// If this dependant type was canonical-type-propagated then
-	// erase that canonical type.
-	if (rdr_.propagated_types_.find(dependant_type)
-	    != rdr_.propagated_types_.end())
-	  {
-	    rdr_.erase_canonical_die_offset(dependant_type.first.offset_,
-					     dependant_type.first.source_,
-					     /*die_as_type=*/true);
-	    rdr_.propagated_types_.erase(dependant_type);
-	    rdr_.cancelled_propagation_count_++;
-	  }
-	// Update the cached result.  We know the comparison result
-	// must now be different.
-	auto comp_result_it = rdr_.die_comparison_results_.find(dependant_type);
-	if (comp_result_it != rdr_.die_comparison_results_.end())
-	  comp_result_it->second= COMPARISON_RESULT_DIFFERENT;
-      }
-
-    // Update the cached result of the root type to cancel too.
-    auto comp_result_it = rdr_.die_comparison_results_.find(p);
-    if (comp_result_it != rdr_.die_comparison_results_.end())
-      {
-	// At this point, the result of p is either
-	// COMPARISON_RESULT_UNKNOWN (if we cache comparison
-	// results of that kind) or COMPARISON_RESULT_DIFFERENT.
-	// Make sure it's the cached result is now
-	// COMPARISON_RESULT_DIFFERENT.
-	if (comp_result_it->second == COMPARISON_RESULT_UNKNOWN)
-	  comp_result_it->second= COMPARISON_RESULT_DIFFERENT;
-	ABG_ASSERT(comp_result_it->second == COMPARISON_RESULT_DIFFERENT);
-      }
-
-    if (rdr_.propagated_types_.find(p) != rdr_.propagated_types_.end())
-      {
-	rdr_.erase_canonical_die_offset(p.first.offset_,
-					 p.first.source_,
-					 /*die_as_type=*/true);
-	rdr_.propagated_types_.erase(p);
-	rdr_.cancelled_propagation_count_++;
-      }
-  }
-
-  /// Get the set of comparison pairs that depend on a given pair.
-  ///
-  /// @param p the pair to consider.
-  ///
-  /// @param result this is set to the pairs that depend on @p, iff
-  /// the function returned true.
-  ///
-  /// @param transitive_closure if set to true, the transitive closure
-  /// of the @result is set to it.
-  ///
-  /// @return true iff @result could be filled with the dependant
-  /// types.
-  bool
-  get_dependant_types(const offset_pair_type& p,
-		      offset_pair_set_type& result,
-		      bool transitive_closure = false)
-  {
-    auto i = redundant_types_.find(p);
-    if (i != redundant_types_.end())
-      {
-	for (auto dependant_type : i->second)
-	  if (result.find(dependant_type) == result.end())
-	    {
-	      result.insert(dependant_type);
-	      if (transitive_closure)
-		get_dependant_types(p, result, /*transitive_closure=*/true);
-	    }
-	return true;
-      }
-    return false;
-  }
-}; // end struct offset_pairs_stack_type
+}; // end struct address_pairs_stack_type
 
 static type_or_decl_base_sptr
 build_ir_node_from_die(reader&		rdr,
@@ -7214,39 +6944,6 @@ is_type_tag(unsigned tag)
   return result;
 }
 
-/// Test if a given DIE is a type whose canonical type is to be
-/// propagated during DIE canonicalization
-///
-/// This is a sub-routine of compare_dies.
-///
-/// @param tag the tag of the DIE to consider.
-///
-/// @return true iff the DIE of tag @p tag is can see its canonical
-/// type be propagated during the type comparison that happens during
-/// DIE canonicalization.
-static bool
-is_canon_type_to_be_propagated_tag(unsigned tag)
-{
-  bool result = false;
-
-  switch (tag)
-    {
-    case DW_TAG_class_type:
-    case DW_TAG_structure_type:
-    case DW_TAG_union_type:
-    case DW_TAG_subroutine_type:
-    case DW_TAG_subprogram:
-      result = true;
-      break;
-
-    default:
-      result = false;
-      break;
-    }
-
-  return result;
-}
-
 /// Test if a given kind of DIE ought to have its comparison result
 /// cached by compare_dies, so that subsequent invocations of
 /// compare_dies can be faster.
@@ -7288,7 +6985,7 @@ type_comparison_result_to_be_cached(unsigned tag)
 static bool
 maybe_cache_type_comparison_result(const reader& rdr,
 				   int tag,
-				   const offset_pair_type& p,
+				   const address_pair_type& p,
 				   comparison_result result)
 {
   if (!type_comparison_result_to_be_cached(tag)
@@ -7317,7 +7014,7 @@ maybe_cache_type_comparison_result(const reader& rdr,
 /// found and set into @p result.
 static bool
 get_cached_type_comparison_result(const reader& rdr,
-				  const offset_pair_type& p,
+				  const address_pair_type& p,
 				  comparison_result& result)
 {
   auto i = rdr.die_comparison_results_.find(p);
@@ -7346,7 +7043,7 @@ get_cached_type_comparison_result(const reader& rdr,
 static bool
 maybe_get_cached_type_comparison_result(const reader& rdr,
 					int tag,
-					const offset_pair_type& p,
+					const address_pair_type& p,
 					comparison_result& result)
 {
   if (type_comparison_result_to_be_cached(tag))
@@ -11603,70 +11300,6 @@ fn_die_equal_by_linkage_name(const Dwarf_Die *l,
 	  && llinkage_name == rlinkage_name);
 }
 
-/// Compare two DIEs in the context of DIE canonicalization.
-///
-/// If DIE canonicalization is on, the function compares the DIEs
-/// canonically and structurally.  The two types of comparison should
-/// be equal, of course.
-///
-/// @param rdr the DWARF reader.
-///
-/// @param l_offset the offset of the first canonical DIE to compare.
-///
-/// @param r_offset the offset of the second canonical DIE to compare.
-///
-/// @param l_die_source the source of the DIE denoted by the offset @p
-/// l_offset.
-///
-/// @param r_die_source the source of the DIE denoted by the offset @p
-/// r_offset.
-///
-/// @param l_has_canonical_die_offset output parameter.  Is set to
-/// true if @p l_offset has a canonical DIE.
-///
-/// @param r_has_canonical_die_offset output parameter.  Is set to
-/// true if @p r_offset has a canonical DIE.
-///
-/// @param l_canonical_die_offset output parameter.  If @p
-/// l_has_canonical_die_offset is set to true, then this parameter is
-/// set to the offset of the canonical DIE of the DIE designated by @p
-/// l_offset.
-static bool
-try_canonical_die_comparison(const reader& rdr,
-			     Dwarf_Off l_offset, Dwarf_Off r_offset,
-			     die_source l_die_source, die_source r_die_source,
-			     bool& l_has_canonical_die_offset,
-			     bool& r_has_canonical_die_offset,
-			     Dwarf_Off& l_canonical_die_offset,
-			     Dwarf_Off& r_canonical_die_offset,
-			     bool& result)
-{
-#ifdef WITH_DEBUG_TYPE_CANONICALIZATION
-  if (rdr.debug_die_canonicalization_is_on_
-      && !rdr.use_canonical_die_comparison_)
-    return false;
-#endif
-
-
-  l_has_canonical_die_offset =
-    (l_canonical_die_offset =
-     rdr.get_canonical_die_offset(l_offset, l_die_source,
-				   /*die_as_type=*/true));
-
-  r_has_canonical_die_offset =
-    (r_canonical_die_offset =
-     rdr.get_canonical_die_offset(r_offset, r_die_source,
-				   /*die_as_type=*/true));
-
-  if (l_has_canonical_die_offset && r_has_canonical_die_offset)
-    {
-      result = (l_canonical_die_offset == r_canonical_die_offset);
-      return true;
-    }
-
-  return false;
-}
-
 #ifdef WITH_DEBUG_TYPE_CANONICALIZATION
 /// This function is called whenever a DIE comparison fails.
 ///
@@ -11778,7 +11411,6 @@ notify_die_comparison_failed(const Dwarf_Die* /*l*/, const Dwarf_Die* /*r*/)
       if (aggregates_being_compared.contains(dies_being_compared))	\
 	{								\
 	  result = COMPARISON_RESULT_CYCLE_DETECTED;			\
-	  aggregates_being_compared.record_redundant_type_die_pair(dies_being_compared); \
 	  ABG_RETURN(result);						\
 	}								\
     }									\
@@ -11852,100 +11484,103 @@ get_member_child_die(const Dwarf_Die *die, Dwarf_Die *child)
   return found_child;
 }
 
-/// This is a sub-routine of return_comparison_result.
-///
-/// Propagate the canonical type of a the right-hand-side DIE to the
-/// lef-hand-side DIE.  This is a optimization that is done when the
-/// two DIEs compare equal.
-///
-/// If the right-hand-side DIE is not canonicalized, the function
-/// performs its canonicalization.
-///
-/// This optimization is performed only if
-/// is_canon_type_to_be_propagated_tag returns true.
-///
-/// @param rdr the current context to consider.
-///
-/// @param l the left-hand-side DIE of the comparison.  It's going to
-/// receive the canonical type of the other DIE.
-///
-/// @param r the right-hand-side DIE of the comparison.  Its canonical
-/// type is propagated to @p l.
-static void
-maybe_propagate_canonical_type(const reader& rdr,
-			       const Dwarf_Die* l,
-			       const Dwarf_Die* r)
+hash_t
+hash_string_attribute_value(const Dwarf_Die* die,
+			    unsigned attr_name)
 {
-  int l_tag = dwarf_tag(const_cast<Dwarf_Die*>(l)),
-    r_tag = dwarf_tag(const_cast<Dwarf_Die*>(r));
+  hash_t result;
 
-  if (l_tag != r_tag)
-    return;
+  if (!die)
+    return result;
 
-  if (is_canon_type_to_be_propagated_tag(l_tag))
-    propagate_canonical_type(rdr, l, r);
+  Dwarf_Attribute attr;
+  if (!dwarf_attr_integrate(const_cast<Dwarf_Die*>(die), attr_name, &attr))
+    return result;
+
+  const char* str = dwarf_formstring(&attr);
+  if (!str)
+    return result;
+
+  result = hash(str);
+
+  return result;
 }
 
-/// Propagate the canonical type of a the right-hand-side DIE to the
-/// left-hand-side DIE.  This is a optimization that is done when the
-/// two DIEs compare equal.
-///
-/// If the right-hand-side DIE is not canonicalized, the function
-/// performs its canonicalization.
-///
-/// @param rdr the current context to consider.
-///
-/// @param l the left-hand-side DIE of the comparison.  It's going to
-/// receive the canonical type of the other DIE.
-///
-/// @param r the right-hand-side DIE of the comparison.  Its canonical
-/// type is propagated to @p l.
-static void
-propagate_canonical_type(const reader& rdr,
-			 const Dwarf_Die* l,
-			 const Dwarf_Die* r)
+hash_t
+hash_size_in_bits(const Dwarf_Die* die)
 {
-  ABG_ASSERT(l && r);
+  hash_t result;
 
-  // If 'l' has no canonical DIE and if 'r' has one, then propagage
-  // the canonical DIE of 'r' to 'l'.
-  //
-  // In case 'r' has no canonical DIE, then compute it, and then
-  // propagate that canonical DIE to 'r'.
-  const die_source l_source = rdr.get_die_source(l);
-  const die_source r_source = rdr.get_die_source(r);
+  if (!die)
+    return result;
 
-  Dwarf_Off l_offset = dwarf_dieoffset(const_cast<Dwarf_Die*>(l));
-  Dwarf_Off r_offset = dwarf_dieoffset(const_cast<Dwarf_Die*>(r));
-  bool l_has_canonical_die_offset = false;
-  bool r_has_canonical_die_offset = false;
-  Dwarf_Off l_canonical_die_offset = 0;
-  Dwarf_Off r_canonical_die_offset = 0;
+  uint64_t size = 0;
+  if (!die_size_in_bits(die, size))
+    return result;
 
-  l_has_canonical_die_offset =
-    (l_canonical_die_offset =
-     rdr.get_canonical_die_offset(l_offset, l_source,
-				   /*die_as_type=*/true));
+  result= hash(size);
 
-  r_has_canonical_die_offset =
-    (r_canonical_die_offset =
-     rdr.get_canonical_die_offset(r_offset, r_source,
-				   /*die_as_type=*/true));
+  return result;
+}
 
+hash_t
+hash_as_generic_decl_die(const reader& rdr, const Dwarf_Die* die)
+{
+  hash_t result;
 
-  if (!l_has_canonical_die_offset
-      && r_has_canonical_die_offset
-      // A DIE can be equivalent only to another DIE of the same
-      // source.
-      && l_source == r_source)
+  if (!die)
+    return result;
+
+  int tag = dwarf_tag(const_cast<Dwarf_Die*>(die));
+
+  if (tag == DW_TAG_subprogram || tag == DW_TAG_variable)
     {
-      ABG_ASSERT(r_canonical_die_offset);
-      rdr.set_canonical_die_offset(l, r_canonical_die_offset,
-				    /*die_as_type=*/true);
-      offset_type l_off = {l_source, l_offset}, r_off = {r_source, r_offset};
-      rdr.propagated_types_.insert(std::make_pair(l_off,r_off));
-      rdr.canonical_propagated_count_++;
+      result = hash_string_attribute_value(die, DW_AT_linkage_name);
+      if (!result)
+	result = hash_string_attribute_value(die, DW_AT_MIPS_linkage_name);
     }
+
+  unordered_set<uint64_t> guard;
+  string qualified_name = die_qualified_name(rdr, die,
+					     /*where_offset=*/0,
+					     guard);
+  if (!qualified_name.empty())
+    {
+      hash_t h = hashing::hash(qualified_name);
+      result = combine_hashes(result, h);
+    }
+
+  if (hash_t h = hash_string_attribute_value(die, DW_AT_name))
+    result = combine_hashes(result, h);
+
+  return result;
+}
+
+hash_t
+hash_as_generic_type_die(const reader& /*rdr*/, const Dwarf_Die* die)
+{
+  hash_t result;
+
+  if (!die)
+    return result;
+
+  result = hash_size_in_bits(die);
+
+  return result;
+}
+
+hash_t
+hash_as_generic_decl_and_type_die(const reader& rdr, const Dwarf_Die* die)
+{
+  hash_t result;
+
+  if (!die)
+    return result;
+
+  result = hash_as_generic_decl_die(rdr, die);
+  result = combine_hashes(result, hash_as_generic_type_die(rdr, die));
+
+  return result;
 }
 
 /// This function does the book keeping of comparison pairs necessary
@@ -11983,140 +11618,14 @@ propagate_canonical_type(const reader& rdr,
 /// @p l is set to the canonical type of @p r.
 static comparison_result
 return_comparison_result(const Dwarf_Die* l,
-			 const Dwarf_Die* r,
-			 const offset_pair_type& cur_dies,
+			 const Dwarf_Die* /*r*/,
+			 const address_pair_type& cur_dies,
 			 comparison_result result,
-			 offset_pairs_stack_type& comparison_stack,
-			 bool do_propagate_canonical_type = true)
+			 address_pairs_stack_type& comparison_stack,
+			 bool /*do_propagate_canonical_type = true*/)
 {
+
   int l_tag = dwarf_tag(const_cast<Dwarf_Die*>(l));
-
-  if (result == COMPARISON_RESULT_EQUAL)
-    {
-      // The result comparing the two types is "true", basically.  So
-      // let's propagate the canonical type of r onto l, so that we
-      // don't need to compute the canonical type of r.
-      if (do_propagate_canonical_type)
-	{
-	  // Propagate canonical type.
-	  maybe_propagate_canonical_type(comparison_stack.rdr_, l, r);
-
-	  // TODO: do we need to confirm any tentative canonical
-	  // propagation?
-	}
-    }
-  else if (result == COMPARISON_RESULT_CYCLE_DETECTED)
-    {
-      // So upon detection of the comparison cycle, compare_dies
-      // returned early with the comparison result
-      // COMPARISON_RESULT_CYCLE_DETECTED, signalling us that we must
-      // carry on with the comparison of all the OTHER sub-types of
-      // the redundant type.  If they all compare equal, then it means
-      // the redundant type pair compared equal.  Otherwise, it
-      // compared different.
-      //ABG_ASSERT(comparison_stack.contains(l_offset, r_offset));
-      // Let's fall through to let the end of this function set the
-      // result to COMPARISON_RESULT_UNKNOWN;
-    }
-  else if (result == COMPARISON_RESULT_UNKNOWN)
-    {
-      // Here is an introductory comment describing what we are going
-      // to do in this case where the result of the comparison of the
-      // current pair of type is not "false", basically.
-      //
-      // This means that we don't yet know what the result of
-      // comparing these two types is, because one of the sub-types of
-      // the types being compared is "redundant", meaning it appears
-      // more than once in the comparison stack, so if we were to
-      // naively try to carry on with the comparison member-wise, we'd
-      // end up with an endless loop, a.k.a "comparison cycle".
-      //
-      // If the current type pair is redundant then:
-      //
-      //   * This is a redundant type that has just been fully
-      //     compared.  In that case, all the types that depend on
-      //     this redundant type and that have been tentatively
-      //     canonical-type-propagated must see their canonical types
-      //     "confirmed". This means that this type is going to be
-      //     considered as not being redundant anymore, meaning all
-      //     the types that depend on it must be updated as not being
-      //     dependant on it anymore, and the type itsef must be
-      //     removed from the map of redundant types.
-      //
-      //     After the type's canonical-type-propagation is confirmed,
-      //     the result of its comparison must also be changed into
-      //     COMPARISON_RESULT_EQUAL.
-      //
-      // After that, If the current type depends on a redundant type,
-      // then propagate its canonical type AND track it as having its
-      // type being canonical-type-propagated.
-      //
-      // If the current type is not redundant however, then it must be
-      // dependant on a redundant type.  If it's not dependant on a
-      // redundant type, then it must be of those types which
-      // comparisons are not tracked for cycle, probably because they
-      // are not aggregates.  Otherwise, ABORT to understand why.  I
-      // believe this should not happen.  In any case, after that
-      // safety check is passed, we just need to return at this point.
-
-      if (comparison_stack.is_redundant(cur_dies)
-	  && comparison_stack.vect_.back() == cur_dies)
-	{
-	  // We are in the case described above of a redundant type
-	  // that has been fully compared.
-	  maybe_propagate_canonical_type(comparison_stack.rdr_, l, r);
-	  comparison_stack.confirm_canonical_propagated_type(cur_dies);
-
-	  result = COMPARISON_RESULT_EQUAL;
-	}
-      else if (is_canon_type_to_be_propagated_tag(l_tag)
-	       && comparison_stack.vect_.back() == cur_dies)
-	{
-	  // The current type is not redundant.  So, as described in
-	  // the introductory comment above, it must be dependant on a
-	  // redundant type.
-	  ABG_ASSERT(comparison_stack.depends_on_redundant_types(cur_dies));
-	  maybe_propagate_canonical_type(comparison_stack.rdr_, l, r);
-	  // Then pass through.
-	}
-    }
-  else if (result == COMPARISON_RESULT_DIFFERENT)
-    {
-      // Here is an introductory comment describing what we are going
-      // to do in this case where the result of the comparison of the
-      // current pair of type is "false", basically.
-      //
-      // If the type pair {l,r} is redundant then cancel the
-      // canonical-type-propagation of all the dependant pairs that
-      // depends on this redundant {l, r}.  This means walk the types
-      // that depends on {l, r} and cancel their
-      // canonical-propagate-type, that means remove their canonical
-      // types and mark them as not being canonically-propagated.
-      // Also, erase their cached comparison results that was likely
-      // set to COMPARISON_RESULT_UNKNOWN.
-      //
-      // Also, update the cached result for this pair, that was likely
-      // to be COMPARISON_RESULT_UNKNOWN.
-      if (comparison_stack.is_redundant(cur_dies)
-	  && comparison_stack.vect_.back() == cur_dies)
-	comparison_stack.cancel_canonical_propagated_type(cur_dies);
-    }
-  else
-    {
-      // We should never reach here.
-      ABG_ASSERT_NOT_REACHED;
-    }
-
-  if (result == COMPARISON_RESULT_CYCLE_DETECTED)
-    result = COMPARISON_RESULT_UNKNOWN;
-  else if (is_canon_type_to_be_propagated_tag(l_tag)
-	   && !comparison_stack.vect_.empty()
-	   && comparison_stack.vect_.back() == cur_dies)
-    //Finally pop the pair types being compared from comparison_stack
-    //iff {l,r} is on the top of the stack.  If it's not, then it means
-    //we are looking at a type that was detected as a being redundant
-    //and thus hasn't been pushed to the stack yet gain.
-    comparison_stack.erase(cur_dies);
 
   maybe_cache_type_comparison_result(comparison_stack.rdr_,
 				     l_tag, cur_dies, result);
@@ -12150,7 +11659,7 @@ return_comparison_result(const Dwarf_Die* l,
 static comparison_result
 compare_dies(const reader& rdr,
 	     const Dwarf_Die *l, const Dwarf_Die *r,
-	     offset_pairs_stack_type& aggregates_being_compared,
+	     address_pairs_stack_type& aggregates_being_compared,
 	     bool update_canonical_dies_on_the_fly)
 {
   ABG_ASSERT(l);
@@ -12159,19 +11668,7 @@ compare_dies(const reader& rdr,
   const die_source l_die_source = rdr.get_die_source(l);
   const die_source r_die_source = rdr.get_die_source(r);
 
-  offset_type l_offset =
-    {
-      l_die_source,
-      dwarf_dieoffset(const_cast<Dwarf_Die*>(l))
-    };
-
-  offset_type r_offset =
-    {
-      r_die_source,
-      dwarf_dieoffset(const_cast<Dwarf_Die*>(r))
-    };
-
-  offset_pair_type dies_being_compared(l_offset, r_offset);
+  address_pair_type dies_being_compared(l->addr, r->addr);
 
   int l_tag = dwarf_tag(const_cast<Dwarf_Die*>(l)),
     r_tag = dwarf_tag(const_cast<Dwarf_Die*>(r));
@@ -12179,54 +11676,47 @@ compare_dies(const reader& rdr,
   if (l_tag != r_tag)
     ABG_RETURN_FALSE;
 
-  if (l_offset == r_offset)
+  if (l->addr == r->addr)
     return COMPARISON_RESULT_EQUAL;
 
   if (rdr.leverage_dwarf_factorization()
       && (l_die_source == ALT_DEBUG_INFO_DIE_SOURCE
 	  && r_die_source == ALT_DEBUG_INFO_DIE_SOURCE))
-    if (l_offset != r_offset)
+    if (l->addr != r->addr)
       return COMPARISON_RESULT_DIFFERENT;
 
   comparison_result result = COMPARISON_RESULT_EQUAL;
   if (maybe_get_cached_type_comparison_result(rdr, l_tag,
 					      dies_being_compared,
 					      result))
-    return result;
-
-  Dwarf_Off l_canonical_die_offset = 0, r_canonical_die_offset = 0;
-  bool l_has_canonical_die_offset = false, r_has_canonical_die_offset = false;
-
-  // If 'l' and 'r' already have canonical DIEs, then just compare the
-  // offsets of their canonical DIEs.
-  if (is_type_die_to_be_canonicalized(l) && is_type_die_to_be_canonicalized(r))
     {
-      bool canonical_compare_result = false;
-      if (try_canonical_die_comparison(rdr, l_offset, r_offset,
-				       l_die_source, r_die_source,
-				       l_has_canonical_die_offset,
-				       r_has_canonical_die_offset,
-				       l_canonical_die_offset,
-				       r_canonical_die_offset,
-				       canonical_compare_result))
-	{
-	  comparison_result result;
-	  SET_RESULT_TO(result,
-			(canonical_compare_result
-			 ? COMPARISON_RESULT_EQUAL
-			 : COMPARISON_RESULT_DIFFERENT),
-			l, r);
-	  return result;
-	}
+      ++rdr.die_comparison_cache_hits_;
+      return result;
     }
 
-
+  if (is_type_die_to_be_canonicalized(l) && is_type_die_to_be_canonicalized(r))
+    {
+      reader::die_type_sptr l_die =
+	reader::die_type::create(l, const_cast<reader&>(rdr));
+      reader::die_type_sptr r_die =
+	reader::die_type::create(r, const_cast<reader&>(rdr));
+      if (l_die->get_canonical_die() && r_die->get_canonical_die())
+	{
+	  ++rdr.canonical_comparison_count_;
+	  if (l_die->get_canonical_die()->get_address()
+	      == r_die->get_canonical_die()->get_address())
+	    return COMPARISON_RESULT_EQUAL;
+	  else
+	    return COMPARISON_RESULT_DIFFERENT;
+	}
+    }
 
   switch (l_tag)
     {
     case DW_TAG_base_type:
     case DW_TAG_string_type:
     case DW_TAG_unspecified_type:
+      rdr.compare_count_++;
       if (!compare_as_decl_and_type_dies(rdr, l, r))
 	SET_RESULT_TO_FALSE(result, l, r);
       break;
@@ -12239,6 +11729,7 @@ compare_dies(const reader& rdr,
     case DW_TAG_volatile_type:
     case DW_TAG_restrict_type:
       {
+	rdr.compare_count_++;
 	if (!compare_as_type_dies(rdr, l, r))
 	  {
 	    SET_RESULT_TO_FALSE(result, l, r);
@@ -12283,6 +11774,7 @@ compare_dies(const reader& rdr,
       break;
 
     case DW_TAG_enumeration_type:
+      rdr.compare_count_++;
       if (!compare_as_decl_and_type_dies(rdr, l, r))
 	SET_RESULT_TO_FALSE(result, l, r);
       else
@@ -12335,6 +11827,7 @@ compare_dies(const reader& rdr,
 	RETURN_IF_COMPARISON_CYCLE_DETECTED;
 
 	rdr.compare_count_++;
+	rdr.aggr_compare_count_++;
 
 	if (!compare_as_decl_and_type_dies(rdr, l, r))
 	  SET_RESULT_TO_FALSE(result, l, r);
@@ -12412,6 +11905,7 @@ compare_dies(const reader& rdr,
 	aggregates_being_compared.add(dies_being_compared);
 
 	rdr.compare_count_++;
+	rdr.aggr_compare_count_++;
 
 	Dwarf_Die l_child, r_child;
 	bool found_l_child, found_r_child;
@@ -12456,6 +11950,9 @@ compare_dies(const reader& rdr,
 
     case DW_TAG_subrange_type:
       {
+	rdr.compare_count_++;
+	rdr.aggr_compare_count_++;
+
 	uint64_t l_lower_bound = 0, r_lower_bound = 0,
 	  l_upper_bound = 0, r_upper_bound = 0;
 	bool l_lower_bound_set = false, r_lower_bound_set = false,
@@ -12512,6 +12009,7 @@ compare_dies(const reader& rdr,
 	aggregates_being_compared.add(dies_being_compared);
 
 	rdr.compare_count_++;
+	rdr.aggr_compare_count_++;
 
 	if (l_tag == DW_TAG_subprogram
 	    && !fn_die_equal_by_linkage_name(l, r))
@@ -12677,6 +12175,8 @@ compare_dies(const reader& rdr,
 
     case DW_TAG_ptr_to_member_type:
       {
+	rdr.compare_count_++;
+	rdr.aggr_compare_count_++;
 	bool comp_result = false;
 	if (compare_dies_string_attribute_value(l, r, DW_AT_name, comp_result))
 	  if (!comp_result)
@@ -12784,62 +12284,8 @@ compare_dies(const reader& rdr,
 	     const Dwarf_Die *r,
 	     bool update_canonical_dies_on_the_fly)
 {
-  offset_pairs_stack_type aggregates_being_compared(rdr);
+  address_pairs_stack_type aggregates_being_compared(rdr);
   return compare_dies(rdr, l, r, aggregates_being_compared,
-		      update_canonical_dies_on_the_fly);
-}
-
-/// Compare two DIEs for the purpose of canonicalization.
-///
-/// This is a sub-routine of reader::get_canonical_die.
-///
-/// When DIE canonicalization debugging is on, this function performs
-/// both structural and canonical comparison.  It expects that both
-/// comparison yield the same result.
-///
-/// @param rdr the DWARF reader.
-///
-/// @param l the left-hand-side comparison operand DIE.
-///
-/// @param r the right-hand-side comparison operand DIE.
-///
-/// @param update_canonical_dies_on_the_fly if true, then some
-/// aggregate DIEs will see their canonical types propagated.
-///
-/// @return true iff @p l equals @p r.
-static bool
-compare_dies_during_canonicalization(reader& rdr,
-				     const Dwarf_Die *l,
-				     const Dwarf_Die *r,
-				     bool update_canonical_dies_on_the_fly)
-{
-#ifdef WITH_DEBUG_TYPE_CANONICALIZATION
-  if (rdr.debug_die_canonicalization_is_on_)
-    {
-      bool canonical_equality = false, structural_equality = false;
-      rdr.use_canonical_die_comparison_ = false;
-      structural_equality = compare_dies(rdr, l, r,
-					 /*update_canonical_dies_on_the_fly=*/false);
-      rdr.use_canonical_die_comparison_ = true;
-      canonical_equality = compare_dies(rdr, l, r,
-					update_canonical_dies_on_the_fly);
-      if (canonical_equality != structural_equality)
-	{
-	  std::cerr << "structural & canonical equality different for DIEs: "
-		    << std::hex
-		    << "l: " << dwarf_dieoffset(const_cast<Dwarf_Die*>(l))
-		    << ", r: " << dwarf_dieoffset(const_cast<Dwarf_Die*>(r))
-		    << std::dec
-		    << ", repr: '"
-		    << rdr.get_die_pretty_type_representation(l, 0)
-		    << "'"
-		    << std::endl;
-	  ABG_ASSERT_NOT_REACHED;
-	}
-      return structural_equality;
-    }
-#endif
-  return compare_dies(rdr, l, r,
 		      update_canonical_dies_on_the_fly);
 }
 
@@ -13045,39 +12491,21 @@ find_import_unit_point_before_die(const reader&	rdr,
 /// otherwise.
 static bool
 get_parent_die(const reader&	rdr,
-	       const Dwarf_Die*	die,
-	       Dwarf_Die&		parent_die,
-	       size_t			where_offset)
+	       const Dwarf_Die* die,
+	       Dwarf_Die&	parent_die,
+	       size_t		where_offset)
 {
   ABG_ASSERT(rdr.dwarf_debug_info());
 
-  const die_source source = rdr.get_die_source(die);
+  reader::die_type_sptr d =
+    reader::die_type::create(die, const_cast<reader&>(rdr));
 
-  const offset_offset_map_type& m = rdr.die_parent_map(source);
-  offset_offset_map_type::const_iterator i =
-    m.find(dwarf_dieoffset(const_cast<Dwarf_Die*>(die)));
-
-  if (i == m.end())
+  Dwarf_Die *parent_d = nullptr;
+  if (!d->get_parent_die())
     return false;
 
-  switch (source)
-    {
-    case PRIMARY_DEBUG_INFO_DIE_SOURCE:
-      ABG_ASSERT(dwarf_offdie(const_cast<Dwarf*>(rdr.dwarf_debug_info()),
-			      i->second, &parent_die));
-      break;
-    case ALT_DEBUG_INFO_DIE_SOURCE:
-      ABG_ASSERT(dwarf_offdie(const_cast<Dwarf*>(rdr.alternate_dwarf_debug_info()),
-			      i->second, &parent_die));
-      break;
-    case TYPE_UNIT_DIE_SOURCE:
-      ABG_ASSERT(dwarf_offdie_types(const_cast<Dwarf*>(rdr.dwarf_debug_info()),
-				    i->second, &parent_die));
-      break;
-    case NO_DEBUG_INFO_DIE_SOURCE:
-    case NUMBER_OF_DIE_SOURCES:
-      ABG_ASSERT_NOT_REACHED;
-    }
+  parent_d = *d->get_parent_die();
+  parent_die = *parent_d;
 
   if (dwarf_tag(&parent_die) == DW_TAG_partial_unit)
     {
@@ -13151,12 +12579,12 @@ get_scope_die(const reader&	rdr,
 
   translation_unit::language die_lang = translation_unit::LANG_UNKNOWN;
   get_die_language(die, die_lang);
-  if (is_c_language(die_lang)
-      || rdr.die_parent_map(rdr.get_die_source(die)).empty())
-    {
-      ABG_ASSERT(dwarf_tag(const_cast<Dwarf_Die*>(die)) != DW_TAG_member);
-      return dwarf_diecu(const_cast<Dwarf_Die*>(die), &scope_die, 0, 0);
-    }
+  int tag = dwarf_tag(const_cast<Dwarf_Die*>(die));
+  reader::die_type_sptr d =
+    reader::die_type::create(dye, const_cast<reader&>(rdr));
+  if ((is_c_language(die_lang) && tag != DW_TAG_member)
+      || !d->get_parent_die())
+    return dwarf_diecu(const_cast<Dwarf_Die*>(die), &scope_die, 0, 0);
 
   if (!get_parent_die(rdr, die, scope_die, where_offset))
     return false;
@@ -13211,8 +12639,9 @@ get_scope_for_die(reader&	rdr,
 
   translation_unit::language die_lang = translation_unit::LANG_UNKNOWN;
   get_die_language(die, die_lang);
-  if (is_c_language(die_lang)
-      || rdr.die_parent_map(source_of_die).empty())
+  reader::die_type_sptr the_die =
+    reader::die_type::create(dye, const_cast<reader&>(rdr));
+  if (is_c_language(die_lang) || !the_die->get_parent_die())
     {
       // In units for the C languages all decls belong to the global
       // namespace.  This is generally the case if Libabigail
@@ -13714,7 +13143,7 @@ build_namespace_decl_and_add_to_ir(reader&	rdr,
 
   result.reset(new namespace_decl(rdr.env(), name, loc));
   add_decl_to_scope(result, scope.get());
-  rdr.associate_die_to_decl(die, result, where_offset);
+  rdr.associate_die_to_decl(die, result);
 
   Dwarf_Die child;
   if (dwarf_child(die, &child) != 0)
@@ -13746,7 +13175,7 @@ build_namespace_decl_and_add_to_ir(reader&	rdr,
 ///
 /// @return the resulting decl_base_sptr.
 static type_decl_sptr
-build_type_decl(reader& rdr, Dwarf_Die* die, size_t where_offset)
+build_type_decl(reader& rdr, Dwarf_Die* die)
 {
   type_decl_sptr result;
 
@@ -13794,7 +13223,7 @@ build_type_decl(reader& rdr, Dwarf_Die* die, size_t where_offset)
   if (!result)
     result.reset(new type_decl(rdr.env(), type_name, bit_size,
 			       /*alignment=*/0, loc, linkage_name));
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
   return result;
 }
 
@@ -13851,7 +13280,6 @@ static enum_type_decl_sptr
 build_enum_type(reader&	rdr,
 		Dwarf_Die*	die,
 		scope_decl*	scope,
-		size_t		where_offset,
 		bool		is_declaration_only)
 {
   enum_type_decl_sptr result;
@@ -13909,7 +13337,7 @@ build_enum_type(reader&	rdr,
 
       if (result)
 	{
-	  rdr.associate_die_to_type(die, result, where_offset);
+	  rdr.associate_die_to_type(die, result);
 	  return result;
 	}
     }
@@ -13956,7 +13384,7 @@ build_enum_type(reader&	rdr,
   result->set_is_anonymous(is_anonymous);
   result->set_is_declaration_only(is_declaration_only);
   result->set_is_artificial(is_artificial);
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
 
   return result;
 }
@@ -14331,7 +13759,7 @@ add_or_update_class_type(reader&	 rdr,
 		  || (!result->get_is_declaration_only()
 		      && is_declaration_only)))
 	    {
-	      rdr.associate_die_to_type(die, result, where_offset);
+	      rdr.associate_die_to_type(die, result);
 	      return result;
 	    }
 	  else
@@ -14413,7 +13841,7 @@ add_or_update_class_type(reader&	 rdr,
 
   result->set_is_artificial(is_artificial);
 
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
 
   if (!has_child)
     // TODO: set the access specifier for the declaration-only class
@@ -14609,8 +14037,7 @@ add_or_update_class_type(reader&	 rdr,
 	      result->add_data_member(dm, access, is_laid_out,
 				      is_static, offset_in_bits);
 	      ABG_ASSERT(has_scope(dm));
-	      rdr.associate_die_to_decl(&child, dm, where_offset,
-					/*associate_by_repr=*/false);
+	      rdr.associate_die_to_decl(&child, dm);
 	    }
 	  // Handle member functions;
 	  else if (tag == DW_TAG_subprogram)
@@ -14620,8 +14047,7 @@ add_or_update_class_type(reader&	 rdr,
 					      called_from_public_decl,
 					      where_offset);
 	      if (function_decl_sptr f = is_function_decl(r))
-		rdr.associate_die_to_decl(&child, f, where_offset,
-					  /*associate_by_repr=*/true);
+		rdr.associate_die_to_decl(&child, f);
 	    }
 	  // Handle member types
 	  else if (die_is_type(&child))
@@ -14646,9 +14072,7 @@ add_or_update_class_type(reader&	 rdr,
 							  where_offset);
 		  if (type_base_sptr member_t =
 		      result->find_member_type(anonymous_type_name))
-		    rdr.associate_die_to_decl(&child, is_decl(member_t),
-					      where_offset,
-					      /*Associate_by_repr=*/false);
+		    rdr.associate_die_to_decl(&child, is_decl(member_t));
 		  else
 		    {
 		      type_base_sptr t =
@@ -14777,7 +14201,7 @@ add_or_update_union_type(reader&	 rdr,
 
 	  if (result)
 	    {
-	      rdr.associate_die_to_type(die, result, where_offset);
+	      rdr.associate_die_to_type(die, result);
 	      return result;
 	    }
 	}
@@ -14821,7 +14245,7 @@ add_or_update_union_type(reader&	 rdr,
 
   result->set_is_artificial(is_artificial);
 
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
 
   Dwarf_Die child;
   bool has_child = (dwarf_child(die, &child) == 0);
@@ -14889,8 +14313,7 @@ add_or_update_union_type(reader&	 rdr,
 				      /*is_static=*/false,
 				      offset_in_bits);
 	      ABG_ASSERT(has_scope(dm));
-	      rdr.associate_die_to_decl(&child, dm, where_offset,
-					 /*associate_by_repr=*/false);
+	      rdr.associate_die_to_decl(&child, dm);
 	    }
 	  // Handle member functions;
 	  else if (tag == DW_TAG_subprogram)
@@ -14908,8 +14331,7 @@ add_or_update_union_type(reader&	 rdr,
 
 	      finish_member_function_reading(&child, f, result, rdr);
 
-	      rdr.associate_die_to_decl(&child, f, where_offset,
-					 /*associate_by_repr=*/false);
+	      rdr.associate_die_to_decl(&child, f);
 	    }
 	  // Handle member types
 	  else if (die_is_type(&child))
@@ -14918,9 +14340,7 @@ add_or_update_union_type(reader&	 rdr,
 					       /*qualified_name=*/false,
 					       where_offset);
 	      if (type_base_sptr member_t = result->find_member_type(type_name))
-		rdr.associate_die_to_decl(&child, is_decl(member_t),
-					  where_offset,
-					  /*associate_by_repr=*/false);
+		rdr.associate_die_to_decl(&child, is_decl(member_t));
 	      else
 		decl_base_sptr td =
 		  is_decl(build_ir_node_from_die(rdr, &child, result.get(),
@@ -15001,7 +14421,7 @@ build_qualified_type(reader&	rdr,
   if (type_base_sptr t = rdr.lookup_type_from_die(die))
     {
       result = t;
-      rdr.associate_die_to_type(die, result, where_offset);
+      rdr.associate_die_to_type(die, result);
       return result;
     }
 
@@ -15021,7 +14441,7 @@ build_qualified_type(reader&	rdr,
   if (!result)
     result.reset(new qualified_type_def(utype, qual, location()));
 
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
 
   return result;
 }
@@ -15243,7 +14663,7 @@ build_pointer_type_def(reader&	rdr,
   if (is_void_pointer_type(result))
     result = is_pointer_type(build_ir_node_for_void_pointer_type(rdr));
 
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
   return result;
 }
 
@@ -15322,7 +14742,7 @@ build_reference_type(reader&	rdr,
   if (corpus_sptr corp = rdr.corpus())
     if (reference_type_def_sptr t = lookup_reference_type(*result, *corp))
       result = t;
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
   return result;
 }
 
@@ -15397,7 +14817,7 @@ build_ptr_to_mbr_type(reader&		rdr,
 				   /*alignment=*/0,
 				   location()));
 
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
   return result;
 }
 
@@ -15456,7 +14876,7 @@ build_function_type(reader&	rdr,
     {
       result = is_function_type(t);
       ABG_ASSERT(result);
-      rdr.associate_die_to_type(die, result, where_offset);
+      rdr.associate_die_to_type(die, result);
       return result;
     }
 
@@ -15473,7 +14893,7 @@ build_function_type(reader&	rdr,
       if (function_type_sptr fn_type =
 	  is_function_type(rdr.lookup_type_artifact_from_die(die)))
 	{
-	  rdr.associate_die_to_type(die, fn_type, where_offset);
+	  rdr.associate_die_to_type(die, fn_type);
 	  return fn_type;
 	}
     }
@@ -15529,7 +14949,7 @@ build_function_type(reader&	rdr,
 				 /*alignment=*/0)
 	       : new function_type(rdr.env(), tu->get_address_size(),
 				   /*alignment=*/0));
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
   rdr.die_wip_function_types_map(source)[dwarf_dieoffset(die)] = result;
 
   type_base_sptr return_type;
@@ -15636,6 +15056,58 @@ build_function_type(reader&	rdr,
 
   maybe_canonicalize_type(result, rdr);
   return result;
+}
+
+static void
+get_length_values_from_subrange_type_die(const Dwarf_Die* die,
+					 array_type_def::subrange_type::bound_value &lower_bound,
+					 uint64_t &count,
+					 uint64_t &size_in_bits)
+{
+  bool is_signed = false;
+  translation_unit::language lang = translation_unit::LANG_UNKNOWN;
+  get_die_language(die, lang);
+  array_type_def::subrange_type::bound_value u;
+  lower_bound = get_default_array_lower_bound(lang);
+
+  // The DWARF 4 specifications says, in [5.11 Subrange
+  // Type Entries]:
+  //
+  //     The subrange entry may have the attributes
+  //     DW_AT_lower_bound and DW_AT_upper_bound to
+  //     specify, respectively, the lower and upper bound
+  //     values of the subrange.
+  //
+  // So let's look for DW_AT_lower_bound first.
+  die_constant_attribute(die, DW_AT_lower_bound, is_signed, lower_bound);
+
+  bool found_upper_bound = die_constant_attribute(die, DW_AT_upper_bound,
+						  is_signed, u);
+  if (!found_upper_bound)
+    found_upper_bound = die_unsigned_constant_attribute(die,
+							DW_AT_count,
+							count);
+  else
+    count = u.get_unsigned_value() - lower_bound.get_unsigned_value() + 1;
+
+  bool has_size_info = false;
+  uint64_t size = 0;
+  if ((has_size_info = die_unsigned_constant_attribute(die,
+						       DW_AT_byte_size, size)))
+    size *= 8;
+  else
+    has_size_info = die_unsigned_constant_attribute(die,
+						    DW_AT_bit_size, size);
+  if (has_size_info)
+    size_in_bits = size;
+
+  if (!has_size_info)
+    {
+      Dwarf_Die underlying_type_die;
+      if (die_die_attribute(die, DW_AT_type, underlying_type_die))
+	if (die_size_in_bits(&underlying_type_die, size))
+	  size_in_bits = size;
+    }
 }
 
 /// Build a subrange type from a DW_TAG_subrange_type.
@@ -15808,7 +15280,7 @@ build_subrange_type(reader&		rdr,
 			     - result->get_lower_bound() + 1)));
 
   if (associate_type_to_die)
-    rdr.associate_die_to_type(die, result, where_offset);
+    rdr.associate_die_to_type(die, result);
 
   return result;
 }
@@ -15930,7 +15402,7 @@ build_array_type(reader&	rdr,
   build_subranges_from_array_type_die(rdr, die, subranges, where_offset);
 
   result.reset(new array_type_def(type, subranges, location()));
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
   return result;
 }
 
@@ -16006,7 +15478,7 @@ build_typedef_type(reader&	rdr,
 	}
     }
 
-  rdr.associate_die_to_type(die, result, where_offset);
+  rdr.associate_die_to_type(die, result);
 
   return result;
 }
@@ -16060,6 +15532,11 @@ build_or_get_var_decl_if_not_suppressed(reader&	rdr,
       return var;
     }
 
+  Dwarf_Addr var_addr;
+  if (!rdr.get_variable_address(die, var_addr)
+      && !rdr.is_decl_die_with_undefined_symbol(die))
+    return var;
+
   if (class_decl* class_type = is_class_type(scope))
     {
       string var_name = die_name(die);
@@ -16069,7 +15546,7 @@ build_or_get_var_decl_if_not_suppressed(reader&	rdr,
     }
 
   // The variable was not suppressed.
-  ++rdr.stats_.number_of_suppressed_variables;
+  ++rdr.stats_.number_of_allowed_variables;
 
   var = build_var_decl(rdr, die, where_offset, result);
   return var;
@@ -16341,8 +15818,8 @@ build_or_get_fn_decl_if_not_suppressed(reader&			rdr,
       if ((fn = is_function_decl(rdr.lookup_artifact_from_die(fn_die))))
 	{
 	  fn = maybe_finish_function_decl_reading(rdr, fn_die, where_offset, fn);
-	  rdr.associate_die_to_decl(fn_die, fn, /*do_associate_by_repr=*/true);
-	  rdr.associate_die_to_type(fn_die, fn->get_type(), where_offset);
+	  rdr.associate_die_to_decl(fn_die, fn);
+	  rdr.associate_die_to_type(fn_die, fn->get_type());
 	  return fn;
 	}
     }
@@ -16539,8 +16016,7 @@ type_is_suppressed(const reader& rdr,
 static type_or_decl_base_sptr
 get_opaque_version_of_type(reader	&rdr,
 			   scope_decl	*scope,
-			   Dwarf_Die	*type_die,
-			   size_t	where_offset)
+			   Dwarf_Die	*type_die)
 {
   type_or_decl_base_sptr result;
 
@@ -16587,7 +16063,7 @@ get_opaque_version_of_type(reader	&rdr,
 	  klass->set_is_declaration_only(true);
 	  klass->set_is_artificial(die_is_artificial(type_die));
 	  add_decl_to_scope(klass, scope);
-	  rdr.associate_die_to_type(type_die, klass, where_offset);
+	  rdr.associate_die_to_type(type_die, klass);
 	  rdr.maybe_schedule_declaration_only_class_for_resolution(klass);
 	  result = klass;
 	}
@@ -16764,7 +16240,7 @@ build_function_decl(reader&	rdr,
 	}
     }
 
-  rdr.associate_die_to_type(die, result->get_type(), where_offset);
+  rdr.associate_die_to_type(die, result->get_type());
 
   size_t die_offset = dwarf_dieoffset(die);
 
@@ -16927,10 +16403,7 @@ build_ir_node_from_die(reader&		rdr,
 	return result;
     }
 
-  const die_source source_of_die = rdr.get_die_source(die);
-
-  if ((result = rdr.lookup_decl_from_die_offset(dwarf_dieoffset(die),
-						 source_of_die)))
+  if ((result = rdr.lookup_decl_from_die_addr(die->addr)))
     {
       if (rdr.load_all_types())
 	if (called_from_public_decl)
@@ -16951,7 +16424,7 @@ build_ir_node_from_die(reader&		rdr,
     {
       // Type DIEs we support.
     case DW_TAG_base_type:
-      if (type_decl_sptr t = build_type_decl(rdr, die, where_offset))
+      if (type_decl_sptr t = build_type_decl(rdr, die))
 	{
 	  result =
 	    add_decl_to_scope(t, rdr.cur_transl_unit()->get_global_scope());
@@ -17042,7 +16515,7 @@ build_ir_node_from_die(reader&		rdr,
 	    // Associate the die to type ty again because 'ty'might be
 	    // different from 'q', because 'ty' is 'q' possibly
 	    // stripped from some redundant type qualifier.
-	    rdr.associate_die_to_type(die, ty, where_offset);
+	    rdr.associate_die_to_type(die, ty);
 	    result =
 	      add_decl_to_scope(d, rdr.cur_transl_unit()->get_global_scope());
 	    maybe_canonicalize_type(is_type(result), rdr);
@@ -17063,13 +16536,12 @@ build_ir_node_from_die(reader&		rdr,
 	    // non-suppressed instances are opaque versions of the
 	    // suppressed private type.  Lets return one of these opaque
 	    // types then.
-	    result = get_opaque_version_of_type(rdr, scope, die, where_offset);
+	    result = get_opaque_version_of_type(rdr, scope, die);
 	    maybe_canonicalize_type(is_type(result), rdr);
 	  }
 	else if (!type_suppressed)
 	  {
 	    enum_type_decl_sptr e = build_enum_type(rdr, die, scope,
-						    where_offset,
 						    is_declaration_only);
 	    result = add_decl_to_scope(e, scope);
 	    if (result)
@@ -17096,7 +16568,7 @@ build_ir_node_from_die(reader&		rdr,
 	    // non-suppressed instances are opaque versions of the
 	    // suppressed private type.  Lets return one of these opaque
 	    // types then.
-	    result = get_opaque_version_of_type(rdr, scope, die, where_offset);
+	    result = get_opaque_version_of_type(rdr, scope, die);
 	    maybe_canonicalize_type(is_type(result), rdr);
 	  }
 	else if (!type_suppressed)
@@ -17299,15 +16771,14 @@ build_ir_node_from_die(reader&		rdr,
 	    if (is_data_member(v))
 	      // We are sure this is a static data member at this
 	      // point because a non-static data member would have
-	      // been encountered a a child of a class or union DIE
+	      // been encountered as a child of a class or union DIE
 	      // and thus handled by add_or_update_class_type or
 	      // add_or_update_union_type.
 	      set_member_is_static(v, true);
 	    else
 	      rdr.var_decls_to_re_add_to_tree().push_back(v);
 	    rdr.add_var_to_exported_or_undefined_decls(v);
-	    rdr.associate_die_to_decl(die, v, where_offset,
-				      /*associate_by_repr=*/false);
+	    rdr.associate_die_to_decl(die, v);
 	    result = v;
 	  }
       }
@@ -17417,8 +16888,7 @@ build_ir_node_from_die(reader&		rdr,
 	      // the canonicalization of their parent type.  So let's
 	      // not do it here.
 	      rdr.add_fn_to_exported_or_undefined_decls(fn.get());
-	    rdr.associate_die_to_decl(die, fn, where_offset,
-				      /*associate_by_repr=*/false);
+	    rdr.associate_die_to_decl(die, fn);
 	    maybe_canonicalize_type(fn->get_type(), rdr);
 	  }
 
@@ -17486,8 +16956,7 @@ build_ir_node_from_die(reader&		rdr,
     }
 
   if (result && tag != DW_TAG_subroutine_type)
-    rdr.associate_die_to_decl(die, is_decl(result), where_offset,
-			       /*associate_by_repr=*/false);
+    rdr.associate_die_to_decl(die, is_decl(result));
 
   if (result)
     if (rdr.load_all_types())

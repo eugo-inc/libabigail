@@ -1238,7 +1238,7 @@ diff_context::set_canonical_diff_for(const type_or_decl_base_sptr first,
   if (!has_diff_for(first, second))
     {
       add_diff(first, second, d);
-      priv_->canonical_diffs.push_back(d);
+      priv_->canonical_diffs_.push_back(d);
     }
 }
 
@@ -1267,6 +1267,28 @@ diff_context::set_or_get_canonical_diff_for(const type_or_decl_base_sptr first,
       set_canonical_diff_for(first, second, canonical);
     }
   return canonical;
+}
+
+// TODO: finish coding this.
+diff_sptr
+diff_context::in_diff_cycle(const diff_sptr d)
+{
+  auto i = priv_->diff_cycle_detector_.find(d);
+  if (i != priv_->diff_cycle_detector_.end())
+    return *i;
+  return diff_sptr();
+}
+
+void
+diff_context::start_diff_cycle_detection(const diff_sptr d)
+{
+  priv_->diff_cycle_detector_.insert(d);
+}
+
+void
+diff_context::stop_diff_cycle_detection(const diff_sptr d)
+{
+  priv_->diff_cycle_detector_.erase(d);
 }
 
 /// Set the canonical diff node property of a given diff node
@@ -7798,7 +7820,14 @@ compute_diff(const function_type_sptr	first,
 			   second->get_parameters().end(),
 			   result->priv_->parm_changes_);
 
+  if (ctxt->in_diff_cycle(result))
+    return function_type_diff_sptr();
+
+  ctxt->start_diff_cycle_detection(result);
+
   result->ensure_lookup_tables_populated();
+
+  ctxt->stop_diff_cycle_detection(result);
 
   ctxt->initialize_canonical_diff(result);
 

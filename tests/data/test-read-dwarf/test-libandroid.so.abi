@@ -958,6 +958,11 @@
         </member-function>
       </class-decl>
       <typedef-decl name='status_t' type-id='3ff5601b' size-in-bits='32' filepath='system/core/libutils/include/utils/Errors.h' line='30' column='1' hash='09d17c08f594edc7' id='6e9756f6'/>
+      <class-decl name='sp&lt;android::IMountService&gt;' visibility='default' size-in-bits='32' filepath='system/core/libutils/include/utils/StrongPointer.h' line='31' column='1' hash='89aafcc6f2411cc4' id='f331f373'>
+        <data-member access='private' layout-offset-in-bits='0'>
+          <var-decl name='m_ptr' type-id='9cb9149f' visibility='default' filepath='system/core/libutils/include/utils/StrongPointer.h' line='90' column='1'/>
+        </data-member>
+      </class-decl>
     </namespace-decl>
     <namespace-decl name='std'>
       <namespace-decl name='__1'>
@@ -1400,6 +1405,34 @@
         <typedef-decl name='unique_fd' type-id='bd6f4e31' size-in-bits='32' filepath='system/libbase/include/android-base/unique_fd.h' line='178' column='1' id='ca770154'/>
       </namespace-decl>
       <class-decl name='flat_binder_object' is-struct='yes' visibility='default' is-declaration-only='yes' id='8fc19046'/>
+      <class-decl name='BnInterface&lt;android::IObbActionListener&gt;' visibility='default' size-in-bits='192' filepath='frameworks/native/libs/binder/include/binder/IInterface.h' line='72' column='1' hash='ff612ee2b0c98b7e' id='2144ef38'>
+        <base-class access='public' layout-offset-in-bits='0' type-id='f7c5ae1e'/>
+        <base-class access='public' layout-offset-in-bits='32' type-id='a4d376c6'/>
+        <member-function access='protected' vtable-offset='2'>
+          <function-decl name='onAsBinder' mangled-name='_ZN7android11BnInterfaceINS_18IObbActionListenerEE10onAsBinderEv' filepath='frameworks/native/libs/binder/include/binder/IInterface.h' line='80' column='1' visibility='default' binding='global' size-in-bits='32' hash='28f93d42079c2801'>
+            <parameter type-id='3ab04eee' is-artificial='yes'/>
+            <return type-id='b5a5bc14'/>
+          </function-decl>
+        </member-function>
+        <member-function access='public' const='yes' vtable-offset='3'>
+          <function-decl name='getInterfaceDescriptor' mangled-name='_ZNK7android11BnInterfaceINS_18IObbActionListenerEE22getInterfaceDescriptorEv' filepath='frameworks/native/libs/binder/include/binder/IInterface.h' line='76' column='1' visibility='default' binding='global' size-in-bits='32' hash='0f2942b388595d26'>
+            <parameter type-id='eac80e0f' is-artificial='yes'/>
+            <return type-id='157d4f95'/>
+          </function-decl>
+        </member-function>
+        <member-function access='public' vtable-offset='5'>
+          <function-decl name='queryLocalInterface' mangled-name='_ZN7android11BnInterfaceINS_18IObbActionListenerEE19queryLocalInterfaceERKNS_8String16E' filepath='frameworks/native/libs/binder/include/binder/IInterface.h' line='75' column='1' visibility='default' binding='global' size-in-bits='32' hash='0f2942b388595d26'>
+            <parameter type-id='3ab04eee' is-artificial='yes'/>
+            <parameter type-id='157d4f95'/>
+            <return type-id='12dbd264'/>
+          </function-decl>
+        </member-function>
+      </class-decl>
+      <class-decl name='sp&lt;android::IObbActionListener&gt;' visibility='default' size-in-bits='32' filepath='system/core/libutils/include/utils/StrongPointer.h' line='31' column='1' hash='7b1c273ce8c7f97b' id='92343ec8'>
+        <data-member access='private' layout-offset-in-bits='0'>
+          <var-decl name='m_ptr' type-id='c70198d4' visibility='default' filepath='system/core/libutils/include/utils/StrongPointer.h' line='90' column='1'/>
+        </data-member>
+      </class-decl>
     </namespace-decl>
     <namespace-decl name='std'>
       <namespace-decl name='__1'>
@@ -1947,7 +1980,13 @@
     <type-decl name='long long int' size-in-bits='64' hash='5ae7f9eec1fc43d6#3' id='95e97e60'/>
     <type-decl name='short int' size-in-bits='16' hash='6c2352eccdcd3eea#4' id='95e97e61'/>
     <type-decl name='signed char' size-in-bits='8' hash='3c595c3350588f18' id='28577a57'/>
-    <array-type-def dimensions='1' type-id='06725de7' size-in-bits='96' hash='e0ce9e8b4927bc3c' id='69cdedfe'>
+    <array-type-def dimensions='1' type-id='0ad725ff' size-in-bits='96' hash='71af14f2c9bb94db' id='69cdedfe'>
+      <subrange length='3' lower-bound='0' upper-bound='2' type-id='7ff19f0f' size-in-bits='64' is-anonymous='yes' hash='30d99d19f0f4b2ea' id='56f209d2'/>
+    </array-type-def>
+    <array-type-def dimensions='1' type-id='97219ec5' size-in-bits='88' hash='e98d0c30bb26e6c7' id='f533aa25'>
+      <subrange length='11' lower-bound='0' upper-bound='10' type-id='7ff19f0f' size-in-bits='64' is-anonymous='yes' hash='7d831a267d1aafe8' id='847bc017'/>
+    </array-type-def>
+    <array-type-def dimensions='1' type-id='06725de7' size-in-bits='96' hash='e0ce9e8b4927bc3c#2' id='69cdedff'>
       <subrange length='3' lower-bound='0' upper-bound='2' type-id='7ff19f0f' size-in-bits='64' is-anonymous='yes' hash='30d99d19f0f4b2ea' id='56f209d2'/>
     </array-type-def>
     <array-type-def dimensions='1' type-id='1a8dd50d' size-in-bits='80' hash='d76727158c5c92f0' id='dafbcf1a'>
@@ -5035,7 +5074,7 @@
           </enum-decl>
         </member-type>
         <member-type access='public'>
-          <union-decl name='__anonymous_union__1' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='935' column='1' hash='be28002b433895bc#9' id='ac5ab595'>
+          <union-decl name='__anonymous_union__1' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='935' column='1' hash='be28002b433895bc#10' id='ac5ab595'>
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='936' column='1' hash='a8709a6715f21234#9' id='e7f43f72'>
                 <data-member access='public' layout-offset-in-bits='0'>
@@ -5055,7 +5094,7 @@
           </union-decl>
         </member-type>
         <member-type access='public'>
-          <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='925' column='1' hash='4cffa47ba23ddb20#14' id='ac5ab596'>
+          <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='925' column='1' hash='4cffa47ba23ddb20#15' id='ac5ab596'>
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='926' column='1' hash='d32b8cdf8848f1e9#22' id='e7f43f73'>
                 <data-member access='public' layout-offset-in-bits='0'>
@@ -5075,7 +5114,7 @@
           </union-decl>
         </member-type>
         <member-type access='public'>
-          <union-decl name='__anonymous_union__4' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1063' column='1' hash='5df08bc6bed9e87c#15' id='ac5ab597'>
+          <union-decl name='__anonymous_union__4' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1063' column='1' hash='5df08bc6bed9e87c#16' id='ac5ab597'>
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1064' column='1' hash='b8216061a01fe6b0#23' id='e7f43f74'>
                 <data-member access='public' layout-offset-in-bits='0'>
@@ -5095,7 +5134,7 @@
           </union-decl>
         </member-type>
         <member-type access='public'>
-          <union-decl name='__anonymous_union__7' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1142' column='1' hash='7349cb6495e11b01#16' id='ac5ab598'>
+          <union-decl name='__anonymous_union__7' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1142' column='1' hash='7349cb6495e11b01#17' id='ac5ab598'>
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1143' column='1' hash='825e9880d2288c34#24' id='e7f43f75'>
                 <data-member access='public' layout-offset-in-bits='0'>
@@ -5115,7 +5154,7 @@
           </union-decl>
         </member-type>
         <member-type access='public'>
-          <union-decl name='__anonymous_union__5' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1079' column='1' hash='f2545470203b298f#17' id='ac5ab599'>
+          <union-decl name='__anonymous_union__5' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1079' column='1' hash='f2545470203b298f#18' id='ac5ab599'>
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1080' column='1' hash='db54870786fa6db2#25' id='e7f43f76'>
                 <data-member access='public' layout-offset-in-bits='0'>
@@ -5135,7 +5174,7 @@
           </union-decl>
         </member-type>
         <member-type access='public'>
-          <union-decl name='__anonymous_union__3' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1045' column='1' hash='d32b4ee6dfd9fe13#18' id='ac5ab59a'>
+          <union-decl name='__anonymous_union__3' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1045' column='1' hash='d32b4ee6dfd9fe13#19' id='ac5ab59a'>
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1046' column='1' hash='f3cf79ee2b74c300#26' id='e7f43f77'>
                 <data-member access='public' layout-offset-in-bits='0'>
@@ -5161,7 +5200,7 @@
           </union-decl>
         </member-type>
         <member-type access='public'>
-          <union-decl name='__anonymous_union__2' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1005' column='1' hash='d23ba35d0790fdca#19' id='ac5ab59b'>
+          <union-decl name='__anonymous_union__2' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1005' column='1' hash='d23ba35d0790fdca#20' id='ac5ab59b'>
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1006' column='1' hash='2c5c6dadcac9db56#27' id='e7f43f78'>
                 <data-member access='public' layout-offset-in-bits='0'>
@@ -5184,7 +5223,7 @@
           </union-decl>
         </member-type>
         <member-type access='public'>
-          <union-decl name='__anonymous_union__8' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1183' column='1' hash='16549cba60c1c9a2#20' id='ac5ab59c'>
+          <union-decl name='__anonymous_union__8' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1183' column='1' hash='16549cba60c1c9a2#21' id='ac5ab59c'>
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1184' column='1' hash='5087ebed664455a5#28' id='e7f43f79'>
                 <data-member access='public' layout-offset-in-bits='0'>
@@ -5207,7 +5246,7 @@
           </union-decl>
         </member-type>
         <member-type access='public'>
-          <union-decl name='__anonymous_union__6' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1133' column='1' hash='90e0f81dd9fc5f21#21' id='ac5ab59d'>
+          <union-decl name='__anonymous_union__6' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1133' column='1' hash='90e0f81dd9fc5f21#22' id='ac5ab59d'>
             <member-type access='public'>
               <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h' line='1134' column='1' hash='bfb5c5bc8c1178f8#29' id='e7f43f7a'>
                 <data-member access='public' layout-offset-in-bits='0'>
@@ -6898,14 +6937,14 @@
           <member-type access='private'>
             <class-decl name='__raw' is-struct='yes' visibility='default' size-in-bits='96' filepath='external/libcxx/include/string' line='770' column='1' hash='a527793194a9083a' id='b392097c'>
               <data-member access='public' layout-offset-in-bits='0'>
-                <var-decl name='__words' type-id='69cdedfe' visibility='default' filepath='external/libcxx/include/string' line='772' column='1'/>
+                <var-decl name='__words' type-id='69cdedff' visibility='default' filepath='external/libcxx/include/string' line='772' column='1'/>
               </data-member>
             </class-decl>
           </member-type>
           <member-type access='private'>
             <class-decl name='__rep' is-struct='yes' visibility='default' size-in-bits='96' filepath='external/libcxx/include/string' line='775' column='1' hash='76aed8bde85488c6' id='ca9cbb0d'>
               <member-type access='public'>
-                <union-decl name='__anonymous_union__' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='external/libcxx/include/string' line='777' column='1' hash='0f0c7577cb711169#6' id='ac5ab59e'>
+                <union-decl name='__anonymous_union__' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='external/libcxx/include/string' line='777' column='1' hash='0f0c7577cb711169#7' id='ac5ab59e'>
                   <data-member access='public'>
                     <var-decl name='__l' type-id='eb6fbf8c' visibility='default' filepath='external/libcxx/include/string' line='779' column='1'/>
                   </data-member>
@@ -6925,17 +6964,7 @@
           <member-type access='private'>
             <class-decl name='__short' is-struct='yes' visibility='default' size-in-bits='96' filepath='external/libcxx/include/string' line='754' column='1' hash='6971162f72564f02' id='801f5164'>
               <member-type access='public'>
-                <union-decl name='__anonymous_union__1' visibility='default' size-in-bits='8' is-anonymous='yes' filepath='external/libcxx/include/string' line='756' column='1' hash='7f99e181bdb8057c#25' id='ac5ab59f'>
-                  <data-member access='public'>
-                    <var-decl name='__size_' type-id='002ac4a6' visibility='default' filepath='external/libcxx/include/string' line='758' column='1'/>
-                  </data-member>
-                  <data-member access='public'>
-                    <var-decl name='__lx' type-id='97219ec5' visibility='default' filepath='external/libcxx/include/string' line='759' column='1'/>
-                  </data-member>
-                </union-decl>
-              </member-type>
-              <member-type access='public'>
-                <union-decl name='__anonymous_union__' visibility='default' size-in-bits='16' is-anonymous='yes' filepath='external/libcxx/include/string' line='756' column='1' hash='e1f2261ecf56eabc#26' id='ac5ab5a0'>
+                <union-decl name='__anonymous_union__' visibility='default' size-in-bits='16' is-anonymous='yes' filepath='external/libcxx/include/string' line='756' column='1' hash='e1f2261ecf56eabc#27' id='ac5ab59f'>
                   <data-member access='public'>
                     <var-decl name='__size_' type-id='002ac4a6' visibility='default' filepath='external/libcxx/include/string' line='758' column='1'/>
                   </data-member>
@@ -6945,7 +6974,7 @@
                 </union-decl>
               </member-type>
               <data-member access='public' layout-offset-in-bits='0'>
-                <var-decl name='' type-id='ac5ab5a0' visibility='default' filepath='external/libcxx/include/string' line='756' column='1'/>
+                <var-decl name='' type-id='ac5ab59f' visibility='default' filepath='external/libcxx/include/string' line='756' column='1'/>
               </data-member>
               <data-member access='public' layout-offset-in-bits='16'>
                 <var-decl name='__data_' type-id='dafbcf1a' visibility='default' filepath='external/libcxx/include/string' line='761' column='1'/>
@@ -9885,9 +9914,62 @@
         <class-decl name='__wrap_iter&lt;int *&gt;' visibility='default' is-declaration-only='yes' id='a55d0f63'/>
         <class-decl name='basic_string&lt;char, std::__1::char_traits&lt;char&gt;, std::__1::allocator&lt;char&gt; &gt;' visibility='default' is-declaration-only='yes' id='27619c1f'>
           <member-type access='private'>
-            <class-decl name='__rep' is-struct='yes' visibility='default' size-in-bits='96' filepath='external/libcxx/include/string' line='775' column='1' hash='76aed8bde85488c6' id='4da3c689'>
+            <class-decl name='__long' is-struct='yes' visibility='default' size-in-bits='96' filepath='external/libcxx/include/string' line='736' column='1' hash='0341e3c671604ade' id='b1d75bc8'>
               <data-member access='public' layout-offset-in-bits='0'>
-                <var-decl name='' type-id='ac5ab59e' visibility='default' filepath='external/libcxx/include/string' line='777' column='1'/>
+                <var-decl name='__cap_' type-id='0ad725ff' visibility='default' filepath='external/libcxx/include/string' line='738' column='1'/>
+              </data-member>
+              <data-member access='public' layout-offset-in-bits='32'>
+                <var-decl name='__size_' type-id='0ad725ff' visibility='default' filepath='external/libcxx/include/string' line='739' column='1'/>
+              </data-member>
+              <data-member access='public' layout-offset-in-bits='64'>
+                <var-decl name='__data_' type-id='fbcf9148' visibility='default' filepath='external/libcxx/include/string' line='740' column='1'/>
+              </data-member>
+            </class-decl>
+          </member-type>
+          <member-type access='private'>
+            <class-decl name='__raw' is-struct='yes' visibility='default' size-in-bits='96' filepath='external/libcxx/include/string' line='770' column='1' hash='de029bbca65af2c1' id='5eacdba8'>
+              <data-member access='public' layout-offset-in-bits='0'>
+                <var-decl name='__words' type-id='69cdedfe' visibility='default' filepath='external/libcxx/include/string' line='772' column='1'/>
+              </data-member>
+            </class-decl>
+          </member-type>
+          <member-type access='private'>
+            <class-decl name='__rep' is-struct='yes' visibility='default' size-in-bits='96' filepath='external/libcxx/include/string' line='775' column='1' hash='76aed8bde85488c6' id='4da3c689'>
+              <member-type access='public'>
+                <union-decl name='__anonymous_union__' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='external/libcxx/include/string' line='777' column='1' hash='0f0c7577cb711169#6' id='ac5ab5a0'>
+                  <data-member access='public'>
+                    <var-decl name='__l' type-id='b1d75bc8' visibility='default' filepath='external/libcxx/include/string' line='779' column='1'/>
+                  </data-member>
+                  <data-member access='public'>
+                    <var-decl name='__s' type-id='6582ed08' visibility='default' filepath='external/libcxx/include/string' line='780' column='1'/>
+                  </data-member>
+                  <data-member access='public'>
+                    <var-decl name='__r' type-id='5eacdba8' visibility='default' filepath='external/libcxx/include/string' line='781' column='1'/>
+                  </data-member>
+                </union-decl>
+              </member-type>
+              <data-member access='public' layout-offset-in-bits='0'>
+                <var-decl name='' type-id='ac5ab5a0' visibility='default' filepath='external/libcxx/include/string' line='777' column='1'/>
+              </data-member>
+            </class-decl>
+          </member-type>
+          <member-type access='private'>
+            <class-decl name='__short' is-struct='yes' visibility='default' size-in-bits='96' filepath='external/libcxx/include/string' line='754' column='1' hash='7123633fb0b6f2c1' id='6582ed08'>
+              <member-type access='public'>
+                <union-decl name='__anonymous_union__' visibility='default' size-in-bits='8' is-anonymous='yes' filepath='external/libcxx/include/string' line='756' column='1' hash='7f99e181bdb8057c#26' id='ac5ab5a1'>
+                  <data-member access='public'>
+                    <var-decl name='__size_' type-id='002ac4a6' visibility='default' filepath='external/libcxx/include/string' line='758' column='1'/>
+                  </data-member>
+                  <data-member access='public'>
+                    <var-decl name='__lx' type-id='97219ec5' visibility='default' filepath='external/libcxx/include/string' line='759' column='1'/>
+                  </data-member>
+                </union-decl>
+              </member-type>
+              <data-member access='public' layout-offset-in-bits='0'>
+                <var-decl name='' type-id='ac5ab5a1' visibility='default' filepath='external/libcxx/include/string' line='756' column='1'/>
+              </data-member>
+              <data-member access='public' layout-offset-in-bits='8'>
+                <var-decl name='__data_' type-id='f533aa25' visibility='default' filepath='external/libcxx/include/string' line='761' column='1'/>
               </data-member>
             </class-decl>
           </member-type>
@@ -13710,7 +13792,7 @@
     </array-type-def>
     <class-decl name='AAdditionalInfoEvent' is-struct='yes' visibility='default' size-in-bits='512' filepath='frameworks/native/include/android/sensor.h' line='419' column='1' hash='cc902f384a62bdee' id='fa893a23'>
       <member-type access='public'>
-        <union-decl name='__anonymous_union__' visibility='default' size-in-bits='448' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='422' column='1' hash='d8e7b2e9fd9b85be#5' id='ac5ab5a1'>
+        <union-decl name='__anonymous_union__' visibility='default' size-in-bits='448' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='422' column='1' hash='d8e7b2e9fd9b85be#5' id='ac5ab5a2'>
           <data-member access='public'>
             <var-decl name='data_int32' type-id='75a6af5f' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='423' column='1'/>
           </data-member>
@@ -13726,7 +13808,7 @@
         <var-decl name='serial' type-id='3ff5601b' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='421' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='64'>
-        <var-decl name='' type-id='ac5ab5a1' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='422' column='1'/>
+        <var-decl name='' type-id='ac5ab5a2' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='422' column='1'/>
       </data-member>
     </class-decl>
     <class-decl name='ADynamicSensorEvent' is-struct='yes' visibility='default' size-in-bits='64' filepath='frameworks/native/include/android/sensor.h' line='414' column='1' hash='7b9c6ae86de60809' id='984bb689'>
@@ -13756,9 +13838,9 @@
     <class-decl name='ASensor' is-struct='yes' visibility='default' size-in-bits='8' filepath='frameworks/native/libs/sensor/include/sensor/Sensor.h' line='34' column='1' hash='9be89dd377dacf21' id='68510cba'/>
     <class-decl name='ASensorEvent' is-struct='yes' visibility='default' size-in-bits='832' filepath='frameworks/native/include/android/sensor.h' line='429' column='1' hash='52dd860c0d75cf62' id='38b55796'>
       <member-type access='public'>
-        <union-decl name='__anonymous_union__' visibility='default' size-in-bits='512' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='435' column='1' hash='7d6b7d1961a02bfe#24' id='ac5ab5a2'>
+        <union-decl name='__anonymous_union__' visibility='default' size-in-bits='512' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='435' column='1' hash='7d6b7d1961a02bfe#25' id='ac5ab5a3'>
           <member-type access='public'>
-            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='512' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='436' column='1' hash='7c02de7169c078fb#2' id='ac5ab5a3'>
+            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='512' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='436' column='1' hash='7c02de7169c078fb#2' id='ac5ab5a4'>
               <data-member access='public'>
                 <var-decl name='data' type-id='73273128' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='437' column='1'/>
               </data-member>
@@ -13807,7 +13889,7 @@
             </union-decl>
           </member-type>
           <member-type access='public'>
-            <union-decl name='__anonymous_union__1' visibility='default' size-in-bits='512' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='453' column='1' hash='bb09707d62a6fd53#23' id='ac5ab5a4'>
+            <union-decl name='__anonymous_union__1' visibility='default' size-in-bits='512' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='453' column='1' hash='bb09707d62a6fd53#24' id='ac5ab5a5'>
               <data-member access='public'>
                 <var-decl name='data' type-id='c5d13f42' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='454' column='1'/>
               </data-member>
@@ -13817,10 +13899,10 @@
             </union-decl>
           </member-type>
           <data-member access='public'>
-            <var-decl name='' type-id='ac5ab5a3' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='436' column='1'/>
+            <var-decl name='' type-id='ac5ab5a4' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='436' column='1'/>
           </data-member>
           <data-member access='public'>
-            <var-decl name='u64' type-id='ac5ab5a4' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='456' column='1'/>
+            <var-decl name='u64' type-id='ac5ab5a5' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='456' column='1'/>
           </data-member>
         </union-decl>
       </member-type>
@@ -13840,7 +13922,7 @@
         <var-decl name='timestamp' type-id='9da381c4' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='434' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='192'>
-        <var-decl name='' type-id='ac5ab5a2' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='435' column='1'/>
+        <var-decl name='' type-id='ac5ab5a3' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='435' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='704'>
         <var-decl name='flags' type-id='8f92235e' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='459' column='1'/>
@@ -13860,7 +13942,7 @@
     <class-decl name='ASensorManager' is-struct='yes' visibility='default' size-in-bits='8' filepath='frameworks/native/libs/sensor/include/sensor/SensorManager.h' line='39' column='1' hash='7a7d42b43de09abe' id='85c2b5e1'/>
     <class-decl name='ASensorVector' is-struct='yes' visibility='default' size-in-bits='128' filepath='frameworks/native/include/android/sensor.h' line='367' column='1' hash='ae6c05217935dda6' id='b6b8bef1'>
       <member-type access='public'>
-        <union-decl name='__anonymous_union__' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='368' column='1' hash='9db314965b10bb6a#4' id='ac5ab5a5'>
+        <union-decl name='__anonymous_union__' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='368' column='1' hash='9db314965b10bb6a#4' id='ac5ab5a6'>
           <member-type access='public'>
             <class-decl name='__anonymous_struct__1' is-struct='yes' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='375' column='1' hash='20ecc40b18ce6998#10' id='e7f43f7c'>
               <data-member access='public' layout-offset-in-bits='0'>
@@ -13899,7 +13981,7 @@
         </union-decl>
       </member-type>
       <data-member access='public' layout-offset-in-bits='0'>
-        <var-decl name='' type-id='ac5ab5a5' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='368' column='1'/>
+        <var-decl name='' type-id='ac5ab5a6' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='368' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='96'>
         <var-decl name='status' type-id='ee31ee44' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='381' column='1'/>
@@ -13910,7 +13992,7 @@
     </class-decl>
     <class-decl name='AUncalibratedEvent' is-struct='yes' visibility='default' size-in-bits='192' filepath='frameworks/native/include/android/sensor.h' line='390' column='1' hash='8de8a43dd5b6f69d' id='225d4590'>
       <member-type access='public'>
-        <union-decl name='__anonymous_union__1' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='399' column='1' hash='8fb8283dd13b7d91' id='ac5ab5a6'>
+        <union-decl name='__anonymous_union__1' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='399' column='1' hash='8fb8283dd13b7d91' id='ac5ab5a7'>
           <member-type access='public'>
             <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='401' column='1' hash='ec1aa7366fbe5067#20' id='e7f43f7e'>
               <data-member access='public' layout-offset-in-bits='0'>
@@ -13933,7 +14015,7 @@
         </union-decl>
       </member-type>
       <member-type access='public'>
-        <union-decl name='__anonymous_union__' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='391' column='1' hash='2649ad0815ee934e#3' id='ac5ab5a7'>
+        <union-decl name='__anonymous_union__' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='391' column='1' hash='2649ad0815ee934e#3' id='ac5ab5a8'>
           <member-type access='public'>
             <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/include/android/sensor.h' line='393' column='1' hash='00574464d5d0ffc0#21' id='e7f43f7f'>
               <data-member access='public' layout-offset-in-bits='0'>
@@ -13956,10 +14038,10 @@
         </union-decl>
       </member-type>
       <data-member access='public' layout-offset-in-bits='0'>
-        <var-decl name='' type-id='ac5ab5a7' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='391' column='1'/>
+        <var-decl name='' type-id='ac5ab5a8' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='391' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='96'>
-        <var-decl name='' type-id='ac5ab5a6' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='399' column='1'/>
+        <var-decl name='' type-id='ac5ab5a7' visibility='default' filepath='frameworks/native/include/android/sensor.h' line='399' column='1'/>
       </data-member>
     </class-decl>
     <typedef-decl name='AAdditionalInfoEvent' type-id='fa893a23' size-in-bits='512' filepath='frameworks/native/include/android/sensor.h' line='426' column='1' id='1f241bc2'/>
@@ -14503,29 +14585,6 @@
     <qualified-type-def type-id='86634f03' const='yes' id='5d1a6278'/>
     <pointer-type-def type-id='5d1a6278' size-in-bits='32' id='ec88d6d6'/>
     <namespace-decl name='android'>
-      <class-decl name='BnInterface&lt;android::IObbActionListener&gt;' visibility='default' size-in-bits='192' filepath='frameworks/native/libs/binder/include/binder/IInterface.h' line='72' column='1' hash='ff612ee2b0c98b7e' id='2144ef38'>
-        <base-class access='public' layout-offset-in-bits='0' type-id='f7c5ae1e'/>
-        <base-class access='public' layout-offset-in-bits='32' type-id='a4d376c6'/>
-        <member-function access='protected' vtable-offset='2'>
-          <function-decl name='onAsBinder' mangled-name='_ZN7android11BnInterfaceINS_18IObbActionListenerEE10onAsBinderEv' filepath='frameworks/native/libs/binder/include/binder/IInterface.h' line='80' column='1' visibility='default' binding='global' size-in-bits='32' hash='28f93d42079c2801'>
-            <parameter type-id='3ab04eee' is-artificial='yes'/>
-            <return type-id='b5a5bc16'/>
-          </function-decl>
-        </member-function>
-        <member-function access='public' const='yes' vtable-offset='3'>
-          <function-decl name='getInterfaceDescriptor' mangled-name='_ZNK7android11BnInterfaceINS_18IObbActionListenerEE22getInterfaceDescriptorEv' filepath='frameworks/native/libs/binder/include/binder/IInterface.h' line='76' column='1' visibility='default' binding='global' size-in-bits='32' hash='0f2942b388595d26'>
-            <parameter type-id='eac80e0f' is-artificial='yes'/>
-            <return type-id='157d4f95'/>
-          </function-decl>
-        </member-function>
-        <member-function access='public' vtable-offset='5'>
-          <function-decl name='queryLocalInterface' mangled-name='_ZN7android11BnInterfaceINS_18IObbActionListenerEE19queryLocalInterfaceERKNS_8String16E' filepath='frameworks/native/libs/binder/include/binder/IInterface.h' line='75' column='1' visibility='default' binding='global' size-in-bits='32' hash='0f2942b388595d26'>
-            <parameter type-id='3ab04eee' is-artificial='yes'/>
-            <parameter type-id='157d4f95'/>
-            <return type-id='12dbd264'/>
-          </function-decl>
-        </member-function>
-      </class-decl>
       <class-decl name='Vector&lt;ObbCallback *&gt;' visibility='default' size-in-bits='160' filepath='system/core/libutils/include/utils/Vector.h' line='57' column='1' hash='a21a993469f704ef' id='3847ab67'>
         <base-class access='private' layout-offset-in-bits='0' type-id='86634f02'/>
         <member-type access='private'>
@@ -14629,16 +14688,6 @@
       <class-decl name='sp&lt;android::IInterface&gt;' visibility='default' size-in-bits='32' filepath='system/core/libutils/include/utils/StrongPointer.h' line='31' column='1' hash='199cca0dcc2b4216' id='12dbd264'>
         <data-member access='private' layout-offset-in-bits='0'>
           <var-decl name='m_ptr' type-id='6d5a3b7a' visibility='default' filepath='system/core/libutils/include/utils/StrongPointer.h' line='90' column='1'/>
-        </data-member>
-      </class-decl>
-      <class-decl name='sp&lt;android::IMountService&gt;' visibility='default' size-in-bits='32' filepath='system/core/libutils/include/utils/StrongPointer.h' line='31' column='1' hash='89aafcc6f2411cc4' id='f331f373'>
-        <data-member access='private' layout-offset-in-bits='0'>
-          <var-decl name='m_ptr' type-id='9cb9149f' visibility='default' filepath='system/core/libutils/include/utils/StrongPointer.h' line='90' column='1'/>
-        </data-member>
-      </class-decl>
-      <class-decl name='sp&lt;android::IObbActionListener&gt;' visibility='default' size-in-bits='32' filepath='system/core/libutils/include/utils/StrongPointer.h' line='31' column='1' hash='7b1c273ce8c7f97b' id='92343ec8'>
-        <data-member access='private' layout-offset-in-bits='0'>
-          <var-decl name='m_ptr' type-id='c70198d4' visibility='default' filepath='system/core/libutils/include/utils/StrongPointer.h' line='90' column='1'/>
         </data-member>
       </class-decl>
       <class-decl name='sp&lt;android::IServiceManager&gt;' visibility='default' size-in-bits='32' filepath='system/core/libutils/include/utils/StrongPointer.h' line='31' column='1' hash='fea8266605b7006d' id='f7c08621'>
@@ -17250,7 +17299,7 @@
         <member-type access='private'>
           <class-decl name='fp32' is-struct='yes' visibility='default' size-in-bits='32' filepath='frameworks/native/libs/math/include/math/half.h' line='69' column='1' hash='2d2764b5d7a5c9aa' id='908282ea'>
             <member-type access='public'>
-              <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/half.h' line='70' column='1' hash='2d6b3bdf72ad0c22#22' id='ac5ab5a8'>
+              <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/half.h' line='70' column='1' hash='2d6b3bdf72ad0c22#23' id='ac5ab5a9'>
                 <data-member access='public'>
                   <var-decl name='bits' type-id='8f92235e' visibility='default' filepath='frameworks/native/libs/math/include/math/half.h' line='71' column='1'/>
                 </data-member>
@@ -17260,7 +17309,7 @@
               </union-decl>
             </member-type>
             <data-member access='public' layout-offset-in-bits='0'>
-              <var-decl name='' type-id='ac5ab5a8' visibility='default' filepath='frameworks/native/libs/math/include/math/half.h' line='70' column='1'/>
+              <var-decl name='' type-id='ac5ab5a9' visibility='default' filepath='frameworks/native/libs/math/include/math/half.h' line='70' column='1'/>
             </data-member>
           </class-decl>
         </member-type>
@@ -17974,7 +18023,7 @@
             </enum-decl>
           </member-type>
           <member-type access='private'>
-            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/quat.h' line='65' column='1' hash='81161e1407908b04#10' id='ac5ab5a9'>
+            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/quat.h' line='65' column='1' hash='81161e1407908b04#11' id='ac5ab5aa'>
               <member-type access='public'>
                 <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/quat.h' line='66' column='1' hash='7397271832856c95#17' id='e7f43f81'>
                   <data-member access='public' layout-offset-in-bits='0'>
@@ -18006,7 +18055,7 @@
             </union-decl>
           </member-type>
           <data-member access='public' layout-offset-in-bits='0'>
-            <var-decl name='' type-id='ac5ab5a9' visibility='default' filepath='frameworks/native/libs/math/include/math/quat.h' line='65' column='1'/>
+            <var-decl name='' type-id='ac5ab5aa' visibility='default' filepath='frameworks/native/libs/math/include/math/quat.h' line='65' column='1'/>
           </data-member>
         </class-decl>
         <class-decl name='TVec2&lt;android::half&gt;' visibility='default' size-in-bits='32' filepath='frameworks/native/libs/math/include/math/vec2.h' line='36' column='1' hash='804b1958c5761cfb' id='36acd966'>
@@ -18023,7 +18072,7 @@
             </enum-decl>
           </member-type>
           <member-type access='private'>
-            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec2.h' line='49' column='1' hash='c81f7110e2608818#8' id='ac5ab5aa'>
+            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec2.h' line='49' column='1' hash='c81f7110e2608818#9' id='ac5ab5ab'>
               <member-type access='public'>
                 <class-decl name='__anonymous_struct__2' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec2.h' line='52' column='1' hash='c691452c4e1d92cf#4' id='e7f43f82'>
                   <data-member access='public' layout-offset-in-bits='0'>
@@ -18066,7 +18115,7 @@
             </union-decl>
           </member-type>
           <data-member access='public' layout-offset-in-bits='0'>
-            <var-decl name='' type-id='ac5ab5aa' visibility='default' filepath='frameworks/native/libs/math/include/math/vec2.h' line='49' column='1'/>
+            <var-decl name='' type-id='ac5ab5ab' visibility='default' filepath='frameworks/native/libs/math/include/math/vec2.h' line='49' column='1'/>
           </data-member>
         </class-decl>
         <class-decl name='TVec2&lt;float&gt;' visibility='default' size-in-bits='64' filepath='frameworks/native/libs/math/include/math/vec2.h' line='36' column='1' hash='b61b2118ab849140' id='adb150ce'>
@@ -18083,7 +18132,7 @@
             </enum-decl>
           </member-type>
           <member-type access='private'>
-            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec2.h' line='49' column='1' hash='4f59e36e6e020c49#13' id='ac5ab5ab'>
+            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec2.h' line='49' column='1' hash='4f59e36e6e020c49#14' id='ac5ab5ac'>
               <member-type access='public'>
                 <class-decl name='__anonymous_struct__2' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec2.h' line='52' column='1' hash='fd290688cde4d7e4#13' id='e7f43f85'>
                   <data-member access='public' layout-offset-in-bits='0'>
@@ -18126,7 +18175,7 @@
             </union-decl>
           </member-type>
           <data-member access='public' layout-offset-in-bits='0'>
-            <var-decl name='' type-id='ac5ab5ab' visibility='default' filepath='frameworks/native/libs/math/include/math/vec2.h' line='49' column='1'/>
+            <var-decl name='' type-id='ac5ab5ac' visibility='default' filepath='frameworks/native/libs/math/include/math/vec2.h' line='49' column='1'/>
           </data-member>
         </class-decl>
         <class-decl name='TVec3&lt;android::half&gt;' visibility='default' size-in-bits='48' filepath='frameworks/native/libs/math/include/math/vec3.h' line='34' column='1' hash='a099b739b19e3f0a' id='aa23b543'>
@@ -18143,7 +18192,7 @@
             </enum-decl>
           </member-type>
           <member-type access='private'>
-            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='48' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec3.h' line='47' column='1' hash='1c1186a7269705cc#7' id='ac5ab5ac'>
+            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='48' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec3.h' line='47' column='1' hash='1c1186a7269705cc#8' id='ac5ab5ad'>
               <member-type access='public'>
                 <class-decl name='__anonymous_struct__2' is-struct='yes' visibility='default' size-in-bits='48' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec3.h' line='50' column='1' hash='2a6d850f2701a6d0#3' id='e7f43f88'>
                   <data-member access='public' layout-offset-in-bits='0'>
@@ -18204,7 +18253,7 @@
             </union-decl>
           </member-type>
           <data-member access='public' layout-offset-in-bits='0'>
-            <var-decl name='' type-id='ac5ab5ac' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='47' column='1'/>
+            <var-decl name='' type-id='ac5ab5ad' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='47' column='1'/>
           </data-member>
         </class-decl>
         <class-decl name='TVec3&lt;float&gt;' visibility='default' size-in-bits='96' filepath='frameworks/native/libs/math/include/math/vec3.h' line='34' column='1' hash='8c4d959899c5fdb5' id='97b5500f'>
@@ -18221,7 +18270,7 @@
             </enum-decl>
           </member-type>
           <member-type access='private'>
-            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec3.h' line='47' column='1' hash='0ff2ee10999002e4#12' id='ac5ab5ad'>
+            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec3.h' line='47' column='1' hash='0ff2ee10999002e4#13' id='ac5ab5ae'>
               <member-type access='public'>
                 <class-decl name='__anonymous_struct__2' is-struct='yes' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec3.h' line='50' column='1' hash='6fdc2b284dcc2e05#12' id='e7f43f8b'>
                   <data-member access='public' layout-offset-in-bits='0'>
@@ -18269,7 +18318,7 @@
             </union-decl>
           </member-type>
           <data-member access='public' layout-offset-in-bits='0'>
-            <var-decl name='' type-id='ac5ab5ad' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='47' column='1'/>
+            <var-decl name='' type-id='ac5ab5ae' visibility='default' filepath='frameworks/native/libs/math/include/math/vec3.h' line='47' column='1'/>
           </data-member>
         </class-decl>
         <class-decl name='TVec4&lt;float&gt;' visibility='default' size-in-bits='128' filepath='frameworks/native/libs/math/include/math/vec4.h' line='34' column='1' hash='9e94d8cd5bb80baf' id='3702b69c'>
@@ -18286,7 +18335,7 @@
             </enum-decl>
           </member-type>
           <member-type access='private'>
-            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec4.h' line='47' column='1' hash='f309f4d24ec61f68#11' id='ac5ab5ae'>
+            <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec4.h' line='47' column='1' hash='f309f4d24ec61f68#12' id='ac5ab5af'>
               <member-type access='public'>
                 <class-decl name='__anonymous_struct__2' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='frameworks/native/libs/math/include/math/vec4.h' line='50' column='1' hash='4dd6aa14ec9712dc#11' id='e7f43f8d'>
                   <data-member access='public' layout-offset-in-bits='0'>
@@ -18349,7 +18398,7 @@
             </union-decl>
           </member-type>
           <data-member access='public' layout-offset-in-bits='0'>
-            <var-decl name='' type-id='ac5ab5ae' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='47' column='1'/>
+            <var-decl name='' type-id='ac5ab5af' visibility='default' filepath='frameworks/native/libs/math/include/math/vec4.h' line='47' column='1'/>
           </data-member>
         </class-decl>
         <class-decl name='TVecAddOperators&lt;TMat44, float&gt;' visibility='default' size-in-bits='8' filepath='frameworks/native/libs/math/include/math/TVecHelpers.h' line='56' column='1' hash='1bcaddeb0a6b8a81' id='b7e0d79e'/>

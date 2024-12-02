@@ -614,6 +614,12 @@ public:
 /// A convenience typedef for a shared pointer to @ref corpus_diff.
 typedef shared_ptr<corpus_diff> corpus_diff_sptr;
 
+class function_type_diff;
+
+/// A convenience typedef for a shared pointer to @ref
+/// function_type_type_diff
+typedef shared_ptr<function_type_diff> function_type_diff_sptr;
+
 /// The context of the diff.  This type holds various bits of
 /// information that is going to be used throughout the diffing of two
 /// entities and the reporting that follows.
@@ -656,6 +662,15 @@ class diff_context
   set_or_get_canonical_diff_for(const type_or_decl_base_sptr first,
 				const type_or_decl_base_sptr second,
 				const diff_sptr canonical_diff);
+
+  diff_sptr
+  in_diff_cycle(const diff_sptr);
+
+    void
+  start_diff_cycle_detection(const diff_sptr);
+
+  void
+  stop_diff_cycle_detection(const diff_sptr);
 
 public:
   diff_context();
@@ -926,6 +941,11 @@ public:
   compute_diff(const class_decl_sptr	first,
 	       const class_decl_sptr	second,
 	       diff_context_sptr	ctxt);
+
+  friend function_type_diff_sptr
+  compute_diff(const function_type_sptr	first,
+	       const function_type_sptr	second,
+	       diff_context_sptr		ctxt);
 };//end struct diff_context.
 
 /// The abstraction of a change between two ABI artifacts, a.k.a an
@@ -2191,12 +2211,6 @@ fn_parm_diff_sptr
 compute_diff(const function_decl::parameter_sptr	first,
 	     const function_decl::parameter_sptr	second,
 	     diff_context_sptr				ctxt);
-
-class function_type_diff;
-
-/// A convenience typedef for a shared pointer to @ref
-/// function_type_type_diff
-typedef shared_ptr<function_type_diff> function_type_diff_sptr;
 
 /// Abstraction of a diff between two function types.
 class function_type_diff: public type_diff_base

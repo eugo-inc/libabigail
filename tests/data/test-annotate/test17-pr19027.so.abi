@@ -13151,6 +13151,57 @@
     <pointer-type-def type-id='type-id-2471' size-in-bits='64' hash='306a757d106bb83e' id='type-id-2479'/>
     <!-- would_substitute_feature_t* const -->
     <qualified-type-def type-id='type-id-2479' const='yes' hash='54a6bc3beb940a6c' id='type-id-2480'/>
+    <!-- bool (const hb_ot_shape_normalize_context_t*, hb_codepoint_t, hb_codepoint_t*, hb_codepoint_t*) -->
+    <function-type size-in-bits='64' hash='b27a9cdd027dfadf' id='type-id-2481'>
+      <!-- parameter of type 'const hb_ot_shape_normalize_context_t*' -->
+      <parameter type-id='type-id-2482'/>
+      <!-- parameter of type 'typedef hb_codepoint_t' -->
+      <parameter type-id='type-id-79'/>
+      <!-- parameter of type 'hb_codepoint_t*' -->
+      <parameter type-id='type-id-158'/>
+      <!-- parameter of type 'hb_codepoint_t*' -->
+      <parameter type-id='type-id-158'/>
+      <!-- bool -->
+      <return type-id='type-id-1'/>
+    </function-type>
+    <!-- bool (const hb_ot_shape_normalize_context_t*, hb_codepoint_t, hb_codepoint_t, hb_codepoint_t*) -->
+    <function-type size-in-bits='64' hash='460442cfda00ba34' id='type-id-2483'>
+      <!-- parameter of type 'const hb_ot_shape_normalize_context_t*' -->
+      <parameter type-id='type-id-2482'/>
+      <!-- parameter of type 'typedef hb_codepoint_t' -->
+      <parameter type-id='type-id-79'/>
+      <!-- parameter of type 'typedef hb_codepoint_t' -->
+      <parameter type-id='type-id-79'/>
+      <!-- parameter of type 'hb_codepoint_t*' -->
+      <parameter type-id='type-id-158'/>
+      <!-- bool -->
+      <return type-id='type-id-1'/>
+    </function-type>
+    <!-- void (const hb_ot_shape_plan_t*, hb_buffer_t*, hb_font_t*) -->
+    <function-type size-in-bits='64' hash='21d8fe8fe814c462' id='type-id-2484'>
+      <!-- parameter of type 'const hb_ot_shape_plan_t*' -->
+      <parameter type-id='type-id-2128'/>
+      <!-- parameter of type 'hb_buffer_t*' -->
+      <parameter type-id='type-id-155'/>
+      <!-- parameter of type 'hb_font_t*' -->
+      <parameter type-id='type-id-159'/>
+      <!-- void -->
+      <return type-id='type-id-68'/>
+    </function-type>
+    <!-- void (hb_ot_shape_planner_t*) -->
+    <function-type size-in-bits='64' hash='dc5167c294148cb0' id='type-id-2485'>
+      <!-- parameter of type 'hb_ot_shape_planner_t*' -->
+      <parameter type-id='type-id-2486'/>
+      <!-- void -->
+      <return type-id='type-id-68'/>
+    </function-type>
+    <!-- void* (const hb_ot_shape_plan_t*) -->
+    <function-type size-in-bits='64' hash='4a36e655affbf85c' id='type-id-2487'>
+      <!-- parameter of type 'const hb_ot_shape_plan_t*' -->
+      <parameter type-id='type-id-2128'/>
+      <!-- void* -->
+      <return type-id='type-id-19'/>
+    </function-type>
   </abi-instr>
   <abi-instr address-size='64' path='hb-ot-shape-complex-myanmar.cc' comp-dir-path='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src' language='LANG_C_plus_plus'>
   </abi-instr>
@@ -13162,42 +13213,42 @@
   </abi-instr>
   <abi-instr address-size='64' path='hb-ot-shape-fallback.cc' comp-dir-path='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src' language='LANG_C_plus_plus'>
     <!-- const OT::Coverage -->
-    <qualified-type-def type-id='type-id-2481' const='yes' id='type-id-2482'/>
+    <qualified-type-def type-id='type-id-2488' const='yes' id='type-id-2489'/>
     <!-- const OT::Coverage* -->
-    <pointer-type-def type-id='type-id-2482' size-in-bits='64' id='type-id-2483'/>
+    <pointer-type-def type-id='type-id-2489' size-in-bits='64' id='type-id-2490'/>
     <!-- const OT::Coverage* const -->
-    <qualified-type-def type-id='type-id-2483' const='yes' id='type-id-2484'/>
+    <qualified-type-def type-id='type-id-2490' const='yes' id='type-id-2491'/>
     <!-- namespace OT -->
     <namespace-decl name='OT'>
       <!-- struct OT::ArrayOf<OT::OffsetTo<OT::Coverage, OT::IntType<unsigned int, 4u> >, OT::IntType<short unsigned int, 2u> > -->
-      <class-decl name='ArrayOf&lt;OT::OffsetTo&lt;OT::Coverage, OT::IntType&lt;unsigned int, 4u&gt; &gt;, OT::IntType&lt;short unsigned int, 2u&gt; &gt;' is-struct='yes' visibility='default' hash='6e6e87e241f33019' id='type-id-2485'/>
+      <class-decl name='ArrayOf&lt;OT::OffsetTo&lt;OT::Coverage, OT::IntType&lt;unsigned int, 4u&gt; &gt;, OT::IntType&lt;short unsigned int, 2u&gt; &gt;' is-struct='yes' visibility='default' hash='6e6e87e241f33019' id='type-id-2492'/>
       <!-- struct OT::MarkGlyphSets -->
-      <class-decl name='MarkGlyphSets' is-struct='yes' visibility='default' hash='4bc8e5d6065de915' id='type-id-2486'>
+      <class-decl name='MarkGlyphSets' is-struct='yes' visibility='default' hash='4bc8e5d6065de915' id='type-id-2493'>
       </class-decl>
       <!-- struct OT::MarkGlyphSetsFormat1 -->
-      <class-decl name='MarkGlyphSetsFormat1' is-struct='yes' visibility='default' hash='f760d5c2157c9116' id='type-id-2487'/>
+      <class-decl name='MarkGlyphSetsFormat1' is-struct='yes' visibility='default' hash='f760d5c2157c9116' id='type-id-2494'/>
       <!-- struct OT::OffsetTo<OT::Coverage, OT::IntType<unsigned int, 4u> > -->
-      <class-decl name='OffsetTo&lt;OT::Coverage, OT::IntType&lt;unsigned int, 4u&gt; &gt;' is-struct='yes' visibility='default' hash='92bf9ece2ca4d702' id='type-id-2488'/>
+      <class-decl name='OffsetTo&lt;OT::Coverage, OT::IntType&lt;unsigned int, 4u&gt; &gt;' is-struct='yes' visibility='default' hash='92bf9ece2ca4d702' id='type-id-2495'/>
       <!-- struct OT::OffsetTo<OT::MarkGlyphSets, OT::IntType<short unsigned int, 2u> > -->
-      <class-decl name='OffsetTo&lt;OT::MarkGlyphSets, OT::IntType&lt;short unsigned int, 2u&gt; &gt;' is-struct='yes' visibility='default' hash='6113acca4aab0745' id='type-id-2489'/>
+      <class-decl name='OffsetTo&lt;OT::MarkGlyphSets, OT::IntType&lt;short unsigned int, 2u&gt; &gt;' is-struct='yes' visibility='default' hash='6113acca4aab0745' id='type-id-2496'/>
       <!-- struct OT::Coverage -->
-      <class-decl name='Coverage' is-struct='yes' visibility='default' is-declaration-only='yes' id='type-id-2481'/>
+      <class-decl name='Coverage' is-struct='yes' visibility='default' is-declaration-only='yes' id='type-id-2488'/>
       <!-- struct OT::Supplier<OT::OffsetTo<OT::Coverage, OT::IntType<unsigned int, 4u> > > -->
-      <class-decl name='Supplier&lt;OT::OffsetTo&lt;OT::Coverage, OT::IntType&lt;unsigned int, 4u&gt; &gt; &gt;' is-struct='yes' visibility='default' is-declaration-only='yes' id='type-id-2490'/>
+      <class-decl name='Supplier&lt;OT::OffsetTo&lt;OT::Coverage, OT::IntType&lt;unsigned int, 4u&gt; &gt; &gt;' is-struct='yes' visibility='default' is-declaration-only='yes' id='type-id-2497'/>
       <!-- struct OT::Supplier<OT::RangeRecord> -->
-      <class-decl name='Supplier&lt;OT::RangeRecord&gt;' is-struct='yes' visibility='default' is-declaration-only='yes' id='type-id-2491'/>
+      <class-decl name='Supplier&lt;OT::RangeRecord&gt;' is-struct='yes' visibility='default' is-declaration-only='yes' id='type-id-2498'/>
     </namespace-decl>
   </abi-instr>
   <abi-instr address-size='64' path='hb-ot-shape-normalize.cc' comp-dir-path='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src' language='LANG_C_plus_plus'>
   </abi-instr>
   <abi-instr address-size='64' path='hb-ot-shape.cc' comp-dir-path='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src' language='LANG_C_plus_plus'>
     <!-- char[8] -->
-    <array-type-def dimensions='1' type-id='type-id-2' size-in-bits='64' hash='e1c8b625c73024c4' id='type-id-2492'>
+    <array-type-def dimensions='1' type-id='type-id-2' size-in-bits='64' hash='e1c8b625c73024c4' id='type-id-2499'>
       <!-- <anonymous range>[8] -->
       <subrange length='8' lower-bound='0' upper-bound='7' type-id='type-id-4' size-in-bits='64' is-anonymous='yes' hash='6e87a8ff484907ad' id='type-id-70'/>
     </array-type-def>
     <!-- enum hb_ot_shape_normalization_mode_t -->
-    <enum-decl name='hb_ot_shape_normalization_mode_t' size-in-bits='32' alignment-in-bits='32' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-normalize-private.hh' line='38' column='1' hash='f3f432018a30d84b' id='type-id-2493'>
+    <enum-decl name='hb_ot_shape_normalization_mode_t' size-in-bits='32' alignment-in-bits='32' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-normalize-private.hh' line='38' column='1' hash='f3f432018a30d84b' id='type-id-2500'>
       <underlying-type type-id='type-id-7'/>
       <enumerator name='HB_OT_SHAPE_NORMALIZATION_MODE_NONE' value='0'/>
       <enumerator name='HB_OT_SHAPE_NORMALIZATION_MODE_DECOMPOSED' value='1'/>
@@ -13206,7 +13257,7 @@
       <enumerator name='HB_OT_SHAPE_NORMALIZATION_MODE_DEFAULT' value='2'/>
     </enum-decl>
     <!-- enum hb_ot_shape_zero_width_marks_type_t -->
-    <enum-decl name='hb_ot_shape_zero_width_marks_type_t' size-in-bits='32' alignment-in-bits='32' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='42' column='1' hash='d7144d84f3f61f6f' id='type-id-2494'>
+    <enum-decl name='hb_ot_shape_zero_width_marks_type_t' size-in-bits='32' alignment-in-bits='32' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='42' column='1' hash='d7144d84f3f61f6f' id='type-id-2501'>
       <underlying-type type-id='type-id-7'/>
       <enumerator name='HB_OT_SHAPE_ZERO_WIDTH_MARKS_NONE' value='0'/>
       <enumerator name='HB_OT_SHAPE_ZERO_WIDTH_MARKS_BY_UNICODE_LATE' value='1'/>
@@ -13215,22 +13266,22 @@
       <enumerator name='HB_OT_SHAPE_ZERO_WIDTH_MARKS_DEFAULT' value='1'/>
     </enum-decl>
     <!-- struct hb_ot_complex_shaper_t -->
-    <class-decl name='hb_ot_complex_shaper_t' is-struct='yes' visibility='default' size-in-bits='704' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='69' column='1' hash='a6d0f199d0d50c4e' id='type-id-2495'>
+    <class-decl name='hb_ot_complex_shaper_t' is-struct='yes' visibility='default' size-in-bits='704' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='69' column='1' hash='a6d0f199d0d50c4e' id='type-id-2502'>
       <data-member access='public' layout-offset-in-bits='0'>
         <!-- char hb_ot_complex_shaper_t::name[8] -->
-        <var-decl name='name' type-id='type-id-2492' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='70' column='1'/>
+        <var-decl name='name' type-id='type-id-2499' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='70' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='64'>
         <!-- void (* hb_ot_complex_shaper_t::collect_features)(hb_ot_shape_planner_t*) -->
-        <var-decl name='collect_features' type-id='type-id-2496' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='77' column='1'/>
+        <var-decl name='collect_features' type-id='type-id-2503' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='77' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='128'>
         <!-- void (* hb_ot_complex_shaper_t::override_features)(hb_ot_shape_planner_t*) -->
-        <var-decl name='override_features' type-id='type-id-2496' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='85' column='1'/>
+        <var-decl name='override_features' type-id='type-id-2503' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='85' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='192'>
         <!-- void* (* hb_ot_complex_shaper_t::data_create)(const hb_ot_shape_plan_t*) -->
-        <var-decl name='data_create' type-id='type-id-2497' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='93' column='1'/>
+        <var-decl name='data_create' type-id='type-id-2504' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='93' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='256'>
         <!-- void (* hb_ot_complex_shaper_t::data_destroy)(void*) -->
@@ -13238,27 +13289,27 @@
       </data-member>
       <data-member access='public' layout-offset-in-bits='320'>
         <!-- void (* hb_ot_complex_shaper_t::preprocess_text)(const hb_ot_shape_plan_t*, hb_buffer_t*, hb_font_t*) -->
-        <var-decl name='preprocess_text' type-id='type-id-2498' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='111' column='1'/>
+        <var-decl name='preprocess_text' type-id='type-id-2505' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='111' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='384'>
         <!-- hb_ot_shape_normalization_mode_t hb_ot_complex_shaper_t::normalization_preference -->
-        <var-decl name='normalization_preference' type-id='type-id-2493' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='114' column='1'/>
+        <var-decl name='normalization_preference' type-id='type-id-2500' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='114' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='448'>
         <!-- bool (* hb_ot_complex_shaper_t::decompose)(const hb_ot_shape_normalize_context_t*, hb_codepoint_t, hb_codepoint_t*, hb_codepoint_t*) -->
-        <var-decl name='decompose' type-id='type-id-2499' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='123' column='1'/>
+        <var-decl name='decompose' type-id='type-id-2506' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='123' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='512'>
         <!-- bool (* hb_ot_complex_shaper_t::compose)(const hb_ot_shape_normalize_context_t*, hb_codepoint_t, hb_codepoint_t, hb_codepoint_t*) -->
-        <var-decl name='compose' type-id='type-id-2500' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='132' column='1'/>
+        <var-decl name='compose' type-id='type-id-2507' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='132' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='576'>
         <!-- void (* hb_ot_complex_shaper_t::setup_masks)(const hb_ot_shape_plan_t*, hb_buffer_t*, hb_font_t*) -->
-        <var-decl name='setup_masks' type-id='type-id-2498' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='142' column='1'/>
+        <var-decl name='setup_masks' type-id='type-id-2505' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='142' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='640'>
         <!-- hb_ot_shape_zero_width_marks_type_t hb_ot_complex_shaper_t::zero_width_marks -->
-        <var-decl name='zero_width_marks' type-id='type-id-2494' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='144' column='1'/>
+        <var-decl name='zero_width_marks' type-id='type-id-2501' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-complex-private.hh' line='144' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='672'>
         <!-- bool hb_ot_complex_shaper_t::fallback_position -->
@@ -13266,7 +13317,7 @@
       </data-member>
     </class-decl>
     <!-- struct hb_ot_shape_normalize_context_t -->
-    <class-decl name='hb_ot_shape_normalize_context_t' is-struct='yes' visibility='default' size-in-bits='384' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-normalize-private.hh' line='53' column='1' hash='8c0fc005e813dbe9' id='type-id-2501'>
+    <class-decl name='hb_ot_shape_normalize_context_t' is-struct='yes' visibility='default' size-in-bits='384' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-normalize-private.hh' line='53' column='1' hash='8c0fc005e813dbe9' id='type-id-2508'>
       <data-member access='public' layout-offset-in-bits='0'>
         <!-- const hb_ot_shape_plan_t* hb_ot_shape_normalize_context_t::plan -->
         <var-decl name='plan' type-id='type-id-2128' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-normalize-private.hh' line='54' column='1'/>
@@ -13285,15 +13336,15 @@
       </data-member>
       <data-member access='public' layout-offset-in-bits='256'>
         <!-- bool (* hb_ot_shape_normalize_context_t::decompose)(const hb_ot_shape_normalize_context_t*, hb_codepoint_t, hb_codepoint_t*, hb_codepoint_t*) -->
-        <var-decl name='decompose' type-id='type-id-2499' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-normalize-private.hh' line='61' column='1'/>
+        <var-decl name='decompose' type-id='type-id-2506' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-normalize-private.hh' line='61' column='1'/>
       </data-member>
       <data-member access='public' layout-offset-in-bits='320'>
         <!-- bool (* hb_ot_shape_normalize_context_t::compose)(const hb_ot_shape_normalize_context_t*, hb_codepoint_t, hb_codepoint_t, hb_codepoint_t*) -->
-        <var-decl name='compose' type-id='type-id-2500' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-normalize-private.hh' line='65' column='1'/>
+        <var-decl name='compose' type-id='type-id-2507' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-normalize-private.hh' line='65' column='1'/>
       </data-member>
     </class-decl>
     <!-- struct hb_ot_shape_planner_t -->
-    <class-decl name='hb_ot_shape_planner_t' is-struct='yes' visibility='default' size-in-bits='10624' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-private.hh' line='66' column='1' hash='a8984369dd72012f' id='type-id-2502'>
+    <class-decl name='hb_ot_shape_planner_t' is-struct='yes' visibility='default' size-in-bits='10624' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-private.hh' line='66' column='1' hash='a8984369dd72012f' id='type-id-2509'>
       <data-member access='public' layout-offset-in-bits='0'>
         <!-- hb_face_t* hb_ot_shape_planner_t::face -->
         <var-decl name='face' type-id='type-id-168' visibility='default' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape-private.hh' line='68' column='1'/>
@@ -13312,47 +13363,47 @@
       </data-member>
     </class-decl>
     <!-- bool (*)(const hb_ot_shape_normalize_context_t*, hb_codepoint_t, hb_codepoint_t*, hb_codepoint_t*) -->
-    <pointer-type-def type-id='type-id-2503' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-2499'/>
+    <pointer-type-def type-id='type-id-2481' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-2506'/>
     <!-- bool (*)(const hb_ot_shape_normalize_context_t*, hb_codepoint_t, hb_codepoint_t, hb_codepoint_t*) -->
-    <pointer-type-def type-id='type-id-2504' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-2500'/>
+    <pointer-type-def type-id='type-id-2483' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-2507'/>
     <!-- const hb_ot_complex_shaper_t -->
-    <qualified-type-def type-id='type-id-2495' const='yes' hash='51a88e4e7a0f1344' id='type-id-2505'/>
+    <qualified-type-def type-id='type-id-2502' const='yes' hash='51a88e4e7a0f1344' id='type-id-2510'/>
     <!-- const hb_ot_complex_shaper_t* -->
-    <pointer-type-def type-id='type-id-2505' size-in-bits='64' hash='18e3fc8b4f62d1ed' id='type-id-2251'/>
+    <pointer-type-def type-id='type-id-2510' size-in-bits='64' hash='18e3fc8b4f62d1ed' id='type-id-2251'/>
     <!-- const hb_ot_shape_normalize_context_t -->
-    <qualified-type-def type-id='type-id-2501' const='yes' hash='c03e8c79aa24b0f8' id='type-id-2506'/>
+    <qualified-type-def type-id='type-id-2508' const='yes' hash='c03e8c79aa24b0f8' id='type-id-2511'/>
     <!-- const hb_ot_shape_normalize_context_t* -->
-    <pointer-type-def type-id='type-id-2506' size-in-bits='64' hash='2c6523261251a21a' id='type-id-2507'/>
+    <pointer-type-def type-id='type-id-2511' size-in-bits='64' hash='2c6523261251a21a' id='type-id-2482'/>
     <!-- const hb_ot_shape_plan_t* const -->
-    <qualified-type-def type-id='type-id-2128' const='yes' hash='abbdf7a2c2908057' id='type-id-2508'/>
+    <qualified-type-def type-id='type-id-2128' const='yes' hash='abbdf7a2c2908057' id='type-id-2512'/>
     <!-- const hb_ot_shape_planner_t -->
-    <qualified-type-def type-id='type-id-2502' const='yes' hash='178432f88f0f563a' id='type-id-2509'/>
+    <qualified-type-def type-id='type-id-2509' const='yes' hash='178432f88f0f563a' id='type-id-2513'/>
     <!-- const hb_ot_shape_planner_t& -->
-    <reference-type-def kind='lvalue' type-id='type-id-2509' size-in-bits='64' hash='7f1aa0576fd6216c' id='type-id-2510'/>
+    <reference-type-def kind='lvalue' type-id='type-id-2513' size-in-bits='64' hash='7f1aa0576fd6216c' id='type-id-2514'/>
     <!-- const hb_prealloced_array_t<hb_ot_map_t::feature_map_t, 8u>* const -->
-    <qualified-type-def type-id='type-id-2130' const='yes' hash='5f3e45a93e420344' id='type-id-2511'/>
+    <qualified-type-def type-id='type-id-2130' const='yes' hash='5f3e45a93e420344' id='type-id-2515'/>
     <!-- const hb_shape_plan_t -->
-    <qualified-type-def type-id='type-id-245' const='yes' hash='c1f9536b0e83fd3e#2' id='type-id-2512'/>
+    <qualified-type-def type-id='type-id-245' const='yes' hash='c1f9536b0e83fd3e#2' id='type-id-2516'/>
     <!-- const hb_shape_plan_t* -->
-    <pointer-type-def type-id='type-id-2512' size-in-bits='64' hash='d9634298072e9a12#2' id='type-id-2513'/>
+    <pointer-type-def type-id='type-id-2516' size-in-bits='64' hash='d9634298072e9a12#2' id='type-id-2517'/>
     <!-- hb_ot_shape_plan_t& -->
-    <reference-type-def kind='lvalue' type-id='type-id-2126' size-in-bits='64' hash='1ebc46f82a631362' id='type-id-2514'/>
+    <reference-type-def kind='lvalue' type-id='type-id-2126' size-in-bits='64' hash='1ebc46f82a631362' id='type-id-2518'/>
     <!-- hb_ot_shape_plan_t* -->
-    <pointer-type-def type-id='type-id-2126' size-in-bits='64' hash='4e002af5eb1c8523' id='type-id-2515'/>
+    <pointer-type-def type-id='type-id-2126' size-in-bits='64' hash='4e002af5eb1c8523' id='type-id-2519'/>
     <!-- hb_ot_shape_plan_t* const -->
-    <qualified-type-def type-id='type-id-2515' const='yes' hash='aad2c8819a87f8c8' id='type-id-2516'/>
+    <qualified-type-def type-id='type-id-2519' const='yes' hash='aad2c8819a87f8c8' id='type-id-2520'/>
     <!-- hb_ot_shape_planner_t& -->
-    <reference-type-def kind='lvalue' type-id='type-id-2502' size-in-bits='64' hash='6d4a5f157af76535' id='type-id-2517'/>
+    <reference-type-def kind='lvalue' type-id='type-id-2509' size-in-bits='64' hash='6d4a5f157af76535' id='type-id-2521'/>
     <!-- hb_ot_shape_planner_t* -->
-    <pointer-type-def type-id='type-id-2502' size-in-bits='64' hash='558ad2bc3d033d4a' id='type-id-2518'/>
+    <pointer-type-def type-id='type-id-2509' size-in-bits='64' hash='558ad2bc3d033d4a' id='type-id-2486'/>
     <!-- hb_ot_shape_planner_t* const -->
-    <qualified-type-def type-id='type-id-2518' const='yes' hash='9a2199617525e9a9' id='type-id-2519'/>
+    <qualified-type-def type-id='type-id-2486' const='yes' hash='9a2199617525e9a9' id='type-id-2522'/>
     <!-- void (*)(const hb_ot_shape_plan_t*, hb_buffer_t*, hb_font_t*) -->
-    <pointer-type-def type-id='type-id-2520' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-2498'/>
+    <pointer-type-def type-id='type-id-2484' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-2505'/>
     <!-- void (*)(hb_ot_shape_planner_t*) -->
-    <pointer-type-def type-id='type-id-2521' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-2496'/>
+    <pointer-type-def type-id='type-id-2485' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-2503'/>
     <!-- void* (*)(const hb_ot_shape_plan_t*) -->
-    <pointer-type-def type-id='type-id-2522' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-2497'/>
+    <pointer-type-def type-id='type-id-2487' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-2504'/>
     <!-- void hb_ot_shape_plan_collect_lookups(hb_shape_plan_t*, hb_tag_t, hb_set_t*) -->
     <function-decl name='hb_ot_shape_plan_collect_lookups' mangled-name='hb_ot_shape_plan_collect_lookups' filepath='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src/hb-ot-shape.cc' line='740' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='hb_ot_shape_plan_collect_lookups' hash='5e38b65a49d239db'>
       <!-- parameter of type 'hb_shape_plan_t*' -->
@@ -13379,57 +13430,6 @@
       <!-- void -->
       <return type-id='type-id-68'/>
     </function-decl>
-    <!-- bool (const hb_ot_shape_normalize_context_t*, hb_codepoint_t, hb_codepoint_t*, hb_codepoint_t*) -->
-    <function-type size-in-bits='64' hash='b27a9cdd027dfadf' id='type-id-2503'>
-      <!-- parameter of type 'const hb_ot_shape_normalize_context_t*' -->
-      <parameter type-id='type-id-2507'/>
-      <!-- parameter of type 'typedef hb_codepoint_t' -->
-      <parameter type-id='type-id-79'/>
-      <!-- parameter of type 'hb_codepoint_t*' -->
-      <parameter type-id='type-id-158'/>
-      <!-- parameter of type 'hb_codepoint_t*' -->
-      <parameter type-id='type-id-158'/>
-      <!-- bool -->
-      <return type-id='type-id-1'/>
-    </function-type>
-    <!-- bool (const hb_ot_shape_normalize_context_t*, hb_codepoint_t, hb_codepoint_t, hb_codepoint_t*) -->
-    <function-type size-in-bits='64' hash='460442cfda00ba34' id='type-id-2504'>
-      <!-- parameter of type 'const hb_ot_shape_normalize_context_t*' -->
-      <parameter type-id='type-id-2507'/>
-      <!-- parameter of type 'typedef hb_codepoint_t' -->
-      <parameter type-id='type-id-79'/>
-      <!-- parameter of type 'typedef hb_codepoint_t' -->
-      <parameter type-id='type-id-79'/>
-      <!-- parameter of type 'hb_codepoint_t*' -->
-      <parameter type-id='type-id-158'/>
-      <!-- bool -->
-      <return type-id='type-id-1'/>
-    </function-type>
-    <!-- void (const hb_ot_shape_plan_t*, hb_buffer_t*, hb_font_t*) -->
-    <function-type size-in-bits='64' hash='21d8fe8fe814c462' id='type-id-2520'>
-      <!-- parameter of type 'const hb_ot_shape_plan_t*' -->
-      <parameter type-id='type-id-2128'/>
-      <!-- parameter of type 'hb_buffer_t*' -->
-      <parameter type-id='type-id-155'/>
-      <!-- parameter of type 'hb_font_t*' -->
-      <parameter type-id='type-id-159'/>
-      <!-- void -->
-      <return type-id='type-id-68'/>
-    </function-type>
-    <!-- void (hb_ot_shape_planner_t*) -->
-    <function-type size-in-bits='64' hash='dc5167c294148cb0' id='type-id-2521'>
-      <!-- parameter of type 'hb_ot_shape_planner_t*' -->
-      <parameter type-id='type-id-2518'/>
-      <!-- void -->
-      <return type-id='type-id-68'/>
-    </function-type>
-    <!-- void* (const hb_ot_shape_plan_t*) -->
-    <function-type size-in-bits='64' hash='4a36e655affbf85c' id='type-id-2522'>
-      <!-- parameter of type 'const hb_ot_shape_plan_t*' -->
-      <parameter type-id='type-id-2128'/>
-      <!-- void* -->
-      <return type-id='type-id-19'/>
-    </function-type>
   </abi-instr>
   <abi-instr address-size='64' path='hb-ot-tag.cc' comp-dir-path='/tmp/legendre/spack-stage/spack-stage-04g73E/harfbuzz-0.9.37/src' language='LANG_C_plus_plus'>
     <!-- hb_tag_t* -->

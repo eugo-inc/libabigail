@@ -20,6 +20,7 @@
 // <headers defining libabigail's API go under here>
 #include <memory>
 #include <unordered_set>
+
 ABG_BEGIN_EXPORT_DECLARATIONS
 
 #include "abg-hash.h"
@@ -165,6 +166,40 @@ typedef unordered_map<const diff*, artifact_sptr_set_type,
 		      diff_hash, diff_equal>
 diff_artifact_set_map_type;
 
+
+/// Hasher for @ref diff_sptr.
+///
+/// This hasher hashes two equivalent diff nodes equal.
+struct diff_sptr_equivalent_hasher
+{
+  /// The actual hashing functor.
+  uint64_t
+  operator()(const diff_sptr& t) const
+  {
+    hash_t h;
+    if (!t.get())
+      return *h;
+    h = hashing::hash(reinterpret_cast<uint64_t>(t->first_subject().get()));
+    hash_t h1 = hashing::hash(reinterpret_cast<uint64_t>(t->second_subject().get()));
+    h = hashing::combine_hashes(h, h1);
+    return *h;
+  }
+}; // end struct diff_sptr_equivalent_hasher
+
+struct diff_sptr_equivalent
+{
+  bool
+  operator()(diff_sptr l, diff_sptr r) const
+  {
+    return (l->first_subject() == r->first_subject()
+	    && l->second_subject() == r->second_subject());
+  }
+}; //end struct diff_sptr_equivalent
+
+typedef unordered_set<diff_sptr,
+		      diff_sptr_equivalent_hasher,
+		      diff_sptr_equivalent> diff_cycle_detector_type;
+
 /// The private member (pimpl) for @ref diff_context.
 struct diff_context::priv
 {
@@ -172,7 +207,8 @@ struct diff_context::priv
   reporter_base_sptr			reporter_;
   types_or_decls_diff_map_type		types_or_decls_diff_map;
   unordered_diff_sptr_set		live_diffs_;
-  vector<diff_sptr>			canonical_diffs;
+  vector<diff_sptr>			canonical_diffs_;
+  diff_cycle_detector_type		diff_cycle_detector_;
   vector<filtering::filter_base_sptr>	filters_;
   // All the suppressions specifications are stored in this data
   // member.

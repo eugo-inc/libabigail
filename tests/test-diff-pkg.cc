@@ -779,7 +779,8 @@ static InOutSpec in_out_specs[] =
     "",
     "data/test-diff-pkg/libgm2-debuginfo-14.2.1-1.fc40.x86_64.rpm, "
     "data/test-diff-pkg/gcc-debuginfo-14.2.1-1.fc40.x86_64.rpm",
-    "data/test-diff-pkg/libgm2-debuginfo-14.2.1-1.fc40.x86_64.rpm",
+    "data/test-diff-pkg/libgm2-debuginfo-14.2.1-1.fc40.x86_64.rpm, "
+    "data/test-diff-pkg/gcc-debuginfo-14.2.1-1.fc40.x86_64.rpm",
     "",
     "",
     "data/test-diff-pkg/libgm2-14.2.1-1.fc40.x86_64-self-check-report.txt",
@@ -1297,10 +1298,13 @@ struct test_task : public abigail::workers::task
 
     if (abipkgdiff_ok)
       {
-	cmd = "diff -u " + ref_abi_diff_report_path + " "
+	string diff_cmd = "diff -u " + ref_abi_diff_report_path + " "
 	  + out_abi_diff_report_path;
-	if (system(cmd.c_str()))
-	  is_ok = false;
+	if (system(diff_cmd.c_str()))
+	  {
+	    is_ok = false;
+	    error_message = "Command failed: " + cmd;
+	  }
       }
     else
       is_ok = false;

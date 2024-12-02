@@ -5138,6 +5138,7 @@ operator<<(std::ostream& o, decl_base::visibility v)
       r = "internal";
       break;
     }
+  o << r;
   return o;
 }
 
