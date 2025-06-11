@@ -2727,4 +2727,14 @@ test-symtab/kernel-modversions/one_of_each.ko \
 \
 test-abidb/abidb2client.c \
 test-abidb/abidb2so.c \
-test-abidb/abidb2soBAD.c
+test-abidb/abidb2soBAD.c \
+\
+test-abidb1/ld-linux-x86-64.so.2 \
+test-abidb1/libc.so.6 \
+test-abidb1/libcap.so.2 \
+test-abidb1/libpcre2-8.so.0 \
+test-abidb1/libselinux.so.1 \
+test-abidb1/libtinfo.so.6 \
+test-abidb1/ls \
+test-abidb1/make \
+test-abidb1/sh

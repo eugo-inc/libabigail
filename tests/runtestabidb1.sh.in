@@ -17,6 +17,9 @@ type $toolsdir/abidw && ABIDW=$toolsdir/abidw
 type $toolsdir/abidiff && ABIDIFF=$toolsdir/abidiff
 type $toolssrcdir/abidb && ABIDB=$toolssrcdir/abidb
 datadir=@abs_top_srcdir@/tests/data
+outdatadir=@abs_top_builddir@/tests/data
+tests_dirname=test-abidb1
+testsdir=$datadir/$tests_dirname
 
 set -x
 set -e
@@ -37,9 +40,10 @@ git config  user.name "John Tester Doe"
 
 # Run a quick test against the local distribution, presumed via debuginfod
 unset DEBUGINFOD_VERBOSE DEBUGINFOD_PROGRESS
-for targetbin in /bin/sh /bin/ls /bin/make
+for targetbin in $testsdir/sh $testsdir/ls $testsdir/make
 do
     debuginfod-find debuginfo "$targetbin" || continue # skip if debuginfo not available or file does not exist
+    LD_LIBRARY_PATH=$testsdir
     for solib in `ldd "$targetbin" | grep -F '=>' | awk '{print $3}'`;
     do
         $ABIDB --loglevel=debug --git $gitdir --submit "$solib"
