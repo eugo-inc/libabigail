@@ -1,6 +1,7 @@
 ## SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 lib_LTLIBRARIES=libabigail.la
 libabigaildir=$(libdir)
+LIBABIGAIL_LINKER_SCRIPT=$(abs_top_srcdir)/linker-scripts/libabigail.so.linker-script.txt
 
 AM_CXXFLAGS = $(VISIBILITY_FLAGS)
 
@@ -53,7 +54,7 @@ libabigail_la_SOURCES += abg-btf-reader.cc
 endif
 
 libabigail_la_LIBADD = $(DEPS_LIBS)
-libabigail_la_LDFLAGS = -lpthread -Wl,--as-needed -no-undefined -version-info $(LIBABIGAIL_SO_CURRENT):$(LIBABIGAIL_SO_REVISION):$(LIBABIGAIL_SO_AGE)
+libabigail_la_LDFLAGS = -lpthread -Wl,--version-script=$(LIBABIGAIL_LINKER_SCRIPT) -Wl,--as-needed -no-undefined -version-info $(LIBABIGAIL_SO_CURRENT):$(LIBABIGAIL_SO_REVISION):$(LIBABIGAIL_SO_AGE)
 
 CUSTOM_MACROS = -DABIGAIL_ROOT_SYSTEM_LIBDIR=\"${libdir}\"
 
