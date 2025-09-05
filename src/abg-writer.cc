@@ -905,8 +905,12 @@ static bool write_function_type(const function_type_sptr&,
 				write_context&, unsigned);
 static bool write_member_type_opening_tag(const type_base_sptr&,
 					  write_context&, unsigned);
+static bool write_member_function_opening_tag(const function_decl_sptr&,
+					      write_context&, unsigned);
 static bool write_member_type(const type_base_sptr&,
 			      write_context&, unsigned);
+static bool write_member_function(const function_decl_sptr&,
+				  write_context&, unsigned);
 static bool write_class_decl_opening_tag(const class_decl_sptr&, const string&,
 					 write_context&, unsigned, bool);
 static bool write_class_decl(const class_decl_sptr&,
@@ -2136,11 +2140,20 @@ write_decl_in_scope(const decl_base_sptr&	decl,
 					   /*prepare_to_handle_empty=*/false);
 	      closing_tags.push("</class-decl>");
 	      closing_indents.push(indent);
-
 	      unsigned nb_ws = get_indent_to_level(ctxt, indent, 1);
-	      write_member_type_opening_tag(type, ctxt, nb_ws);
 	      indent = nb_ws;
-	      closing_tags.push("</member-type>");
+	      if (type)
+		{
+		  write_member_type_opening_tag(type, ctxt, nb_ws);
+		  write_type(type, ctxt, indent + 1);
+		  closing_tags.push("</member-type>");
+		}
+	      else if (function_decl_sptr fn_decl = is_function_decl(decl))
+		{
+		  write_member_function_opening_tag(fn_decl, ctxt, nb_ws);
+		  write_member_function(fn_decl, ctxt, indent + 1);
+		  closing_tags.push("</member-function>");
+		}
 	      closing_indents.push(nb_ws);
 	    }
 
@@ -2170,9 +2183,17 @@ write_decl_in_scope(const decl_base_sptr&	decl,
 	      closing_indents.push(nb_ws);
 	    }
 	}
+      else if (function_decl* f = is_function_decl(*i))
+	{
+	  function_decl_sptr fn(f, noop_deleter());
+	  if (!ctxt.decl_is_emitted(fn))
+	    write_member_function(fn, ctxt,
+				  get_indent_to_level(ctxt,indent, 1));
+	}
       else
-	// We should never reach this point.
-	abort();
+	// What other kind of decls can we emit?  Let's assume we
+	// should never reach this point for now ...
+	ABG_ASSERT_NOT_REACHED;
       indent += c.get_xml_element_indent();
     }
 
@@ -3635,6 +3656,25 @@ write_function_decl(const function_decl_sptr& decl, write_context& ctxt,
 
   o << ">\n";
 
+  const config &c = ctxt.get_config();
+  function_decl* fn = decl.get();
+  for (; fn; fn = is_function_decl(fn->get_original_artefact()))
+    {
+      write_canonical_types_of_scope(*fn, ctxt,
+				     indent + c.get_xml_element_indent());
+
+      const scope_decl::declarations& decls = fn->get_sorted_member_decls();
+      for (const auto& d :decls)
+	{
+	  if (type_base_sptr t = is_type(d))
+	    if (ctxt.type_is_emitted(t))
+	      // This type has already been emitted to the current
+	      // translation unit so do not emit it again.
+	      continue;
+	  write_decl(d, ctxt, indent + c.get_xml_element_indent());
+	}
+    }
+
   write_fn_parm_and_return_types(decl->get_type(),
 				 skip_first_parm,
 				 ctxt, indent);
@@ -3701,6 +3741,96 @@ write_function_type(const function_type_sptr& fun_type,
   do_indent(o, indent);
 
   o << "</function-type>\n";
+
+  return true;
+}
+
+/// Write the opening tag of a member-function XML element
+/// representing a member function.
+///
+/// @param @fn_decl the member function to emit the opening tag for.
+///
+/// @param ctxt the write context to consider.
+///
+/// @param indent the number of white space indentation to use.
+///
+/// @return true iff the opening tag was emitted.
+static bool
+write_member_function_opening_tag(const function_decl_sptr& fn_decl,
+				  write_context& ctxt, unsigned indent)
+{
+  if (!fn_decl || !is_member_function(fn_decl))
+    return false;
+
+  ostream& o = ctxt.get_ostream();
+
+  do_indent_to_level(ctxt, indent, 0);
+
+  o << "<member-function";
+  write_access(get_member_access_specifier(fn_decl), o);
+  write_cdtor_const_static(get_member_function_is_ctor(fn_decl),
+			   get_member_function_is_dtor(fn_decl),
+			   get_member_function_is_const(fn_decl),
+			   get_member_is_static(fn_decl),
+			   o);
+  if (get_member_function_is_virtual(fn_decl))
+    write_voffset(fn_decl, o);
+  o << ">\n";
+
+  return true;
+}
+
+/// Write the closing tag of a member-function XML element
+/// representing a member function.
+///
+/// @param @fn_decl the member function to emit the closing tag for.
+///
+/// @param ctxt the write context to consider.
+///
+/// @param indent the number of white space indentation to use.
+///
+/// @return true iff the closing tag was emitted.
+static bool
+write_member_function_closing_tag(const function_decl_sptr& fn_decl,
+				  write_context& ctxt, unsigned indent)
+{
+  if (!fn_decl || !is_member_function(fn_decl))
+    return false;
+
+  ostream& o = ctxt.get_ostream();
+
+  do_indent_to_level(ctxt, indent, 0);
+  o << "</member-function>\n";
+
+  return true;
+}
+
+/// Emit the XML element for a member function.
+///
+/// @param fn_decl the function decl to write the XML element for.
+///
+/// @param ctxt the write context to consider.
+///
+/// @param indent the number of white space indentation to use.
+///
+/// @return true iff the function emitted the XML element for the
+/// member function.
+static bool
+write_member_function(const function_decl_sptr& fn_decl,
+		      write_context& ctxt, unsigned indent)
+{
+  if (!fn_decl || !is_member_function(fn_decl))
+    return false;
+
+  write_member_function_opening_tag(fn_decl, ctxt,
+				    get_indent_to_level(ctxt, indent, 0));
+
+  write_function_decl(fn_decl, ctxt,
+		      /*skip_first_parameter=*/false,
+		      get_indent_to_level(ctxt, indent, 1));
+
+  write_member_function_closing_tag(fn_decl, ctxt,
+				    get_indent_to_level(ctxt, indent, 0));
 
   return true;
 }
@@ -4014,22 +4144,7 @@ write_class_decl(const class_decl_sptr& d,
 
 	  ABG_ASSERT(!get_member_function_is_virtual(fn));
 
-	  do_indent(o, nb_ws);
-	  o << "<member-function";
-	  write_access(get_member_access_specifier(fn), o);
-	  write_cdtor_const_static( get_member_function_is_ctor(fn),
-				    get_member_function_is_dtor(fn),
-				    get_member_function_is_const(fn),
-				    get_member_is_static(fn),
-				    o);
-	  o << ">\n";
-
-	  write_function_decl(fn, ctxt,
-			      /*skip_first_parameter=*/false,
-			      get_indent_to_level(ctxt, indent, 2));
-
-	  do_indent_to_level(ctxt, indent, 1);
-	  o << "</member-function>\n";
+	  write_member_function(fn, ctxt, get_indent_to_level(ctxt, indent, 1));
 	}
 
       for (class_decl::member_functions::const_iterator f =
@@ -4041,23 +4156,7 @@ write_class_decl(const class_decl_sptr& d,
 
 	  ABG_ASSERT(get_member_function_is_virtual(fn));
 
-	  do_indent(o, nb_ws);
-	  o << "<member-function";
-	  write_access(get_member_access_specifier(fn), o);
-	  write_cdtor_const_static( get_member_function_is_ctor(fn),
-				    get_member_function_is_dtor(fn),
-				    get_member_function_is_const(fn),
-				    get_member_is_static(fn),
-				    o);
-	  write_voffset(fn, o);
-	  o << ">\n";
-
-	  write_function_decl(fn, ctxt,
-			      /*skip_first_parameter=*/false,
-			      get_indent_to_level(ctxt, indent, 2));
-
-	  do_indent_to_level(ctxt, indent, 1);
-	  o << "</member-function>\n";
+	  write_member_function(fn, ctxt, get_indent_to_level(ctxt, indent, 1));
 	}
 
       for (member_function_templates::const_iterator fn =
@@ -4197,22 +4296,7 @@ write_union_decl(const union_decl_sptr& d,
 
 	  ABG_ASSERT(!get_member_function_is_virtual(fn));
 
-	  do_indent(o, nb_ws);
-	  o << "<member-function";
-	  write_access(get_member_access_specifier(fn), o);
-	  write_cdtor_const_static( get_member_function_is_ctor(fn),
-				    get_member_function_is_dtor(fn),
-				    get_member_function_is_const(fn),
-				    get_member_is_static(fn),
-				    o);
-	  o << ">\n";
-
-	  write_function_decl(fn, ctxt,
-			      /*skip_first_parameter=*/false,
-			      get_indent_to_level(ctxt, indent, 2));
-
-	  do_indent_to_level(ctxt, indent, 1);
-	  o << "</member-function>\n";
+	  write_member_function(fn, ctxt, get_indent_to_level(ctxt, indent, 1));
 	}
 
       for (member_function_templates::const_iterator fn =
@@ -4287,7 +4371,8 @@ write_member_type_opening_tag(const type_base_sptr& t,
   ABG_ASSERT(decl);
 
   o << "<member-type";
-  write_access(decl, o);
+  if (is_member_type(is_type(decl)))
+    write_access(decl, o);
   o << ">\n";
 
   return true;

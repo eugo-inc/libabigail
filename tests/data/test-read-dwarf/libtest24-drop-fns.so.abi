@@ -194,57 +194,59 @@
     <qualified-type-def type-id='type-id-24' const='yes' hash='a328f2686e4dcc6e' id='type-id-45'/>
     <pointer-type-def type-id='type-id-45' size-in-bits='64' hash='965b139f91617649' id='type-id-46'/>
     <qualified-type-def type-id='type-id-11' const='yes' hash='fa0f98d319d2e5f4#3' id='type-id-47'/>
-    <qualified-type-def type-id='type-id-48' const='yes' hash='7226944aa4e46352' id='type-id-49'/>
-    <qualified-type-def type-id='type-id-50' const='yes' hash='f3ad494e9f7aea44' id='type-id-51'/>
-    <qualified-type-def type-id='type-id-52' const='yes' hash='0d301f00e830e5eb' id='type-id-53'/>
-    <qualified-type-def type-id='type-id-54' const='yes' hash='9c3f1503b45b0328' id='type-id-55'/>
-    <qualified-type-def type-id='type-id-56' const='yes' hash='18782c365e5b3732' id='type-id-57'/>
-    <reference-type-def kind='lvalue' type-id='type-id-57' size-in-bits='64' hash='c1a2c2d06c5e591e' id='type-id-58'/>
-    <qualified-type-def type-id='type-id-18' const='yes' hash='6d30d2c0485b21b8' id='type-id-59'/>
-    <pointer-type-def type-id='type-id-59' size-in-bits='64' hash='934b82f269d593b3' id='type-id-60'/>
-    <qualified-type-def type-id='type-id-32' const='yes' hash='f2fba7dbc42fc9d5' id='type-id-61'/>
-    <pointer-type-def type-id='type-id-61' size-in-bits='64' hash='317089067e76910a' id='type-id-62'/>
-    <pointer-type-def type-id='type-id-62' size-in-bits='64' hash='535c62eb027026ae' id='type-id-63'/>
-    <pointer-type-def type-id='type-id-16' size-in-bits='64' hash='6921f81febec828e' id='type-id-64'/>
-    <pointer-type-def type-id='type-id-24' size-in-bits='64' hash='18fb85b101e2cd25' id='type-id-65'/>
-    <pointer-type-def type-id='type-id-20' size-in-bits='64' hash='32209790a214ec40' id='type-id-66'/>
-    <pointer-type-def type-id='type-id-32' size-in-bits='64' hash='fb9a8c973ae04ed8' id='type-id-67'/>
-    <pointer-type-def type-id='type-id-67' size-in-bits='64' hash='f6157ba411f3141d' id='type-id-68'/>
-    <pointer-type-def type-id='type-id-69' size-in-bits='64' id='type-id-70'/>
+    <qualified-type-def type-id='type-id-48' const='yes' hash='876836f44f3494e5' id='type-id-49'/>
+    <reference-type-def kind='lvalue' type-id='type-id-49' size-in-bits='64' hash='c150ddfcb238b493' id='type-id-50'/>
+    <qualified-type-def type-id='type-id-51' const='yes' hash='7226944aa4e46352' id='type-id-52'/>
+    <qualified-type-def type-id='type-id-53' const='yes' hash='f3ad494e9f7aea44' id='type-id-54'/>
+    <qualified-type-def type-id='type-id-55' const='yes' hash='0d301f00e830e5eb' id='type-id-56'/>
+    <qualified-type-def type-id='type-id-57' const='yes' hash='9c3f1503b45b0328' id='type-id-58'/>
+    <qualified-type-def type-id='type-id-59' const='yes' hash='18782c365e5b3732' id='type-id-60'/>
+    <reference-type-def kind='lvalue' type-id='type-id-60' size-in-bits='64' hash='c1a2c2d06c5e591e' id='type-id-61'/>
+    <qualified-type-def type-id='type-id-18' const='yes' hash='6d30d2c0485b21b8' id='type-id-62'/>
+    <pointer-type-def type-id='type-id-62' size-in-bits='64' hash='934b82f269d593b3' id='type-id-63'/>
+    <qualified-type-def type-id='type-id-32' const='yes' hash='f2fba7dbc42fc9d5' id='type-id-64'/>
+    <pointer-type-def type-id='type-id-64' size-in-bits='64' hash='317089067e76910a' id='type-id-65'/>
+    <pointer-type-def type-id='type-id-65' size-in-bits='64' hash='535c62eb027026ae' id='type-id-66'/>
+    <pointer-type-def type-id='type-id-16' size-in-bits='64' hash='6921f81febec828e' id='type-id-67'/>
+    <pointer-type-def type-id='type-id-24' size-in-bits='64' hash='18fb85b101e2cd25' id='type-id-68'/>
+    <pointer-type-def type-id='type-id-20' size-in-bits='64' hash='32209790a214ec40' id='type-id-69'/>
+    <pointer-type-def type-id='type-id-32' size-in-bits='64' hash='fb9a8c973ae04ed8' id='type-id-70'/>
+    <pointer-type-def type-id='type-id-70' size-in-bits='64' hash='f6157ba411f3141d' id='type-id-71'/>
+    <pointer-type-def type-id='type-id-72' size-in-bits='64' id='type-id-73'/>
     <namespace-decl name='std'>
-      <class-decl name='allocator&lt;char&gt;' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/bits/allocator.h' line='92' column='1' hash='0e29bc311ca95715' id='type-id-71'>
+      <class-decl name='allocator&lt;char&gt;' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/bits/allocator.h' line='92' column='1' hash='0e29bc311ca95715' id='type-id-74'>
         <base-class access='public' layout-offset-in-bits='0' type-id='type-id-33'/>
         <member-type access='public'>
-          <typedef-decl name='const_reference' type-id='type-id-41' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/allocator.h' line='100' column='1' hash='78bf127c69ae91c1' id='type-id-72'/>
+          <typedef-decl name='const_reference' type-id='type-id-41' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/allocator.h' line='100' column='1' hash='78bf127c69ae91c1' id='type-id-75'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='reference' type-id='type-id-35' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/allocator.h' line='99' column='1' hash='ffc913127619398d' id='type-id-73'/>
+          <typedef-decl name='reference' type-id='type-id-35' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/allocator.h' line='99' column='1' hash='ffc913127619398d' id='type-id-76'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='size_type' type-id='type-id-75' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/allocator.h' line='95' column='1' hash='8fdc5eea2983a729' id='type-id-74'/>
+          <typedef-decl name='size_type' type-id='type-id-78' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/allocator.h' line='95' column='1' hash='8fdc5eea2983a729' id='type-id-77'/>
         </member-type>
       </class-decl>
-      <class-decl name='basic_string&lt;char,std::char_traits&lt;char&gt;,std::allocator&lt;char&gt;&gt;' visibility='default' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2510' column='1' hash='c9b0684f73450e83' id='type-id-76'>
+      <class-decl name='basic_string&lt;char,std::char_traits&lt;char&gt;,std::allocator&lt;char&gt;&gt;' visibility='default' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2510' column='1' hash='c9b0684f73450e83' id='type-id-48'>
         <member-type access='private'>
-          <class-decl name='_Alloc_hider' is-struct='yes' visibility='default' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2670' column='1' hash='b2053c926fcda493' id='type-id-77'>
-            <base-class access='public' layout-offset-in-bits='0' type-id='type-id-71'/>
+          <class-decl name='_Alloc_hider' is-struct='yes' visibility='default' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2670' column='1' hash='b2053c926fcda493' id='type-id-79'>
+            <base-class access='public' layout-offset-in-bits='0' type-id='type-id-74'/>
             <data-member access='public' layout-offset-in-bits='0'>
               <var-decl name='_M_p' type-id='type-id-17' visibility='default' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2675' column='1'/>
             </data-member>
           </class-decl>
         </member-type>
         <member-type access='private'>
-          <class-decl name='_Rep' is-struct='yes' visibility='default' size-in-bits='192' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2553' column='1' hash='1100d7022e36b961' id='type-id-48'>
-            <base-class access='public' layout-offset-in-bits='0' type-id='type-id-78'/>
+          <class-decl name='_Rep' is-struct='yes' visibility='default' size-in-bits='192' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2553' column='1' hash='1100d7022e36b961' id='type-id-51'>
+            <base-class access='public' layout-offset-in-bits='0' type-id='type-id-80'/>
           </class-decl>
         </member-type>
         <member-type access='private'>
-          <class-decl name='_Rep_base' is-struct='yes' visibility='default' size-in-bits='192' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2546' column='1' hash='ef64d4b91b5de2fe' id='type-id-78'>
+          <class-decl name='_Rep_base' is-struct='yes' visibility='default' size-in-bits='192' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2546' column='1' hash='ef64d4b91b5de2fe' id='type-id-80'>
             <data-member access='public' layout-offset-in-bits='0'>
-              <var-decl name='_M_length' type-id='type-id-50' visibility='default' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2548' column='1'/>
+              <var-decl name='_M_length' type-id='type-id-53' visibility='default' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2548' column='1'/>
             </data-member>
             <data-member access='public' layout-offset-in-bits='64'>
-              <var-decl name='_M_capacity' type-id='type-id-50' visibility='default' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2549' column='1'/>
+              <var-decl name='_M_capacity' type-id='type-id-53' visibility='default' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2549' column='1'/>
             </data-member>
             <data-member access='public' layout-offset-in-bits='128'>
               <var-decl name='_M_refcount' type-id='type-id-22' visibility='default' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2550' column='1'/>
@@ -252,87 +254,87 @@
           </class-decl>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='allocator_type' type-id='type-id-71' size-in-bits='8' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2518' column='1' id='type-id-79'/>
+          <typedef-decl name='allocator_type' type-id='type-id-74' size-in-bits='8' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2518' column='1' id='type-id-81'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='const_reference' type-id='type-id-72' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2522' column='1' hash='78bf127c69ae91c1' id='type-id-80'/>
+          <typedef-decl name='const_reference' type-id='type-id-75' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2522' column='1' hash='78bf127c69ae91c1' id='type-id-82'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='reference' type-id='type-id-73' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2521' column='1' hash='ffc913127619398d' id='type-id-81'/>
+          <typedef-decl name='reference' type-id='type-id-76' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2521' column='1' hash='ffc913127619398d' id='type-id-83'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='size_type' type-id='type-id-74' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2519' column='1' hash='8fdc5eea2983a729' id='type-id-50'/>
+          <typedef-decl name='size_type' type-id='type-id-77' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2519' column='1' hash='8fdc5eea2983a729' id='type-id-53'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='const_iterator' type-id='type-id-83' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2527' column='1' id='type-id-82'/>
+          <typedef-decl name='const_iterator' type-id='type-id-85' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2527' column='1' id='type-id-84'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='const_reverse_iterator' type-id='type-id-85' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2528' column='1' id='type-id-84'/>
+          <typedef-decl name='const_reverse_iterator' type-id='type-id-87' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2528' column='1' id='type-id-86'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='iterator' type-id='type-id-87' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2525' column='1' id='type-id-86'/>
+          <typedef-decl name='iterator' type-id='type-id-89' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2525' column='1' id='type-id-88'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='reverse_iterator' type-id='type-id-89' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2529' column='1' id='type-id-88'/>
+          <typedef-decl name='reverse_iterator' type-id='type-id-91' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2529' column='1' id='type-id-90'/>
         </member-type>
         <data-member access='private' layout-offset-in-bits='0'>
-          <var-decl name='_M_dataplus' type-id='type-id-77' visibility='default' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2687' column='1'/>
+          <var-decl name='_M_dataplus' type-id='type-id-79' visibility='default' filepath='/usr/include/c++/5.3.1/bits/basic_string.h' line='2687' column='1'/>
         </data-member>
       </class-decl>
-      <class-decl name='char_traits&lt;char&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/bits/char_traits.h' line='233' column='1' hash='fc88b5d70352b916' id='type-id-90'>
+      <class-decl name='char_traits&lt;char&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/bits/char_traits.h' line='233' column='1' hash='fc88b5d70352b916' id='type-id-92'>
         <member-type access='public'>
-          <typedef-decl name='char_type' type-id='type-id-1' size-in-bits='8' filepath='/usr/include/c++/5.3.1/bits/char_traits.h' line='235' column='1' hash='65b2d157027b431a' id='type-id-52'/>
+          <typedef-decl name='char_type' type-id='type-id-1' size-in-bits='8' filepath='/usr/include/c++/5.3.1/bits/char_traits.h' line='235' column='1' hash='65b2d157027b431a' id='type-id-55'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='int_type' type-id='type-id-7' size-in-bits='32' filepath='/usr/include/c++/5.3.1/bits/char_traits.h' line='236' column='1' hash='09d17c08f594edc7' id='type-id-54'/>
+          <typedef-decl name='int_type' type-id='type-id-7' size-in-bits='32' filepath='/usr/include/c++/5.3.1/bits/char_traits.h' line='236' column='1' hash='09d17c08f594edc7' id='type-id-57'/>
         </member-type>
       </class-decl>
-      <typedef-decl name='size_t' type-id='type-id-25' size-in-bits='64' filepath='/usr/include/c++/5.3.1/x86_64-redhat-linux/bits/c++config.h' line='1969' column='1' hash='8fdc5eea2983a729' id='type-id-75'/>
-      <typedef-decl name='string' type-id='type-id-76' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/stringfwd.h' line='74' column='1' id='type-id-56'/>
-      <class-decl name='basic_ostream&lt;char,std::char_traits&lt;char&gt;&gt;' visibility='default' is-declaration-only='yes' id='type-id-91'/>
-      <class-decl name='reverse_iterator&lt;__gnu_cxx::__normal_iterator&lt;char*,std::basic_string&lt;char,std::char_traits&lt;char&gt;,std::allocator&lt;char&gt;&gt;&gt;&gt;' visibility='default' is-declaration-only='yes' id='type-id-89'/>
-      <class-decl name='reverse_iterator&lt;__gnu_cxx::__normal_iterator&lt;charconst*,std::basic_string&lt;char,std::char_traits&lt;char&gt;,std::allocator&lt;char&gt;&gt;&gt;&gt;' visibility='default' is-declaration-only='yes' id='type-id-85'/>
-      <typedef-decl name='ostream' type-id='type-id-91' filepath='/usr/include/c++/5.3.1/iosfwd' line='141' column='1' id='type-id-92'/>
+      <typedef-decl name='size_t' type-id='type-id-25' size-in-bits='64' filepath='/usr/include/c++/5.3.1/x86_64-redhat-linux/bits/c++config.h' line='1969' column='1' hash='8fdc5eea2983a729' id='type-id-78'/>
+      <typedef-decl name='string' type-id='type-id-48' size-in-bits='64' filepath='/usr/include/c++/5.3.1/bits/stringfwd.h' line='74' column='1' id='type-id-59'/>
+      <class-decl name='basic_ostream&lt;char,std::char_traits&lt;char&gt;&gt;' visibility='default' is-declaration-only='yes' id='type-id-93'/>
+      <class-decl name='reverse_iterator&lt;__gnu_cxx::__normal_iterator&lt;char*,std::basic_string&lt;char,std::char_traits&lt;char&gt;,std::allocator&lt;char&gt;&gt;&gt;&gt;' visibility='default' is-declaration-only='yes' id='type-id-91'/>
+      <class-decl name='reverse_iterator&lt;__gnu_cxx::__normal_iterator&lt;charconst*,std::basic_string&lt;char,std::char_traits&lt;char&gt;,std::allocator&lt;char&gt;&gt;&gt;&gt;' visibility='default' is-declaration-only='yes' id='type-id-87'/>
+      <typedef-decl name='ostream' type-id='type-id-93' filepath='/usr/include/c++/5.3.1/iosfwd' line='141' column='1' id='type-id-94'/>
     </namespace-decl>
-    <pointer-type-def type-id='type-id-92' size-in-bits='64' id='type-id-93'/>
-    <class-decl name='_IO_FILE' is-struct='yes' visibility='default' is-declaration-only='yes' id='type-id-94'/>
+    <pointer-type-def type-id='type-id-94' size-in-bits='64' id='type-id-95'/>
+    <class-decl name='_IO_FILE' is-struct='yes' visibility='default' is-declaration-only='yes' id='type-id-96'/>
     <function-decl name='foo' mangled-name='_Z3fooRKSs' filepath='/home/dodji/git/libabigail.git/suppr/tests/data/test-read-dwarf/test24-drop-fns.cc' line='14' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='_Z3fooRKSs' hash='e4d69d935f5c1015'>
-      <parameter type-id='type-id-58' filepath='/home/dodji/git/libabigail.git/suppr/tests/data/test-read-dwarf/test24-drop-fns.cc' line='14' column='1'/>
-      <return type-id='type-id-56'/>
+      <parameter type-id='type-id-61' filepath='/home/dodji/git/libabigail.git/suppr/tests/data/test-read-dwarf/test24-drop-fns.cc' line='14' column='1'/>
+      <return type-id='type-id-59'/>
     </function-decl>
     <function-decl name='bar' mangled-name='_Z3barRKSs' filepath='/home/dodji/git/libabigail.git/suppr/tests/data/test-read-dwarf/test24-drop-fns.cc' line='21' column='1' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='_Z3barRKSs' hash='e4d69d935f5c1015'>
-      <parameter type-id='type-id-58' filepath='/home/dodji/git/libabigail.git/suppr/tests/data/test-read-dwarf/test24-drop-fns.cc' line='21' column='1'/>
-      <return type-id='type-id-93'/>
+      <parameter type-id='type-id-61' filepath='/home/dodji/git/libabigail.git/suppr/tests/data/test-read-dwarf/test24-drop-fns.cc' line='21' column='1'/>
+      <return type-id='type-id-95'/>
     </function-decl>
     <namespace-decl name='__gnu_cxx'>
       <class-decl name='new_allocator&lt;char&gt;' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='58' column='1' hash='084a85392ac35fed' id='type-id-33'>
         <member-type access='public'>
-          <typedef-decl name='const_pointer' type-id='type-id-19' size-in-bits='64' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='64' column='1' hash='c44743f354f6a443' id='type-id-95'/>
+          <typedef-decl name='const_pointer' type-id='type-id-19' size-in-bits='64' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='64' column='1' hash='c44743f354f6a443' id='type-id-97'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='const_reference' type-id='type-id-41' size-in-bits='64' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='66' column='1' hash='78bf127c69ae91c1' id='type-id-96'/>
+          <typedef-decl name='const_reference' type-id='type-id-41' size-in-bits='64' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='66' column='1' hash='78bf127c69ae91c1' id='type-id-98'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='pointer' type-id='type-id-17' size-in-bits='64' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='63' column='1' hash='e533f42d1dd4942c' id='type-id-97'/>
+          <typedef-decl name='pointer' type-id='type-id-17' size-in-bits='64' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='63' column='1' hash='e533f42d1dd4942c' id='type-id-99'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='reference' type-id='type-id-35' size-in-bits='64' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='65' column='1' hash='ffc913127619398d' id='type-id-98'/>
+          <typedef-decl name='reference' type-id='type-id-35' size-in-bits='64' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='65' column='1' hash='ffc913127619398d' id='type-id-100'/>
         </member-type>
         <member-type access='public'>
-          <typedef-decl name='size_type' type-id='type-id-75' size-in-bits='64' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='61' column='1' hash='8fdc5eea2983a729' id='type-id-99'/>
+          <typedef-decl name='size_type' type-id='type-id-78' size-in-bits='64' filepath='/usr/include/c++/5.3.1/ext/new_allocator.h' line='61' column='1' hash='8fdc5eea2983a729' id='type-id-101'/>
         </member-type>
       </class-decl>
-      <class-decl name='__numeric_traits_integer&lt;char&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/numeric_traits.h' line='55' column='1' hash='b155c1439fb8f926' id='type-id-100'/>
-      <class-decl name='__numeric_traits_integer&lt;int&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/numeric_traits.h' line='55' column='1' hash='93106c70be9cc18a' id='type-id-101'/>
-      <class-decl name='__numeric_traits_integer&lt;longint&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/numeric_traits.h' line='55' column='1' hash='b83b6d736c3d7a3d' id='type-id-102'/>
-      <class-decl name='__numeric_traits_integer&lt;longunsignedint&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/numeric_traits.h' line='55' column='1' hash='43c9314f28796314' id='type-id-103'/>
-      <class-decl name='__numeric_traits_integer&lt;shortint&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/numeric_traits.h' line='55' column='1' hash='9d7868ef0e2cc9d6' id='type-id-104'/>
-      <class-decl name='__normal_iterator&lt;char*,std::basic_string&lt;char,std::char_traits&lt;char&gt;,std::allocator&lt;char&gt;&gt;&gt;' visibility='default' is-declaration-only='yes' id='type-id-87'/>
-      <class-decl name='__normal_iterator&lt;charconst*,std::basic_string&lt;char,std::char_traits&lt;char&gt;,std::allocator&lt;char&gt;&gt;&gt;' visibility='default' is-declaration-only='yes' id='type-id-83'/>
+      <class-decl name='__numeric_traits_integer&lt;char&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/numeric_traits.h' line='55' column='1' hash='b155c1439fb8f926' id='type-id-102'/>
+      <class-decl name='__numeric_traits_integer&lt;int&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/numeric_traits.h' line='55' column='1' hash='93106c70be9cc18a' id='type-id-103'/>
+      <class-decl name='__numeric_traits_integer&lt;longint&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/numeric_traits.h' line='55' column='1' hash='b83b6d736c3d7a3d' id='type-id-104'/>
+      <class-decl name='__numeric_traits_integer&lt;longunsignedint&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/numeric_traits.h' line='55' column='1' hash='43c9314f28796314' id='type-id-105'/>
+      <class-decl name='__numeric_traits_integer&lt;shortint&gt;' is-struct='yes' visibility='default' size-in-bits='8' filepath='/usr/include/c++/5.3.1/ext/numeric_traits.h' line='55' column='1' hash='9d7868ef0e2cc9d6' id='type-id-106'/>
+      <class-decl name='__normal_iterator&lt;char*,std::basic_string&lt;char,std::char_traits&lt;char&gt;,std::allocator&lt;char&gt;&gt;&gt;' visibility='default' is-declaration-only='yes' id='type-id-89'/>
+      <class-decl name='__normal_iterator&lt;charconst*,std::basic_string&lt;char,std::char_traits&lt;char&gt;,std::allocator&lt;char&gt;&gt;&gt;' visibility='default' is-declaration-only='yes' id='type-id-85'/>
     </namespace-decl>
-    <typedef-decl name='__FILE' type-id='type-id-94' filepath='/usr/include/stdio.h' line='64' column='1' id='type-id-69'/>
-    <type-decl name='variadic parameter type' id='type-id-105'/>
-    <type-decl name='void' id='type-id-106'/>
-    <pointer-type-def type-id='type-id-106' id='type-id-21'/>
+    <typedef-decl name='__FILE' type-id='type-id-96' filepath='/usr/include/stdio.h' line='64' column='1' id='type-id-72'/>
+    <type-decl name='variadic parameter type' id='type-id-107'/>
+    <type-decl name='void' id='type-id-108'/>
+    <pointer-type-def type-id='type-id-108' id='type-id-21'/>
   </abi-instr>
 </abi-corpus>

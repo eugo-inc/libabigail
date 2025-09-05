@@ -6217,7 +6217,9 @@ class_diff::ensure_lookup_tables_populated(void) const
 	unsigned i = it->index();
 	method_decl_sptr mem_fn =
 	  first_class_decl()->get_virtual_mem_fns()[i];
-	string name = mem_fn->get_linkage_name();
+	string name = mem_fn->get_symbol()
+	  ? mem_fn->get_symbol()->get_name()
+	  : mem_fn->get_linkage_name();
 	if (name.empty())
 	  name = mem_fn->get_pretty_representation();
 	ABG_ASSERT(!name.empty());
@@ -6240,7 +6242,9 @@ class_diff::ensure_lookup_tables_populated(void) const
 
 	    method_decl_sptr mem_fn =
 	      second_class_decl()->get_virtual_mem_fns()[i];
-	    string name = mem_fn->get_linkage_name();
+	    string name = mem_fn->get_symbol()
+	      ? mem_fn->get_symbol()->get_name()
+	      : mem_fn->get_linkage_name();
 	    if (name.empty())
 	      name = mem_fn->get_pretty_representation();
 	    ABG_ASSERT(!name.empty());

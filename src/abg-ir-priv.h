@@ -218,6 +218,8 @@ struct type_or_decl_base::priv
   // artificially by the compiler or by libabigail itself).
   bool				is_artificial_;
 
+  const type_or_decl_base*  original_artefact_;
+
   /// Constructor of the type_or_decl_base::priv private type.
   ///
   /// @param e the environment in which the ABI artifact was created.
@@ -233,7 +235,8 @@ struct type_or_decl_base::priv
       is_recursive_artefact_(),
       env_(e),
       translation_unit_(),
-      is_artificial_()
+      is_artificial_(),
+      original_artefact_()
   {}
 
   /// Getter of the kind of the IR node.
@@ -472,9 +475,6 @@ struct type_base::priv
   // canonical_type above implies creating a shared_ptr, and that has
   // been measured to be slow for some performance hot spots.
   type_base*		naked_canonical_type;
-  // Computing the representation of a type again and again can be
-  // costly.  So we cache the internal and non-internal type
-  // representation strings here.
   interned_string	internal_cached_repr_;
   interned_string	cached_repr_;
 
@@ -1227,6 +1227,7 @@ struct type_topo_comp
       {
 	s1 = is_typedef(f)->get_underlying_type()->get_cached_pretty_representation(false);
 	s2 = is_typedef(s)->get_underlying_type()->get_cached_pretty_representation(false);
+
 	if (s1 != s2)
 	  return s1 < s2;
       }
@@ -1909,6 +1910,7 @@ get_canonical_type_index(const type_base& t);
 
 bool
 type_originates_from_corpus(type_base_sptr t, corpus_sptr& c);
+
 } // end namespace ir
 
 } // end namespace abigail
