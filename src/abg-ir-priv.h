@@ -1806,6 +1806,7 @@ struct function_type::priv
   parameters parms_;
   type_base_wptr return_type_;
   interned_string cached_name_;
+  interned_string temp_cached_name_;
   interned_string internal_cached_name_;
   interned_string temp_internal_cached_name_;
   bool is_pretty_printing_ = false;

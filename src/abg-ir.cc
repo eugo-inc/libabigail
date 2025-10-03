@@ -22525,9 +22525,10 @@ function_type::get_cached_name(bool internal) const
 	}
       else
 	{
-	  priv_->cached_name_ =
-	    get_function_type_name(this, /*internal=*/false);
-	  return priv_->cached_name_;
+	  if (priv_->temp_cached_name_.empty())
+	    priv_->temp_cached_name_ =
+	      get_function_type_name(this, /*internal=*/false);
+	  return priv_->temp_cached_name_;
 	}
     }
 }
