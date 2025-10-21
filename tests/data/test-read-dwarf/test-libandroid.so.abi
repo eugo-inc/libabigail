@@ -10024,6 +10024,26 @@
       <parameter type-id='96f3d089' filepath='frameworks/base/native/android/asset_manager.cpp' line='61' column='1'/>
       <return type-id='081c2b23'/>
     </function-decl>
+    <typedef-decl name='jclass' type-id='a5a1fc5a' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='62' column='1' id='70de5c42'/>
+    <typedef-decl name='jstring' type-id='e65fd0e5' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='63' column='1' id='5b7c7bab'/>
+    <typedef-decl name='jobjectArray' type-id='14c7458e' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='65' column='1' id='2d5e6f72'/>
+    <typedef-decl name='jbooleanArray' type-id='715a5bad' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='66' column='1' id='e825b06b'/>
+    <typedef-decl name='jbyteArray' type-id='047d4fff' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='67' column='1' id='61dc2b35'/>
+    <typedef-decl name='jcharArray' type-id='349a45dd' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='68' column='1' id='088b642f'/>
+    <typedef-decl name='jshortArray' type-id='3239e3af' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='69' column='1' id='152bf3a9'/>
+    <typedef-decl name='jintArray' type-id='0faa6e74' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='70' column='1' id='181f4ac0'/>
+    <typedef-decl name='jlongArray' type-id='15b6e673' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='71' column='1' id='b43b1271'/>
+    <typedef-decl name='jfloatArray' type-id='dda33667' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='72' column='1' id='6e9854cd'/>
+    <typedef-decl name='jdoubleArray' type-id='76b5a6a0' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='73' column='1' id='feee141c'/>
+    <typedef-decl name='jthrowable' type-id='a5fd6882' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='74' column='1' id='5b89f496'/>
+    <typedef-decl name='jfieldID' type-id='ee3187c5' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='102' column='1' id='1f3810cb'/>
+    <typedef-decl name='jmethodID' type-id='b09bab5e' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='105' column='1' id='38565182'/>
+    <typedef-decl name='jvalue' type-id='2eab072b' filepath='libnativehelper/include_jni/jni.h' line='119' column='1' id='0994533b'/>
+    <typedef-decl name='JavaVM' type-id='d607eddf' filepath='libnativehelper/include_jni/jni.h' line='140' column='1' id='ebc81181'/>
+    <type-decl name='variadic parameter type' id='2c1145c5'/>
+    <type-decl name='void' id='48b5725f'/>
+    <pointer-type-def type-id='48b5725f' id='eaa32e2f'/>
+    <qualified-type-def type-id='eaa32e2f' const='yes' id='83be7243'/>
     <function-decl name='AAssetManager_open' filepath='frameworks/base/native/android/asset_manager.cpp' line='66' column='1' visibility='default' binding='global' size-in-bits='32' elf-symbol-id='AAssetManager_open@@LIBANDROID' hash='d0bb60352775454b'>
       <parameter type-id='081c2b23' filepath='frameworks/base/native/android/asset_manager.cpp' line='66' column='1'/>
       <parameter type-id='80f4b756' filepath='frameworks/base/native/android/asset_manager.cpp' line='66' column='1'/>
@@ -10105,26 +10125,6 @@
       <parameter type-id='57d98aab' filepath='frameworks/base/native/android/asset_manager.cpp' line='211' column='1'/>
       <return type-id='95e97e5e'/>
     </function-decl>
-    <typedef-decl name='jclass' type-id='a5a1fc5a' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='62' column='1' id='70de5c42'/>
-    <typedef-decl name='jstring' type-id='e65fd0e5' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='63' column='1' id='5b7c7bab'/>
-    <typedef-decl name='jobjectArray' type-id='14c7458e' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='65' column='1' id='2d5e6f72'/>
-    <typedef-decl name='jbooleanArray' type-id='715a5bad' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='66' column='1' id='e825b06b'/>
-    <typedef-decl name='jbyteArray' type-id='047d4fff' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='67' column='1' id='61dc2b35'/>
-    <typedef-decl name='jcharArray' type-id='349a45dd' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='68' column='1' id='088b642f'/>
-    <typedef-decl name='jshortArray' type-id='3239e3af' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='69' column='1' id='152bf3a9'/>
-    <typedef-decl name='jintArray' type-id='0faa6e74' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='70' column='1' id='181f4ac0'/>
-    <typedef-decl name='jlongArray' type-id='15b6e673' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='71' column='1' id='b43b1271'/>
-    <typedef-decl name='jfloatArray' type-id='dda33667' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='72' column='1' id='6e9854cd'/>
-    <typedef-decl name='jdoubleArray' type-id='76b5a6a0' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='73' column='1' id='feee141c'/>
-    <typedef-decl name='jthrowable' type-id='a5fd6882' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='74' column='1' id='5b89f496'/>
-    <typedef-decl name='jfieldID' type-id='ee3187c5' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='102' column='1' id='1f3810cb'/>
-    <typedef-decl name='jmethodID' type-id='b09bab5e' size-in-bits='32' filepath='libnativehelper/include_jni/jni.h' line='105' column='1' id='38565182'/>
-    <typedef-decl name='jvalue' type-id='2eab072b' filepath='libnativehelper/include_jni/jni.h' line='119' column='1' id='0994533b'/>
-    <typedef-decl name='JavaVM' type-id='d607eddf' filepath='libnativehelper/include_jni/jni.h' line='140' column='1' id='ebc81181'/>
-    <type-decl name='variadic parameter type' id='2c1145c5'/>
-    <type-decl name='void' id='48b5725f'/>
-    <pointer-type-def type-id='48b5725f' id='eaa32e2f'/>
-    <qualified-type-def type-id='eaa32e2f' const='yes' id='83be7243'/>
     <function-type size-in-bits='32' hash='dcb201e52d43d4d5' id='9a362d2a'>
       <parameter type-id='fae49a1f'/>
       <parameter type-id='5b7c7bab'/>

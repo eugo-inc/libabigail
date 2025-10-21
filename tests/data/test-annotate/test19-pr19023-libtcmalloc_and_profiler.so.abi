@@ -8927,18 +8927,18 @@
       <return type-id='type-id-7'/>
     </function-type>
     <!-- void (HeapProfileTable::*) () -->
-    <function-type method-class-id='type-id-294' size-in-bits='64' hash='69e8518cadef36b8' id='type-id-1061'>
+    <function-type method-class-id='type-id-294' size-in-bits='64' hash='7f32ffea222edbe7#2' id='type-id-1061'>
       <!-- implicit parameter of type 'HeapProfileTable*' -->
       <parameter type-id='type-id-322' is-artificial='yes'/>
-      <!-- artificial parameter of type 'const int' -->
-      <parameter type-id='type-id-187' is-artificial='yes'/>
       <!-- void -->
       <return type-id='type-id-7'/>
     </function-type>
     <!-- void (HeapProfileTable::*) () -->
-    <function-type method-class-id='type-id-294' size-in-bits='64' hash='7f32ffea222edbe7#2' id='type-id-1062'>
+    <function-type method-class-id='type-id-294' size-in-bits='64' hash='69e8518cadef36b8' id='type-id-1062'>
       <!-- implicit parameter of type 'HeapProfileTable*' -->
       <parameter type-id='type-id-322' is-artificial='yes'/>
+      <!-- artificial parameter of type 'const int' -->
+      <parameter type-id='type-id-187' is-artificial='yes'/>
       <!-- void -->
       <return type-id='type-id-7'/>
     </function-type>
