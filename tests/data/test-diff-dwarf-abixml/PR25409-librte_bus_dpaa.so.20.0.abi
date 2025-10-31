@@ -1889,7 +1889,7 @@
         <var-decl name='dynfield1' type-id='type-id-232' visibility='default' filepath='../../dpdk/lib/librte_mbuf/rte_mbuf_core.h' line='678' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='rte_mbuf_ext_shared_info' is-struct='yes' visibility='default' size-in-bits='192' filepath='../../dpdk/lib/librte_mbuf/rte_mbuf_core.h' line='689' column='1' hash='2096656469967fd0' id='type-id-233'>
+    <class-decl name='rte_mbuf_ext_shared_info' is-struct='yes' visibility='default' size-in-bits='192' filepath='../../dpdk/lib/librte_mbuf/rte_mbuf_core.h' line='689' column='1' hash='24e4c16692cdc7ea' id='type-id-233'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='free_cb' type-id='type-id-234' visibility='default' filepath='../../dpdk/lib/librte_mbuf/rte_mbuf_core.h' line='690' column='1'/>
       </data-member>
@@ -2441,11 +2441,11 @@
     <typedef-decl name='qman_dpdk_cb_dqrr' type-id='type-id-302' size-in-bits='64' filepath='../../dpdk/drivers/bus/dpaa/include/fsl_qman.h' line='1131' column='1' hash='fd7a63c0c6c822c4' id='type-id-303'/>
     <typedef-decl name='qman_dpdk_cb_prepare' type-id='type-id-304' size-in-bits='64' filepath='../../dpdk/drivers/bus/dpaa/include/fsl_qman.h' line='1143' column='1' hash='fd7a63c0c6c822c4' id='type-id-208'/>
     <typedef-decl name='qman_dpdk_pull_cb_dqrr' type-id='type-id-305' size-in-bits='64' filepath='../../dpdk/drivers/bus/dpaa/include/fsl_qman.h' line='1138' column='1' hash='fd7a63c0c6c822c4' id='type-id-306'/>
-    <typedef-decl name='rte_atomic16_t' type-id='type-id-216' size-in-bits='16' filepath='../../dpdk/lib/librte_eal/common/include/generic/rte_atomic.h' line='225' column='1' id='type-id-215'/>
+    <typedef-decl name='rte_atomic16_t' type-id='type-id-216' size-in-bits='16' filepath='../../dpdk/lib/librte_eal/common/include/generic/rte_atomic.h' line='225' column='1' hash='d25b69eb5a4eed3a' id='type-id-215'/>
     <typedef-decl name='rte_iova_t' type-id='type-id-20' size-in-bits='64' filepath='../../dpdk/lib/librte_eal/common/include/rte_common.h' line='335' column='1' hash='8fdc5eea2983a729' id='type-id-307'/>
     <typedef-decl name='rte_mbuf_extbuf_free_callback_t' type-id='type-id-308' size-in-bits='64' filepath='../../dpdk/lib/librte_mbuf/rte_mbuf_core.h' line='684' column='1' hash='fd7a63c0c6c822c4' id='type-id-234'/>
-    <typedef-decl name='rte_mempool_memchunk_free_cb_t' type-id='type-id-309' size-in-bits='64' filepath='../../dpdk/lib/librte_mempool/rte_mempool.h' line='176' column='1' id='type-id-310'/>
-    <typedef-decl name='rte_spinlock_t' type-id='type-id-259' size-in-bits='32' filepath='../../dpdk/lib/librte_eal/common/include/generic/rte_spinlock.h' line='32' column='1' id='type-id-204'/>
+    <typedef-decl name='rte_mempool_memchunk_free_cb_t' type-id='type-id-309' size-in-bits='64' filepath='../../dpdk/lib/librte_mempool/rte_mempool.h' line='176' column='1' hash='3b629a67caf8a83d' id='type-id-310'/>
+    <typedef-decl name='rte_spinlock_t' type-id='type-id-259' size-in-bits='32' filepath='../../dpdk/lib/librte_eal/common/include/generic/rte_spinlock.h' line='32' column='1' hash='d5791b810cc05873' id='type-id-204'/>
     <typedef-decl name='size_t' type-id='type-id-23' size-in-bits='64' filepath='/usr/include/glob.h' line='29' column='1' hash='8fdc5eea2983a729' id='type-id-36'/>
     <array-type-def dimensions='1' type-id='type-id-9' size-in-bits='256' hash='e7a85e2d7cca09b1' id='type-id-122'>
       <subrange length='8' lower-bound='0' upper-bound='7' type-id='type-id-10' size-in-bits='64' is-anonymous='yes' hash='6e87a8ff484907ad' id='type-id-44'/>
@@ -2580,7 +2580,7 @@
         <var-decl name='dqrr' type-id='type-id-300' visibility='default' filepath='../../dpdk/drivers/bus/dpaa/include/fsl_qman.h' line='1206' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__23' visibility='default' size-in-bits='16' is-anonymous='yes' filepath='../../dpdk/lib/librte_mbuf/rte_mbuf_core.h' line='510' column='1' hash='aa260e87a5972dd2#9' id='type-id-224'>
+    <union-decl name='__anonymous_union__23' visibility='default' size-in-bits='16' is-anonymous='yes' filepath='../../dpdk/lib/librte_mbuf/rte_mbuf_core.h' line='510' column='1' hash='f7ce94b02ed56b8f#9' id='type-id-224'>
       <data-member access='public'>
         <var-decl name='refcnt_atomic' type-id='type-id-215' visibility='default' filepath='../../dpdk/lib/librte_mbuf/rte_mbuf_core.h' line='511' column='1'/>
       </data-member>
@@ -2894,7 +2894,7 @@
     <pointer-type-def type-id='type-id-233' size-in-bits='64' hash='a6c59450559e3a1a' id='type-id-231'/>
     <pointer-type-def type-id='type-id-236' size-in-bits='64' hash='633d6b146d407e8b' id='type-id-228'/>
     <pointer-type-def type-id='type-id-243' size-in-bits='64' hash='2459211b7d525208' id='type-id-240'/>
-    <pointer-type-def type-id='type-id-310' size-in-bits='64' hash='aa44bf98645480a0' id='type-id-248'/>
+    <pointer-type-def type-id='type-id-310' size-in-bits='64' hash='a17c0c0878d0ee15' id='type-id-248'/>
     <pointer-type-def type-id='type-id-245' size-in-bits='64' hash='1b16eaf040aac019' id='type-id-249'/>
     <pointer-type-def type-id='type-id-249' size-in-bits='64' hash='815082004dd1dff0' id='type-id-250'/>
     <pointer-type-def type-id='type-id-251' size-in-bits='64' hash='f3b030967f71dbd5' id='type-id-254'/>

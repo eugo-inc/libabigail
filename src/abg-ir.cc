@@ -15957,21 +15957,6 @@ type_base::get_canonical_type_for(type_base_sptr t)
   if (t->get_canonical_type())
     return t->get_canonical_type();
 
-#if 0
-  // For classes and union, ensure that an anonymous class doesn't
-  // have a linkage name.  If it does in the future, then me must be
-  // mindful that the linkage name respects the type identity
-  // constraints which states that "if two linkage names are different
-  // then the two types are different".
-
-  // ====> Well, now we are accepting (anonymous) decl-only classes
-  // with defined & exported virtual member functions.  So this assert
-  // is either no more, or should be adapted.
-  ABG_ASSERT(!class_or_union
-	     || !class_or_union->get_is_anonymous()
-	     || class_or_union->get_linkage_name().empty());
-#endif
-
   // We want the pretty representation of the type, but for an
   // internal use, not for a user-facing purpose.
   //
@@ -16512,6 +16497,8 @@ type_base::get_cached_pretty_representation(bool internal) const
 {
   if (internal)
     {
+      if (!get_naked_canonical_type())
+	priv_->internal_cached_repr_.clear();
       if (priv_->internal_cached_repr_.empty())
 	{
 	  string r = ir::get_pretty_representation(this, internal);
@@ -16519,6 +16506,9 @@ type_base::get_cached_pretty_representation(bool internal) const
 	}
       return priv_->internal_cached_repr_;
     }
+
+  if (!get_naked_canonical_type())
+    priv_->cached_repr_.clear();
 
   if (priv_->cached_repr_.empty())
     {
@@ -17911,16 +17901,16 @@ qualified_type_def::get_qualified_name(bool internal) const
 	  // We are asked to return a temporary *internal* name.
 	  // Lets compute it and return a reference to where it's
 	  // stored.
-	  if (priv_->temporary_internal_name_.empty())
-	    priv_->temporary_internal_name_ =
-	      env.intern(build_name(true, /*internal=*/true));
+	  // if (priv_->temporary_internal_name_.empty())
+	  priv_->temporary_internal_name_ =
+	    env.intern(build_name(true, /*internal=*/true));
 	  return priv_->temporary_internal_name_;
 	}
       else
 	{
 	  // We are asked to return a temporary non-internal name.
-	    set_temporary_qualified_name
-	      (env.intern(build_name(true, /*internal=*/false)));
+	  set_temporary_qualified_name
+	    (env.intern(build_name(true, /*internal=*/false)));
 	  return peek_temporary_qualified_name();
 	}
     }
@@ -18409,16 +18399,14 @@ pointer_type_def::get_qualified_name(bool internal) const
 	  // (and so its name) can change.  So let's invalidate the
 	  // cache where we store its name at each invocation of this
 	  // function.
-	  if (pointed_to_type)
-	    if (priv_->temp_internal_qualified_name_.empty())
-	      priv_->temp_internal_qualified_name_ =
-		pointer_declaration_name(this,
-					 /*variable_name=*/"",
-					 /*qualified_name=*/
-					 is_typedef(pointed_to_type)
-					 ? false
-					 : true,
-					 /*internal=*/true);
+	  priv_->temp_internal_qualified_name_ =
+	    pointer_declaration_name(this,
+				     /*variable_name=*/"",
+				     /*qualified_name=*/
+				     is_typedef(pointed_to_type)
+				     ? false
+				     : true,
+				     /*internal=*/true);
 	  return priv_->temp_internal_qualified_name_;
 	}
     }
@@ -18830,8 +18818,8 @@ reference_type_def::get_qualified_name(bool internal) const
 	  // (and so its name) can change.  So let's invalidate the
 	  // cache where we store its name at each invocation of this
 	  // function.
-	  if (pointed_to_type)
-	    if (priv_->temp_internal_qualified_name_.empty())
+	  //if (pointed_to_type)
+	  //if (priv_->temp_internal_qualified_name_.empty())
 	      priv_->temp_internal_qualified_name_ =
 		get_name_of_reference_to_type(*pointed_to_type,
 					      is_lvalue(),
@@ -21311,7 +21299,10 @@ equals(const typedef_decl& l, const typedef_decl& r, change_kind* k)
 	ABG_RETURN_FALSE;
     }
 
-  if (*l.get_underlying_type() != *r.get_underlying_type())
+  if ((!!l.get_underlying_type() != !!r.get_underlying_type())
+      || (l.get_underlying_type()
+	  && r.get_underlying_type()
+	  && *l.get_underlying_type() != *r.get_underlying_type()))
     {
       // Changes to the underlying type of a typedef are considered
       // local, a bit like for pointers.
@@ -22525,7 +22516,7 @@ function_type::get_cached_name(bool internal) const
 	}
       else
 	{
-	  if (priv_->temp_cached_name_.empty())
+	  //if (priv_->temp_cached_name_.empty())
 	    priv_->temp_cached_name_ =
 	      get_function_type_name(this, /*internal=*/false);
 	  return priv_->temp_cached_name_;
@@ -23468,6 +23459,51 @@ function_decl::is_variadic() const
 }
 
 /// Return an ID that tries to uniquely identify the function inside a
+/// program or a library, given a given ELF symbol.
+///
+/// The ID is the concatenation of the function's representation, its
+/// symbol name and its version.
+///
+/// @param s the ELF symbol to use to construct the function ID.
+///
+/// @return the ID.
+interned_string
+function_decl::get_id(const elf_symbol_sptr& s) const
+{
+  const environment& env = get_type()->get_environment();
+  std::ostringstream id;
+  id << get_pretty_representation(/*internal=*/true, /*qualified_name*/true);
+  if (s)
+    {
+      string virtual_member_suffix;
+      if (is_method_decl(this))
+	{
+	  method_decl* m = is_method_decl(this);
+	  ABG_ASSERT(m);
+	  if (get_member_function_is_virtual(m))
+	    {
+	      if (is_declaration_only_class_or_union_type
+		  (m->get_type()->get_class_type(),
+		   /*look_through_decl_only=*/true))
+		virtual_member_suffix += "/o";
+	    }
+	}
+
+      // Let's use the full symbol name with its version as ID.
+      id <<  "{" << s->get_id_string() << "}";
+
+      if (!virtual_member_suffix.empty())
+	id << virtual_member_suffix;
+    }
+  else if (!get_linkage_name().empty())
+    id << "#" << get_linkage_name() << "#";
+
+ interned_string result = env.intern(id.str());
+
+ return result;
+}
+
+/// Return an ID that tries to uniquely identify the function inside a
 /// program or a library.
 ///
 /// So if the function has an underlying elf symbol, the ID is the
@@ -23480,40 +23516,7 @@ interned_string
 function_decl::get_id() const
 {
   if (priv_->id_.empty())
-    {
-      const environment& env = get_type()->get_environment();
-      if (elf_symbol_sptr s = get_symbol())
-	{
-	  string virtual_member_suffix;
-	  if (is_method_decl(this))
-	      {
-		method_decl* m = is_method_decl(this);
-		ABG_ASSERT(m);
-		if (get_member_function_is_virtual(m))
-		  {
-		    if (is_declaration_only_class_or_union_type
-			(m->get_type()->get_class_type(),
-			 /*look_through_decl_only=*/true))
-		      virtual_member_suffix += "/o";
-		  }
-	      }
-	  if (s->has_aliases())
-	    // The symbol has several aliases, so let's use a scheme
-	    // that allows all aliased functions to have different
-	    // IDs.
-	    priv_->id_ = env.intern(get_name() + "/" + s->get_id_string());
-	  else
-	    // Let's use the full symbol name with its version as ID.
-	    priv_->id_ = env.intern(s->get_id_string());
-
-	  if (!virtual_member_suffix.empty())
-	    priv_->id_ = env.intern(priv_->id_ + virtual_member_suffix);
-	}
-      else if (!get_linkage_name().empty())
-	priv_->id_= env.intern(get_linkage_name());
-      else
-	priv_->id_ = env.intern(get_pretty_representation());
-    }
+    priv_->id_ = get_id(get_symbol());
   return priv_->id_;
 }
 
@@ -26259,6 +26262,44 @@ class_decl::hash_value() const
   return h;
 }
 
+/// Test if two methods are equal without taking their symbol or
+/// linkage name into account.
+///
+/// @param f the first method.
+///
+/// @param s the second method.
+///
+/// @return true iff @p f equals @p s without taking their linkage
+/// name or symbol into account.
+static bool
+methods_equal_modulo_elf_symbol(const method_decl_sptr& f,
+				const method_decl_sptr& s)
+{
+  method_decl_sptr first = f, second = s;
+  elf_symbol_sptr saved_first_elf_symbol =
+    first->get_symbol();
+  elf_symbol_sptr saved_second_elf_symbol =
+    second->get_symbol();
+  interned_string saved_first_linkage_name =
+    first->get_linkage_name();
+  interned_string saved_second_linkage_name =
+    second->get_linkage_name();
+
+  first->set_symbol(elf_symbol_sptr());
+  first->set_linkage_name("");
+  second->set_symbol(elf_symbol_sptr());
+  second->set_linkage_name("");
+
+  bool equal = *first == *second;
+
+  first->set_symbol(saved_first_elf_symbol);
+  first->set_linkage_name(saved_first_linkage_name);
+  second->set_symbol(saved_second_elf_symbol);
+  second->set_linkage_name(saved_second_linkage_name);
+
+  return equal;
+}
+
 /// Test if a given method is equivalent to at least of other method
 /// that is in a vector of methods.
 ///
@@ -26287,7 +26328,7 @@ method_matches_at_least_one_in_vector(const method_decl_sptr& method,
     //  already canonicalize type is the left operand, and the type
     //  being canonicalized is the right operand.  This comes from the
     // code in type_base::get_canonical_type_for().
-    if (*method == **i)
+    if (methods_equal_modulo_elf_symbol(method, *i))
       return true;
 
   return false;
@@ -26397,7 +26438,7 @@ equals(const class_decl& l, const class_decl& r, change_kind* k)
 
   // So, there should be the same number of different vtable
   // offsets, the size of two maps must be equals.
-  if (l.get_virtual_mem_fns().size() != r.get_virtual_mem_fns().size())
+  if (l.get_virtual_mem_fns_map().size() != r.get_virtual_mem_fns_map().size())
     {
       result = false;
       if (k)
@@ -27591,7 +27632,7 @@ copy_missing_member_functions(class_or_union_sptr& dest_class,
       vector<method_decl_sptr> methods_to_copy;
 
       for (auto& method : src_class->get_member_functions())
-	if (!get_member_function_is_virtual(method))
+	//	if (!get_member_function_is_virtual(method))
 	  {
 	    string n = method->get_linkage_name();
 	    if (n.empty())

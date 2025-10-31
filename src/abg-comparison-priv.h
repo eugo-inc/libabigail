@@ -1514,6 +1514,17 @@ get_fn_decl_or_var_decl_diff_ancestor(const diff *);
 bool
 is_diff_of_global_decls(const diff*);
 
+template <class Artefact>
+string
+get_identifier_relevant_across_change(Artefact& artefact)
+{
+  string n = artefact->get_symbol()
+    ? artefact->get_symbol()->get_id_string()
+    : artefact->get_linkage_name();
+  if (n.empty())
+    n = artefact->get_pretty_representation();
+  return n;
+}
 } // end namespace comparison
 
 } // namespace abigail

@@ -403,14 +403,18 @@ main()
       if (status != s->status)
 	abicompat_ok = false;
 
+      diffcmd = "diff -u " + ref_report_path + " " + out_report_path;
       if (abicompat_ok)
 	{
-	  diffcmd = "diff -u " + ref_report_path + " " + out_report_path;
 	  if (system(diffcmd.c_str()))
 	    is_ok = false;
 	}
       else
-	is_ok = false;
+	{
+	  diffcmd = "diff -u " + ref_report_path + " " + out_report_path;
+	  system(diffcmd.c_str());
+	  is_ok = false;
+	}
 
       if (is_ok)
 	cnt_passed++;

@@ -1659,6 +1659,25 @@ static decl_base_sptr	handle_class_tdecl(reader&, xmlNodePtr, bool);
 #define RECORD_ARTIFACTS_AS_USED_IN_FN_TYPE(rdr, fn_type)
 #endif
 
+static bool
+maybe_look_through_decorating_member_element(xmlNodePtr& node,
+					     access_specifier& access)
+{
+  if (node
+      && (xmlStrEqual(node->name, BAD_CAST("data-member"))
+	  || xmlStrEqual(node->name, BAD_CAST("member-type"))
+	  || xmlStrEqual(node->name, BAD_CAST("member-function"))
+	  || xmlStrEqual(node->name, BAD_CAST("member-template"))
+	  || xmlStrEqual(node->name, BAD_CAST("template-parameter-type-composition"))
+	  || xmlStrEqual(node->name, BAD_CAST("array-type-def"))))
+    {
+      read_access(node, access);
+      node = node->parent;
+      return true;
+    }
+  return false;
+}
+
 /// Get the IR node representing the scope for a given XML node.
 ///
 /// This function might trigger the building of a full sub-tree of IR.
@@ -1681,17 +1700,10 @@ reader::get_scope_for_node(xmlNodePtr node, access_specifier& access)
 
   xmlNodePtr parent = node->parent;
   access = no_access;
-  if (parent
-      && (xmlStrEqual(parent->name, BAD_CAST("data-member"))
-	  || xmlStrEqual(parent->name, BAD_CAST("member-type"))
-	  || xmlStrEqual(parent->name, BAD_CAST("member-function"))
-	  || xmlStrEqual(parent->name, BAD_CAST("member-template"))
-	  || xmlStrEqual(parent->name, BAD_CAST("template-parameter-type-composition"))
-	  || xmlStrEqual(parent->name, BAD_CAST("array-type-def"))))
-    {
-      read_access(parent, access);
-      parent = parent->parent;
-    }
+  bool keep_going;
+  do
+    keep_going = maybe_look_through_decorating_member_element(parent, access);
+  while (keep_going);
 
   xml_node_decl_base_sptr_map::const_iterator i =
     get_xml_node_decl_map().find(parent);

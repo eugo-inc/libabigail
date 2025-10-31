@@ -3275,6 +3275,9 @@ public:
   is_variadic() const;
 
   interned_string
+  get_id(const elf_symbol_sptr& s) const;
+
+  interned_string
   get_id() const;
 
   virtual bool

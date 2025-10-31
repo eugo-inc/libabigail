@@ -21,7 +21,7 @@
         <var-decl name='' type-id='type-id-6' visibility='default'/>
       </data-member>
     </class-decl>
-    <class-decl name='raw_spinlock' is-struct='yes' visibility='default' size-in-bits='32' hash='da8fb93ecf005bb7' id='type-id-7'>
+    <class-decl name='raw_spinlock' is-struct='yes' visibility='default' size-in-bits='32' hash='ddf1511f69c8e16a' id='type-id-7'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='raw_lock' type-id='type-id-4' visibility='default'/>
       </data-member>
@@ -33,8 +33,8 @@
     </class-decl>
     <typedef-decl name='__u16' type-id='type-id-10' size-in-bits='16' hash='d7723bb93a30b11d' id='type-id-11'/>
     <typedef-decl name='__u32' type-id='type-id-12' size-in-bits='32' hash='e66b43f97c38e87a' id='type-id-13'/>
-    <typedef-decl name='arch_spinlock_t' type-id='type-id-5' size-in-bits='32' id='type-id-4'/>
-    <typedef-decl name='spinlock_t' type-id='type-id-8' size-in-bits='32' id='type-id-14'/>
+    <typedef-decl name='arch_spinlock_t' type-id='type-id-5' size-in-bits='32' hash='d86c035218368808' id='type-id-4'/>
+    <typedef-decl name='spinlock_t' type-id='type-id-8' size-in-bits='32' hash='f132ada361d576e2' id='type-id-14'/>
     <typedef-decl name='u16' type-id='type-id-11' size-in-bits='16' hash='d7723bb93a30b11d' id='type-id-3'/>
     <typedef-decl name='u32' type-id='type-id-13' size-in-bits='32' hash='e66b43f97c38e87a' id='type-id-15'/>
     <union-decl name='' visibility='default' size-in-bits='32' is-anonymous='yes' hash='4b74d1d7646b190e' id='type-id-9'>
@@ -52,11 +52,11 @@
     </union-decl>
     <type-decl name='unsigned int' size-in-bits='32' hash='e66b43f97c38e87a' id='type-id-12'/>
     <type-decl name='unsigned short int' size-in-bits='16' hash='d7723bb93a30b11d#2' id='type-id-10'/>
-    <pointer-type-def type-id='type-id-14' size-in-bits='64' alignment-in-bits='64' hash='1f39275718ec0d44' id='type-id-16'/>
+    <pointer-type-def type-id='type-id-14' size-in-bits='64' alignment-in-bits='64' hash='f4e060197fe5a1c8' id='type-id-16'/>
     <function-decl name='testexport' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='testexport' hash='388da3fa973fde78'>
       <return type-id='type-id-1'/>
     </function-decl>
-    <function-decl name='testexport2' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='testexport2' hash='45121f0c19d288e1'>
+    <function-decl name='testexport2' visibility='default' binding='global' size-in-bits='64' elf-symbol-id='testexport2' hash='4cd0947b0a677714'>
       <parameter type-id='type-id-16'/>
       <return type-id='type-id-1'/>
     </function-decl>

@@ -9921,7 +9921,7 @@ corpus_diff::priv::ensure_lookup_tables_populated()
 	ABG_ASSERT(i < first_->get_functions().size());
 
 	const function_decl* deleted_fn = first_->get_functions()[i];
-	string n = get_function_id_or_pretty_representation(deleted_fn);
+	string n = get_identifier_relevant_across_change(deleted_fn);
 	ABG_ASSERT(!n.empty());
 	// The below is commented out because there can be several
 	// functions with the same ID in the corpus.  So several
@@ -9941,7 +9941,7 @@ corpus_diff::priv::ensure_lookup_tables_populated()
 	  {
 	    unsigned i = *iit;
 	    const function_decl* added_fn = second_->get_functions()[i];
-	    string n = get_function_id_or_pretty_representation(added_fn);
+	    string n = get_identifier_relevant_across_change(added_fn);
 	    ABG_ASSERT(!n.empty());
 	    // The below is commented out because there can be several
 	    // functions with the same ID in the corpus.  So several
@@ -10023,7 +10023,7 @@ corpus_diff::priv::ensure_lookup_tables_populated()
 	ABG_ASSERT(i < first_->get_variables().size());
 
 	const var_decl_sptr deleted_var = first_->get_variables()[i];
-	string n = deleted_var->get_id();
+	string n = get_identifier_relevant_across_change(deleted_var);
 	ABG_ASSERT(!n.empty());
 	// The below is commented out because there can be several
 	// global variables with the same ID in the corpus.  So
@@ -10062,7 +10062,7 @@ corpus_diff::priv::ensure_lookup_tables_populated()
 	  {
 	    unsigned i = *iit;
 	    const var_decl_sptr added_var = second_->get_variables()[i];
-	    string n = added_var->get_id();
+	    string n = get_identifier_relevant_across_change(added_var);
 	    ABG_ASSERT(!n.empty());
 	    {
 	      string_var_ptr_map::const_iterator k = added_vars_.find(n);
@@ -10705,8 +10705,9 @@ corpus_diff::priv::deleted_function_is_suppressed(const function_decl* fn) const
   if (!fn)
     return false;
 
+  string n = get_identifier_relevant_across_change(fn);
   string_function_ptr_map::const_iterator i =
-    suppressed_deleted_fns_.find(fn->get_id());
+    suppressed_deleted_fns_.find(n);
 
   return (i != suppressed_deleted_fns_.end());
 }
@@ -10768,8 +10769,9 @@ corpus_diff::priv::added_function_is_suppressed(const function_decl* fn) const
   if (!fn)
     return false;
 
+  string n = get_identifier_relevant_across_change(fn);
   string_function_ptr_map::const_iterator i =
-    suppressed_added_fns_.find(fn->get_id());
+    suppressed_added_fns_.find(n);
 
   return (i != suppressed_added_fns_.end());
 }
@@ -10787,8 +10789,9 @@ corpus_diff::priv::deleted_variable_is_suppressed(const var_decl_sptr& var) cons
   if (!var)
     return false;
 
+  string n = get_identifier_relevant_across_change(var);
   string_var_ptr_map::const_iterator i =
-    suppressed_deleted_vars_.find(var->get_id());
+    suppressed_deleted_vars_.find(n);
 
   return (i != suppressed_deleted_vars_.end());
 }
@@ -10806,8 +10809,9 @@ corpus_diff::priv::added_variable_is_suppressed(const var_decl_sptr& var) const
   if (!var)
     return false;
 
+  string n = get_identifier_relevant_across_change(var);
   string_var_ptr_map::const_iterator i =
-    suppressed_added_vars_.find(var->get_id());
+    suppressed_added_vars_.find(n);
 
   return (i != suppressed_added_vars_.end());
 }

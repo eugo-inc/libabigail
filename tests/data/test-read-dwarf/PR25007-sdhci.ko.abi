@@ -57,7 +57,7 @@
     <array-type-def dimensions='1' type-id='type-id-14' size-in-bits='4096' hash='270157bc8fd79988' id='type-id-15'>
       <subrange length='32' lower-bound='0' upper-bound='31' type-id='type-id-1' size-in-bits='64' is-anonymous='yes' hash='99f823ef025a9d75' id='type-id-16'/>
     </array-type-def>
-    <array-type-def dimensions='1' type-id='type-id-17' size-in-bits='256' hash='d2bb02b926125142' id='type-id-18'>
+    <array-type-def dimensions='1' type-id='type-id-17' size-in-bits='256' hash='c4b8fa2505cab781' id='type-id-18'>
       <subrange length='4' lower-bound='0' upper-bound='3' type-id='type-id-1' size-in-bits='64' is-anonymous='yes' hash='cee611f4a73e486c' id='type-id-19'/>
     </array-type-def>
     <type-decl name='bool' size-in-bits='8' hash='5ba96bb22f4237fb' id='type-id-20'/>
@@ -236,7 +236,7 @@
     <array-type-def dimensions='1' type-id='type-id-73' size-in-bits='16384' hash='7d2a5c67373d58a9' id='type-id-74'>
       <subrange length='64' lower-bound='0' upper-bound='63' type-id='type-id-1' size-in-bits='64' is-anonymous='yes' hash='6066f2053fe47763' id='type-id-75'/>
     </array-type-def>
-    <array-type-def dimensions='1' type-id='type-id-76' size-in-bits='unknown' hash='091a9904f887a6db' id='type-id-77'>
+    <array-type-def dimensions='1' type-id='type-id-76' size-in-bits='unknown' hash='d28d0ef1bc14e1f0' id='type-id-77'>
       <subrange length='unknown' lower-bound='0' upper-bound='0' type-id='type-id-1' size-in-bits='64' is-anonymous='yes' hash='eba0a2b392137dcb' id='type-id-78'/>
     </array-type-def>
     <array-type-def dimensions='1' type-id='type-id-79' size-in-bits='384' hash='cab6d2b334ecc0ee' id='type-id-80'>
@@ -710,7 +710,7 @@
         <var-decl name='wait' type-id='type-id-204' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/completion.h' line='28' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='core_state' is-struct='yes' visibility='default' size-in-bits='448' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='365' column='1' hash='8b6072758e698e8a' id='type-id-205'>
+    <class-decl name='core_state' is-struct='yes' visibility='default' size-in-bits='448' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='365' column='1' hash='ebe07238c8b0c827' id='type-id-205'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='nr_threads' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='366' column='1'/>
       </data-member>
@@ -783,7 +783,7 @@
         <var-decl name='bits' type-id='type-id-212' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cpumask.h' line='16' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='cred' is-struct='yes' visibility='default' size-in-bits='1344' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cred.h' line='111' column='1' hash='c3291ec575491c21' id='type-id-213'>
+    <class-decl name='cred' is-struct='yes' visibility='default' size-in-bits='1344' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cred.h' line='111' column='1' hash='8166cc6869f1f436' id='type-id-213'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='usage' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cred.h' line='112' column='1'/>
       </data-member>
@@ -1072,7 +1072,7 @@
         <var-decl name='dismiss' type-id='type-id-187' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pm.h' line='654' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='dev_pm_info' is-struct='yes' visibility='default' size-in-bits='2432' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pm.h' line='573' column='1' hash='b7c124c1ac24afc4' id='type-id-267'>
+    <class-decl name='dev_pm_info' is-struct='yes' visibility='default' size-in-bits='2432' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pm.h' line='573' column='1' hash='c4cd9702caa050ff' id='type-id-267'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='power_state' type-id='type-id-268' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pm.h' line='574' column='1'/>
       </data-member>
@@ -1609,7 +1609,7 @@
         <var-decl name='max_mapping_size' type-id='type-id-324' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dma-mapping.h' line='133' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='dquot' is-struct='yes' visibility='default' size-in-bits='1664' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/quota.h' line='294' column='1' hash='8bbf4b2a41e44b52' id='type-id-325'>
+    <class-decl name='dquot' is-struct='yes' visibility='default' size-in-bits='1664' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/quota.h' line='294' column='1' hash='2464eb788bf36f4d' id='type-id-325'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='dq_hash' type-id='type-id-65' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/quota.h' line='295' column='1'/>
       </data-member>
@@ -1764,7 +1764,7 @@
         <var-decl name='fi_extents_start' type-id='type-id-349' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1729' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='file' is-struct='yes' visibility='default' size-in-bits='2048' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='922' column='1' hash='bc05c4ed66f8b34b' id='type-id-350'>
+    <class-decl name='file' is-struct='yes' visibility='default' size-in-bits='2048' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='922' column='1' hash='05a659a34b0c64ce' id='type-id-350'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='f_u' type-id='type-id-351' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='926' column='1'/>
       </data-member>
@@ -2181,7 +2181,7 @@
         <var-decl name='args' type-id='type-id-417' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fwnode.h' line='45' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='group_info' is-struct='yes' visibility='default' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cred.h' line='25' column='1' hash='c6920efe04b1216c' id='type-id-418'>
+    <class-decl name='group_info' is-struct='yes' visibility='default' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cred.h' line='25' column='1' hash='ce3afa2e8a73ec23' id='type-id-418'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='usage' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cred.h' line='26' column='1'/>
       </data-member>
@@ -2360,7 +2360,7 @@
         <var-decl name='idr_next' type-id='type-id-170' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/idr.h' line='22' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='inode' is-struct='yes' visibility='default' size-in-bits='4672' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='621' column='1' hash='f35750334cf71f50' id='type-id-438'>
+    <class-decl name='inode' is-struct='yes' visibility='default' size-in-bits='4672' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='621' column='1' hash='9f6bbf7ab5867d20' id='type-id-438'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='i_mode' type-id='type-id-154' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='622' column='1'/>
       </data-member>
@@ -2589,7 +2589,7 @@
         <var-decl name='set_acl' type-id='type-id-472' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1871' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='io_context' is-struct='yes' visibility='default' size-in-bits='832' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='98' column='1' hash='2a1a8fddc63cc21f' id='type-id-473'>
+    <class-decl name='io_context' is-struct='yes' visibility='default' size-in-bits='832' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='98' column='1' hash='728a84d20ceff5ac' id='type-id-473'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='refcount' type-id='type-id-17' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='99' column='1'/>
       </data-member>
@@ -2731,7 +2731,7 @@
         <var-decl name='target_kn' type-id='type-id-495' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='97' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='kernfs_node' is-struct='yes' visibility='default' size-in-bits='1024' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='131' column='1' hash='18d6c9a1382746c7' id='type-id-500'>
+    <class-decl name='kernfs_node' is-struct='yes' visibility='default' size-in-bits='1024' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='131' column='1' hash='91a19cdf79312e90' id='type-id-500'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='count' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='132' column='1'/>
       </data-member>
@@ -3183,7 +3183,7 @@
         <var-decl name='uevent' type-id='type-id-572' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kobject.h' line='160' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='kstat' is-struct='yes' visibility='default' size-in-bits='1088' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/stat.h' line='24' column='1' hash='3c6c6fca6b1a2919' id='type-id-573'>
+    <class-decl name='kstat' is-struct='yes' visibility='default' size-in-bits='1088' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/stat.h' line='24' column='1' hash='702ba9de458d7fa1' id='type-id-573'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='result_mask' type-id='type-id-178' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/stat.h' line='25' column='1'/>
       </data-member>
@@ -3518,7 +3518,7 @@
         <var-decl name='dqi_priv' type-id='type-id-124' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/quota.h' line='232' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='mm_context_t' is-struct='yes' naming-typedef-id='type-id-609' visibility='default' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/mmu.h' line='19' column='1' hash='4c03dce0c8c008b5' id='type-id-610'>
+    <class-decl name='mm_context_t' is-struct='yes' naming-typedef-id='type-id-609' visibility='default' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/mmu.h' line='19' column='1' hash='739d5e3a4cd7cd45' id='type-id-610'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='id' type-id='type-id-148' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/mmu.h' line='20' column='1'/>
       </data-member>
@@ -3529,7 +3529,7 @@
         <var-decl name='flags' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/mmu.h' line='22' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='mm_rss_stat' is-struct='yes' visibility='default' size-in-bits='256' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types_task.h' line='56' column='1' hash='2050be8133eb2615' id='type-id-611'>
+    <class-decl name='mm_rss_stat' is-struct='yes' visibility='default' size-in-bits='256' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types_task.h' line='56' column='1' hash='f07f2b3333986e39' id='type-id-611'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='count' type-id='type-id-18' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types_task.h' line='57' column='1'/>
       </data-member>
@@ -4086,7 +4086,7 @@
         <var-decl name='feature_support' type-id='type-id-170' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mmc/card.h' line='126' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='mmc_host' is-struct='yes' visibility='default' size-in-bits='11264' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mmc/host.h' line='270' column='1' hash='b04ea06218442bf6' id='type-id-649'>
+    <class-decl name='mmc_host' is-struct='yes' visibility='default' size-in-bits='11264' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mmc/host.h' line='270' column='1' hash='a754ab63be796c8f' id='type-id-649'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='parent' type-id='type-id-182' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mmc/host.h' line='271' column='1'/>
       </data-member>
@@ -4498,7 +4498,7 @@
         <var-decl name='ftrace_trampoline' type-id='type-id-675' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/module.h' line='24' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='mod_kallsyms' is-struct='yes' visibility='default' size-in-bits='256' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/module.h' line='332' column='1' hash='fa42cb6c95aa7010' id='type-id-676'>
+    <class-decl name='mod_kallsyms' is-struct='yes' visibility='default' size-in-bits='256' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/module.h' line='332' column='1' hash='ea68a15d8578e2e4' id='type-id-676'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='symtab' type-id='type-id-677' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/module.h' line='333' column='1'/>
       </data-member>
@@ -4531,7 +4531,7 @@
         <var-decl name='node' type-id='type-id-577' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/module.h' line='305' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='module' is-struct='yes' visibility='default' size-in-bits='7168' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/module.h' line='348' column='1' hash='91af5e164d230c9f' id='type-id-679'>
+    <class-decl name='module' is-struct='yes' visibility='default' size-in-bits='7168' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/module.h' line='348' column='1' hash='ede30631c0bcbdd6' id='type-id-679'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='state' type-id='type-id-53' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/module.h' line='349' column='1'/>
       </data-member>
@@ -4758,7 +4758,7 @@
         <var-decl name='mtn' type-id='type-id-678' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/module.h' line='321' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='mutex' is-struct='yes' visibility='default' size-in-bits='256' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mutex.h' line='53' column='1' hash='d1a947666dd8c2aa' id='type-id-167'>
+    <class-decl name='mutex' is-struct='yes' visibility='default' size-in-bits='256' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mutex.h' line='53' column='1' hash='56b3e1dabecc1dad' id='type-id-167'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='owner' type-id='type-id-17' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mutex.h' line='54' column='1'/>
       </data-member>
@@ -4804,7 +4804,7 @@
         <var-decl name='priority' type-id='type-id-71' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/notifier.h' line='57' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='ns_common' is-struct='yes' visibility='default' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/ns_common.h' line='7' column='1' hash='ef193236f8da67b4' id='type-id-716'>
+    <class-decl name='ns_common' is-struct='yes' visibility='default' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/ns_common.h' line='7' column='1' hash='a80f1d472d735732' id='type-id-716'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='stashed' type-id='type-id-17' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/ns_common.h' line='8' column='1'/>
       </data-member>
@@ -4815,7 +4815,7 @@
         <var-decl name='inum' type-id='type-id-170' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/ns_common.h' line='10' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='nsproxy' is-struct='yes' visibility='default' size-in-bits='448' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/nsproxy.h' line='31' column='1' hash='7ccc4c77ae3b9d66' id='type-id-718'>
+    <class-decl name='nsproxy' is-struct='yes' visibility='default' size-in-bits='448' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/nsproxy.h' line='31' column='1' hash='ff4109e71237b752' id='type-id-718'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='count' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/nsproxy.h' line='32' column='1'/>
       </data-member>
@@ -4860,12 +4860,12 @@
         <var-decl name='tv_nsec' type-id='type-id-645' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/time32.h' line='21' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='optimistic_spin_queue' is-struct='yes' visibility='default' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/osq_lock.h' line='15' column='1' hash='88e9ae6142d36a7d' id='type-id-707'>
+    <class-decl name='optimistic_spin_queue' is-struct='yes' visibility='default' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/osq_lock.h' line='15' column='1' hash='c38342ee83b58900' id='type-id-707'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='tail' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/osq_lock.h' line='20' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='page' is-struct='yes' visibility='default' size-in-bits='512' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='69' column='1' hash='aaae4ba28e6d9e5d' id='type-id-728'>
+    <class-decl name='page' is-struct='yes' visibility='default' size-in-bits='512' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='69' column='1' hash='f9172ab04df8025d' id='type-id-728'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='flags' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='70' column='1'/>
       </data-member>
@@ -4901,7 +4901,7 @@
         <var-decl name='dentry' type-id='type-id-233' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/path.h' line='10' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='percpu_ref' is-struct='yes' visibility='default' size-in-bits='448' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/percpu-refcount.h' line='95' column='1' hash='d3e7128d02b3b34f' id='type-id-259'>
+    <class-decl name='percpu_ref' is-struct='yes' visibility='default' size-in-bits='448' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/percpu-refcount.h' line='95' column='1' hash='2eaa2e7bdcb306af' id='type-id-259'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='count' type-id='type-id-17' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/percpu-refcount.h' line='96' column='1'/>
       </data-member>
@@ -4971,7 +4971,7 @@
         <var-decl name='numbers' type-id='type-id-745' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pid.h' line='68' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='pid_namespace' is-struct='yes' visibility='default' size-in-bits='1600' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pid_namespace.h' line='24' column='1' hash='6b96af9ea4842df9' id='type-id-746'>
+    <class-decl name='pid_namespace' is-struct='yes' visibility='default' size-in-bits='1600' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pid_namespace.h' line='24' column='1' hash='337bebd36dec70e0' id='type-id-746'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='kref' type-id='type-id-559' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pid_namespace.h' line='25' column='1'/>
       </data-member>
@@ -5128,7 +5128,7 @@
         <var-decl name='apga' type-id='type-id-761' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pointer_auth.h' line='30' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='pud_t' is-struct='yes' naming-typedef-id='type-id-763' visibility='default' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/pgtable-nop4d-hack.h' line='15' column='1' hash='62c8d9776a7dd2ce' id='type-id-764'>
+    <class-decl name='pud_t' is-struct='yes' naming-typedef-id='type-id-763' visibility='default' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/pgtable-nop4d-hack.h' line='15' column='1' hash='2d0c9ade4c6d4627' id='type-id-764'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='pgd' type-id='type-id-738' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/pgtable-nop4d-hack.h' line='15' column='1'/>
       </data-member>
@@ -5385,7 +5385,7 @@
         <var-decl name='flags' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/ratelimit.h' line='23' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='raw_spinlock' is-struct='yes' visibility='default' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/spinlock_types.h' line='20' column='1' hash='da8fb93ecf005bb7' id='type-id-786'>
+    <class-decl name='raw_spinlock' is-struct='yes' visibility='default' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/spinlock_types.h' line='20' column='1' hash='96c26ea420331b75' id='type-id-786'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='raw_lock' type-id='type-id-770' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/spinlock_types.h' line='21' column='1'/>
       </data-member>
@@ -5450,7 +5450,7 @@
         <var-decl name='task' type-id='type-id-207' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/rcuwait.h' line='21' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='refcount_struct' is-struct='yes' visibility='default' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/refcount.h' line='19' column='1' hash='7b0993dc1343672b' id='type-id-790'>
+    <class-decl name='refcount_struct' is-struct='yes' visibility='default' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/refcount.h' line='19' column='1' hash='d9c9cd55a5e25a4d' id='type-id-790'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='refs' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/refcount.h' line='20' column='1'/>
       </data-member>
@@ -5517,7 +5517,7 @@
         <var-decl name='rlim_max' type-id='type-id-799' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/linux/resource.h' line='45' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='rw_semaphore' is-struct='yes' visibility='default' size-in-bits='320' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/rwsem.h' line='35' column='1' hash='b2f91f4b2f5581e5' id='type-id-119'>
+    <class-decl name='rw_semaphore' is-struct='yes' visibility='default' size-in-bits='320' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/rwsem.h' line='35' column='1' hash='3e56aca701a67227' id='type-id-119'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='count' type-id='type-id-17' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/rwsem.h' line='36' column='1'/>
       </data-member>
@@ -5534,7 +5534,7 @@
         <var-decl name='wait_list' type-id='type-id-79' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/rwsem.h' line='47' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='rwlock_t' is-struct='yes' naming-typedef-id='type-id-344' visibility='default' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/rwlock_types.h' line='11' column='1' hash='92a1f934f16a153d' id='type-id-800'>
+    <class-decl name='rwlock_t' is-struct='yes' naming-typedef-id='type-id-344' visibility='default' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/rwlock_types.h' line='11' column='1' hash='ffe67d488b01ce7b' id='type-id-800'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='raw_lock' type-id='type-id-801' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/rwlock_types.h' line='12' column='1'/>
       </data-member>
@@ -6279,7 +6279,7 @@
         <var-decl name='memcg' type-id='type-id-731' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/shrinker.h' line='33' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='shrinker' is-struct='yes' visibility='default' size-in-bits='512' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/shrinker.h' line='60' column='1' hash='28f63b9af6db3043' id='type-id-840'>
+    <class-decl name='shrinker' is-struct='yes' visibility='default' size-in-bits='512' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/shrinker.h' line='60' column='1' hash='816138f3cc71835e' id='type-id-840'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='count_objects' type-id='type-id-841' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/shrinker.h' line='61' column='1'/>
       </data-member>
@@ -6319,7 +6319,7 @@
         <var-decl name='sa_mask' type-id='type-id-845' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/signal_types.h' line='46' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='sighand_struct' is-struct='yes' visibility='default' size-in-bits='16640' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/signal.h' line='17' column='1' hash='fc2ef645d181652b' id='type-id-846'>
+    <class-decl name='sighand_struct' is-struct='yes' visibility='default' size-in-bits='16640' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/signal.h' line='17' column='1' hash='6765d2f7350b3e16' id='type-id-846'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='siglock' type-id='type-id-123' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/signal.h' line='18' column='1'/>
       </data-member>
@@ -6333,7 +6333,7 @@
         <var-decl name='action' type-id='type-id-74' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/signal.h' line='21' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='signal_struct' is-struct='yes' visibility='default' size-in-bits='8064' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/signal.h' line='85' column='1' hash='e87291e5ee73f2c0' id='type-id-847'>
+    <class-decl name='signal_struct' is-struct='yes' visibility='default' size-in-bits='8064' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/signal.h' line='85' column='1' hash='cce79055770678b1' id='type-id-847'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='sigcnt' type-id='type-id-526' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/signal.h' line='86' column='1'/>
       </data-member>
@@ -6536,7 +6536,7 @@
         <var-decl name='' type-id='type-id-859' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/spinlock_types.h' line='62' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='srcu_data' is-struct='yes' visibility='default' size-in-bits='2560' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='24' column='1' hash='7878936f76517558' id='type-id-860'>
+    <class-decl name='srcu_data' is-struct='yes' visibility='default' size-in-bits='2560' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='24' column='1' hash='27cd542073ca1d22' id='type-id-860'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='srcu_lock_count' type-id='type-id-861' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='26' column='1'/>
       </data-member>
@@ -6580,7 +6580,7 @@
         <var-decl name='ssp' type-id='type-id-862' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='42' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='srcu_node' is-struct='yes' visibility='default' size-in-bits='768' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='48' column='1' hash='4268d274b572cf51' id='type-id-108'>
+    <class-decl name='srcu_node' is-struct='yes' visibility='default' size-in-bits='768' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='48' column='1' hash='c56ba717d2f38750' id='type-id-108'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='lock' type-id='type-id-123' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='49' column='1'/>
       </data-member>
@@ -6603,7 +6603,7 @@
         <var-decl name='grphi' type-id='type-id-71' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='58' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='srcu_struct' is-struct='yes' visibility='default' size-in-bits='4800' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='64' column='1' hash='c1e08c54f9b0818b' id='type-id-863'>
+    <class-decl name='srcu_struct' is-struct='yes' visibility='default' size-in-bits='4800' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='64' column='1' hash='ee49cac1db7b6e76' id='type-id-863'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='node' type-id='type-id-109' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='65' column='1'/>
       </data-member>
@@ -6653,12 +6653,12 @@
         <var-decl name='work' type-id='type-id-226' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/srcutree.h' line='84' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='static_key' is-struct='yes' visibility='default' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/jump_label.h' line='110' column='1' hash='f79de7ae2773a6b8' id='type-id-865'>
+    <class-decl name='static_key' is-struct='yes' visibility='default' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/jump_label.h' line='110' column='1' hash='21a2a9c87900aa42' id='type-id-865'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='enabled' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/jump_label.h' line='111' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='super_block' is-struct='yes' visibility='default' size-in-bits='11264' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1406' column='1' hash='0163a657d334a45a' id='type-id-866'>
+    <class-decl name='super_block' is-struct='yes' visibility='default' size-in-bits='11264' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1406' column='1' hash='26c6ce45649e18b1' id='type-id-866'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='s_list' type-id='type-id-79' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1407' column='1'/>
       </data-member>
@@ -6945,7 +6945,7 @@
         <var-decl name='sum_exec_runtime' type-id='type-id-646' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched.h' line='260' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='task_cputime_atomic' is-struct='yes' visibility='default' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/signal.h' line='44' column='1' hash='a81b1545a64a41b5' id='type-id-897'>
+    <class-decl name='task_cputime_atomic' is-struct='yes' visibility='default' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/signal.h' line='44' column='1' hash='4fe4ea8963bdcd7a' id='type-id-897'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='utime' type-id='type-id-148' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/signal.h' line='45' column='1'/>
       </data-member>
@@ -6990,7 +6990,7 @@
         <var-decl name='count' type-id='type-id-72' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types_task.h' line='52' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='task_struct' is-struct='yes' visibility='default' size-in-bits='28672' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched.h' line='637' column='1' hash='33878aeec3ff42a2' id='type-id-899'>
+    <class-decl name='task_struct' is-struct='yes' visibility='default' size-in-bits='28672' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched.h' line='637' column='1' hash='1dc3a883c19ab575' id='type-id-899'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='thread_info' type-id='type-id-900' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched.h' line='643' column='1'/>
       </data-member>
@@ -7712,7 +7712,7 @@
         <var-decl name='__reserved' type-id='type-id-3' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/uapi/asm/ptrace.h' line='85' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='user_struct' is-struct='yes' visibility='default' size-in-bits='960' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/user.h' line='13' column='1' hash='cfe2fc492c1d0d81' id='type-id-950'>
+    <class-decl name='user_struct' is-struct='yes' visibility='default' size-in-bits='960' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/user.h' line='13' column='1' hash='bd5934fee9fbe3ad' id='type-id-950'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='__count' type-id='type-id-526' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched/user.h' line='14' column='1'/>
       </data-member>
@@ -7760,7 +7760,7 @@
         <var-decl name='b' type-id='type-id-10' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uuid.h' line='17' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='vm_area_struct' is-struct='yes' visibility='default' size-in-bits='1472' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='287' column='1' hash='d5aed6b1a73b1c3a' id='type-id-952'>
+    <class-decl name='vm_area_struct' is-struct='yes' visibility='default' size-in-bits='1472' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='287' column='1' hash='43e6832c99159187' id='type-id-952'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='vm_start' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='290' column='1'/>
       </data-member>
@@ -7816,7 +7816,7 @@
         <var-decl name='vm_userfaultfd_ctx' type-id='type-id-956' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='357' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='vm_fault' is-struct='yes' visibility='default' size-in-bits='832' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm.h' line='417' column='1' hash='f33cacfbc5ea0dda' id='type-id-957'>
+    <class-decl name='vm_fault' is-struct='yes' visibility='default' size-in-bits='832' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm.h' line='417' column='1' hash='ad07314eafec9b62' id='type-id-957'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='vma' type-id='type-id-953' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm.h' line='418' column='1'/>
       </data-member>
@@ -7953,7 +7953,7 @@
         <var-decl name='alloc' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/memremap.h' line='23' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='wait_queue_head' is-struct='yes' visibility='default' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/wait.h' line='34' column='1' hash='a110acc3c0f1673e' id='type-id-978'>
+    <class-decl name='wait_queue_head' is-struct='yes' visibility='default' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/wait.h' line='34' column='1' hash='44785c8dfa526aa8' id='type-id-978'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='lock' type-id='type-id-123' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/wait.h' line='35' column='1'/>
       </data-member>
@@ -7966,7 +7966,7 @@
         <var-decl name='next' type-id='type-id-979' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched.h' line='634' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='wakeup_source' is-struct='yes' visibility='default' size-in-bits='1408' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pm_wakeup.h' line='41' column='1' hash='0e8cd51fde024758' id='type-id-980'>
+    <class-decl name='wakeup_source' is-struct='yes' visibility='default' size-in-bits='1408' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pm_wakeup.h' line='41' column='1' hash='42e4880f2a8e48f2' id='type-id-980'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='name' type-id='type-id-153' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pm_wakeup.h' line='42' column='1'/>
       </data-member>
@@ -8022,7 +8022,7 @@
         <var-decl name='autosleep_enabled' type-id='type-id-168' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pm_wakeup.h' line='59' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='work_struct' is-struct='yes' visibility='default' size-in-bits='256' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/workqueue.h' line='102' column='1' hash='815497b9603bfbca' id='type-id-227'>
+    <class-decl name='work_struct' is-struct='yes' visibility='default' size-in-bits='256' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/workqueue.h' line='102' column='1' hash='35a1515091c41b16' id='type-id-227'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='data' type-id='type-id-17' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/workqueue.h' line='103' column='1'/>
       </data-member>
@@ -8033,7 +8033,7 @@
         <var-decl name='func' type-id='type-id-981' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/workqueue.h' line='105' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='xarray' is-struct='yes' visibility='default' size-in-bits='128' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/xarray.h' line='292' column='1' hash='0d8520b46083946d' id='type-id-115'>
+    <class-decl name='xarray' is-struct='yes' visibility='default' size-in-bits='128' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/xarray.h' line='292' column='1' hash='5e17b3c9eac7940b' id='type-id-115'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='xa_lock' type-id='type-id-123' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/xarray.h' line='293' column='1'/>
       </data-member>
@@ -8044,7 +8044,7 @@
         <var-decl name='xa_head' type-id='type-id-124' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/xarray.h' line='296' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__25' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='55' column='1' hash='0195bf1722dd9fc3' id='type-id-982'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='55' column='1' hash='0195bf1722dd9fc3' id='type-id-982'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_pid' type-id='type-id-983' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='56' column='1'/>
       </data-member>
@@ -8061,7 +8061,7 @@
         <var-decl name='_stime' type-id='type-id-985' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='60' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__24' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='48' column='1' hash='38f0b624005a95ef#2' id='type-id-986'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='48' column='1' hash='38f0b624005a95ef#2' id='type-id-986'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_pid' type-id='type-id-983' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='49' column='1'/>
       </data-member>
@@ -8072,7 +8072,7 @@
         <var-decl name='_sigval' type-id='type-id-987' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='51' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__22' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='34' column='1' hash='c58d87021dbce8f2#3' id='type-id-988'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='34' column='1' hash='c58d87021dbce8f2#3' id='type-id-988'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_pid' type-id='type-id-983' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='35' column='1'/>
       </data-member>
@@ -8080,7 +8080,7 @@
         <var-decl name='_uid' type-id='type-id-984' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='36' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__23' is-struct='yes' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='40' column='1' hash='0d0315e3c65d38a2#4' id='type-id-989'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='40' column='1' hash='0d0315e3c65d38a2#4' id='type-id-989'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_tid' type-id='type-id-990' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='41' column='1'/>
       </data-member>
@@ -8094,7 +8094,7 @@
         <var-decl name='_sys_private' type-id='type-id-71' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='44' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__31' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='65' column='1' hash='36db6e343cff7fe1#5' id='type-id-991'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='65' column='1' hash='36db6e343cff7fe1#5' id='type-id-991'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='autask' type-id='type-id-145' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='66' column='1'/>
       </data-member>
@@ -8102,7 +8102,7 @@
         <var-decl name='vaddr' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='67' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__32' is-struct='yes' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='70' column='1' hash='c36f40be040f84c2#6' id='type-id-992'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='70' column='1' hash='c36f40be040f84c2#6' id='type-id-992'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='dup_xol_work' type-id='type-id-192' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='71' column='1'/>
       </data-member>
@@ -8110,7 +8110,7 @@
         <var-decl name='dup_xol_addr' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='72' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__27' is-struct='yes' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='84' column='1' hash='69cf084dfcd7d7b0#7' id='type-id-993'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='84' column='1' hash='69cf084dfcd7d7b0#7' id='type-id-993'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_dummy_bnd' type-id='type-id-39' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='85' column='1'/>
       </data-member>
@@ -8121,7 +8121,7 @@
         <var-decl name='_upper' type-id='type-id-124' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='87' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__28' is-struct='yes' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='90' column='1' hash='ad79031096e5d315#8' id='type-id-994'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='96' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='90' column='1' hash='ad79031096e5d315#8' id='type-id-994'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_dummy_pkey' type-id='type-id-39' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='91' column='1'/>
       </data-member>
@@ -8129,7 +8129,7 @@
         <var-decl name='_pkey' type-id='type-id-2' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='92' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__16' is-struct='yes' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='38' column='1' hash='abb3fd0cc638fb21#9' id='type-id-995'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='38' column='1' hash='abb3fd0cc638fb21#9' id='type-id-995'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='clockid' type-id='type-id-429' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='39' column='1'/>
       </data-member>
@@ -8143,7 +8143,7 @@
         <var-decl name='expires' type-id='type-id-210' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='45' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__34' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='158' column='1' hash='d17ad6c6925bf3b0#10' id='type-id-997'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='158' column='1' hash='d17ad6c6925bf3b0#10' id='type-id-997'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='pgmap' type-id='type-id-998' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='160' column='1'/>
       </data-member>
@@ -8151,12 +8151,12 @@
         <var-decl name='zone_device_data' type-id='type-id-124' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='161' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__4' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='97' column='1' hash='6b3b2004821cd498#11' id='type-id-999'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='97' column='1' hash='6b3b2004821cd498#11' id='type-id-999'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='dma_addr' type-id='type-id-804' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='102' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__21' is-struct='yes' visibility='default' size-in-bits='384' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/signal_types.h' line='13' column='1' hash='dfa09aea964aa962#12' id='type-id-490'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='384' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/signal_types.h' line='13' column='1' hash='dfa09aea964aa962#12' id='type-id-490'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='si_signo' type-id='type-id-71' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/signal_types.h' line='13' column='1'/>
       </data-member>
@@ -8170,7 +8170,7 @@
         <var-decl name='_sifields' type-id='type-id-1000' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/signal_types.h' line='13' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__36' is-struct='yes' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1096' column='1' hash='bb343ec4267c6342#13' id='type-id-1001'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1096' column='1' hash='bb343ec4267c6342#13' id='type-id-1001'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='link' type-id='type-id-79' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1097' column='1'/>
       </data-member>
@@ -8181,7 +8181,7 @@
         <var-decl name='debug_id' type-id='type-id-170' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1099' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__3' is-struct='yes' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='79' column='1' hash='fbe5ac4afc138415#14' id='type-id-1002'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='79' column='1' hash='fbe5ac4afc138415#14' id='type-id-1002'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='lru' type-id='type-id-79' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='85' column='1'/>
       </data-member>
@@ -8195,7 +8195,7 @@
         <var-decl name='private' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='95' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__20' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='236' column='1' hash='731084addafe9db3#15' id='type-id-1003'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='236' column='1' hash='731084addafe9db3#15' id='type-id-1003'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='name_link' type-id='type-id-79' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='238' column='1'/>
       </data-member>
@@ -8203,7 +8203,7 @@
         <var-decl name='keys' type-id='type-id-146' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='239' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__29' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='98' column='1' hash='b79a2ebb7db0ec38#16' id='type-id-1004'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='98' column='1' hash='b79a2ebb7db0ec38#16' id='type-id-1004'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_band' type-id='type-id-85' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='99' column='1'/>
       </data-member>
@@ -8211,7 +8211,7 @@
         <var-decl name='_fd' type-id='type-id-71' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='100' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__6' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='107' column='1' hash='337f0eac95e7f113#17' id='type-id-1005'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='107' column='1' hash='337f0eac95e7f113#17' id='type-id-1005'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='next' type-id='type-id-733' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='108' column='1'/>
       </data-member>
@@ -8222,7 +8222,7 @@
         <var-decl name='pobjects' type-id='type-id-71' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='111' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__17' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='48' column='1' hash='54bb7b52332f5b42#18' id='type-id-1006'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='48' column='1' hash='54bb7b52332f5b42#18' id='type-id-1006'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='ufds' type-id='type-id-1007' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='49' column='1'/>
       </data-member>
@@ -8239,7 +8239,7 @@
         <var-decl name='tv_nsec' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='53' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__12' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='322' column='1' hash='79c6a7ffaa6944a7#19' id='type-id-1008'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='322' column='1' hash='79c6a7ffaa6944a7#19' id='type-id-1008'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='rb' type-id='type-id-100' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='323' column='1'/>
       </data-member>
@@ -8247,7 +8247,7 @@
         <var-decl name='rb_subtree_last' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='324' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__37' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/lockref.h' line='30' column='1' hash='53cb9edeaaab5305#20' id='type-id-1009'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/lockref.h' line='30' column='1' hash='b1cf7bfb1daac51c#20' id='type-id-1009'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='lock' type-id='type-id-123' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/lockref.h' line='31' column='1'/>
       </data-member>
@@ -8255,7 +8255,7 @@
         <var-decl name='count' type-id='type-id-71' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/lockref.h' line='32' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__18' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='95' column='1' hash='b93cf395e813c843#21' id='type-id-1010'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='95' column='1' hash='b93cf395e813c843#21' id='type-id-1010'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='desc_len' type-id='type-id-444' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='97' column='1'/>
       </data-member>
@@ -8263,7 +8263,7 @@
         <var-decl name='desc' type-id='type-id-37' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='98' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__1' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='36' column='1' hash='d450d530d7a469f9#22' id='type-id-1011'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='36' column='1' hash='d450d530d7a469f9#22' id='type-id-1011'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='locked_pending' type-id='type-id-444' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='37' column='1'/>
       </data-member>
@@ -8271,7 +8271,7 @@
         <var-decl name='tail' type-id='type-id-444' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='38' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__13' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/thread_info.h' line='36' column='1' hash='f56f9aed82d575f0#23' id='type-id-1012'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/thread_info.h' line='36' column='1' hash='f56f9aed82d575f0#23' id='type-id-1012'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='count' type-id='type-id-178' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/thread_info.h' line='41' column='1'/>
       </data-member>
@@ -8279,7 +8279,7 @@
         <var-decl name='need_resched' type-id='type-id-178' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/thread_info.h' line='42' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__2' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='49' column='1' hash='ef5fc29341430067#24' id='type-id-1013'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='49' column='1' hash='ef5fc29341430067#24' id='type-id-1013'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='hash' type-id='type-id-178' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='50' column='1'/>
       </data-member>
@@ -8287,7 +8287,7 @@
         <var-decl name='len' type-id='type-id-178' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='50' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__38' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='109' column='1' hash='0cdcd46063fb8caf#25' id='type-id-1014'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='109' column='1' hash='0cdcd46063fb8caf#25' id='type-id-1014'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='ino' type-id='type-id-178' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='116' column='1'/>
       </data-member>
@@ -8295,7 +8295,7 @@
         <var-decl name='generation' type-id='type-id-178' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='117' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__15' is-struct='yes' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='29' column='1' hash='20668605db41a110#26' id='type-id-1015'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='29' column='1' hash='20668605db41a110#26' id='type-id-1015'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='uaddr' type-id='type-id-1016' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='30' column='1'/>
       </data-member>
@@ -8315,7 +8315,7 @@
         <var-decl name='uaddr2' type-id='type-id-1016' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='35' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__14' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched.h' line='617' column='1' hash='caa2bb36786e2602#27' id='type-id-1017'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched.h' line='617' column='1' hash='caa2bb36786e2602#27' id='type-id-1017'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='blocked' type-id='type-id-171' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/sched.h' line='618' column='1'/>
       </data-member>
@@ -8337,7 +8337,7 @@
         <var-decl name='pending' type-id='type-id-171' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='34' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__36' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qrwlock_types.h' line='16' column='1' hash='42f7fb79b2803601#29' id='type-id-1019'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qrwlock_types.h' line='16' column='1' hash='42f7fb79b2803601#29' id='type-id-1019'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='wlocked' type-id='type-id-171' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qrwlock_types.h' line='18' column='1'/>
       </data-member>
@@ -8345,7 +8345,7 @@
         <var-decl name='__lstate' type-id='type-id-1020' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qrwlock_types.h' line='19' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__5' is-struct='yes' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='104' column='1' hash='b8efb51fddbf6a61#30' id='type-id-1021'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='104' column='1' hash='b8efb51fddbf6a61#30' id='type-id-1021'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='' type-id='type-id-1022' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='105' column='1'/>
       </data-member>
@@ -8359,7 +8359,7 @@
         <var-decl name='' type-id='type-id-1023' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='121' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__7' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='124' column='1' hash='3b72838a944cc1c7#31' id='type-id-1024'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='124' column='1' hash='3b72838a944cc1c7#31' id='type-id-1024'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='inuse' type-id='type-id-170' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='125' column='1'/>
       </data-member>
@@ -8370,7 +8370,7 @@
         <var-decl name='frozen' type-id='type-id-170' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='127' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__9' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='139' column='1' hash='3c594f7c67fca83b#32' id='type-id-1025'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='139' column='1' hash='3c594f7c67fca83b#32' id='type-id-1025'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_compound_pad_1' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='140' column='1'/>
       </data-member>
@@ -8381,7 +8381,7 @@
         <var-decl name='deferred_list' type-id='type-id-79' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='142' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__10' is-struct='yes' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='144' column='1' hash='bfe3ed9b59409ecd#33' id='type-id-1026'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='144' column='1' hash='5d9ef4df484dee02#33' id='type-id-1026'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_pt_pad_1' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='145' column='1'/>
       </data-member>
@@ -8398,7 +8398,7 @@
         <var-decl name='ptl' type-id='type-id-123' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='155' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__8' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='131' column='1' hash='88e979b1b1d87b47#34' id='type-id-1028'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='131' column='1' hash='f20ebaf5582ed5ae#34' id='type-id-1028'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='compound_head' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='132' column='1'/>
       </data-member>
@@ -8412,7 +8412,7 @@
         <var-decl name='compound_mapcount' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='137' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__19' is-struct='yes' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='221' column='1' hash='ba014c1492f12358#35' id='type-id-1029'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='221' column='1' hash='ba014c1492f12358#35' id='type-id-1029'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='hash' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='222' column='1'/>
       </data-member>
@@ -8429,7 +8429,7 @@
         <var-decl name='description' type-id='type-id-24' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='226' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__33' is-struct='yes' visibility='default' size-in-bits='4352' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/processor.h' line='134' column='1' hash='dae4e34f51c42137#36' id='type-id-938'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='4352' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/processor.h' line='134' column='1' hash='dae4e34f51c42137#36' id='type-id-938'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='tp_value' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/processor.h' line='135' column='1'/>
       </data-member>
@@ -8440,7 +8440,7 @@
         <var-decl name='fpsimd_state' type-id='type-id-949' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/processor.h' line='137' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__11' is-struct='yes' visibility='default' size-in-bits='6848' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='373' column='1' hash='bf8f43ef45a7435f#37' id='type-id-613'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='6848' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='373' column='1' hash='d5601e2b3023b15f#37' id='type-id-613'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='mmap' type-id='type-id-953' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='374' column='1'/>
       </data-member>
@@ -8598,7 +8598,7 @@
         <var-decl name='async_put_work' type-id='type-id-227' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='520' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__26' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='64' column='1' hash='6d6ce09c0b040aeb#38' id='type-id-1035'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='64' column='1' hash='6d6ce09c0b040aeb#38' id='type-id-1035'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_addr' type-id='type-id-124' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='65' column='1'/>
       </data-member>
@@ -8606,7 +8606,7 @@
         <var-decl name='' type-id='type-id-1036' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='77' column='1'/>
       </data-member>
     </class-decl>
-    <class-decl name='__anonymous_struct__30' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='104' column='1' hash='9bc207a81d4733af#39' id='type-id-1037'>
+    <class-decl name='__anonymous_struct__' is-struct='yes' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='104' column='1' hash='9bc207a81d4733af#39' id='type-id-1037'>
       <data-member access='public' layout-offset-in-bits='0'>
         <var-decl name='_call_addr' type-id='type-id-124' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='105' column='1'/>
       </data-member>
@@ -8619,7 +8619,7 @@
     </class-decl>
     <typedef-decl name='Elf64_Addr' type-id='type-id-7' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/linux/elf.h' line='16' column='1' hash='ebdfc4685a1e82df' id='type-id-340'/>
     <typedef-decl name='Elf64_Half' type-id='type-id-1038' size-in-bits='16' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/linux/elf.h' line='17' column='1' hash='d7723bb93a30b11d' id='type-id-339'/>
-    <typedef-decl name='Elf64_Sym' type-id='type-id-337' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/linux/elf.h' line='199' column='1' id='type-id-1039'/>
+    <typedef-decl name='Elf64_Sym' type-id='type-id-337' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/linux/elf.h' line='199' column='1' hash='86745d173b56e8ed' id='type-id-1039'/>
     <typedef-decl name='Elf64_Word' type-id='type-id-2' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/linux/elf.h' line='21' column='1' hash='e66b43f97c38e87a' id='type-id-338'/>
     <typedef-decl name='Elf64_Xword' type-id='type-id-7' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/linux/elf.h' line='22' column='1' hash='ebdfc4685a1e82df' id='type-id-341'/>
     <typedef-decl name='__kernel_clock_t' type-id='type-id-1040' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/posix_types.h' line='91' column='1' hash='b119fe0931d2ee10' id='type-id-985'/>
@@ -8637,27 +8637,27 @@
     <typedef-decl name='__kernel_ulong_t' type-id='type-id-120' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/posix_types.h' line='16' column='1' hash='8fdc5eea2983a729' id='type-id-799'/>
     <typedef-decl name='__le32' type-id='type-id-2' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/linux/types.h' line='31' column='1' hash='e66b43f97c38e87a' id='type-id-751'/>
     <typedef-decl name='__poll_t' type-id='type-id-170' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/linux/types.h' line='52' column='1' hash='e66b43f97c38e87a' id='type-id-1047'/>
-    <typedef-decl name='__restorefn_t' type-id='type-id-1048' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/signal-defs.h' line='21' column='1' id='type-id-1049'/>
+    <typedef-decl name='__restorefn_t' type-id='type-id-1048' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/signal-defs.h' line='21' column='1' hash='7f32ffea222edbe7' id='type-id-1049'/>
     <typedef-decl name='__s32' type-id='type-id-71' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/int-ll64.h' line='26' column='1' hash='09d17c08f594edc7' id='type-id-1050'/>
     <typedef-decl name='__s64' type-id='type-id-86' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/int-ll64.h' line='30' column='1' hash='5ae7f9eec1fc43d6' id='type-id-1051'/>
     <typedef-decl name='__s8' type-id='type-id-105' size-in-bits='8' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/int-ll64.h' line='20' column='1' hash='3c595c3350588f18' id='type-id-1052'/>
-    <typedef-decl name='__sighandler_t' type-id='type-id-1053' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/signal-defs.h' line='19' column='1' hash='de8833a44d01b70f' id='type-id-843'/>
-    <typedef-decl name='__signalfn_t' type-id='type-id-1054' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/signal-defs.h' line='18' column='1' id='type-id-1055'/>
-    <typedef-decl name='__sigrestore_t' type-id='type-id-1056' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/signal-defs.h' line='22' column='1' hash='d3ebde7569cbd3e5' id='type-id-844'/>
+    <typedef-decl name='__sighandler_t' type-id='type-id-1053' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/signal-defs.h' line='19' column='1' hash='c70d81708fce4115' id='type-id-843'/>
+    <typedef-decl name='__signalfn_t' type-id='type-id-1054' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/signal-defs.h' line='18' column='1' hash='388da3fa973fde78' id='type-id-1055'/>
+    <typedef-decl name='__sigrestore_t' type-id='type-id-1056' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/signal-defs.h' line='22' column='1' hash='03ddba9146b23d03' id='type-id-844'/>
     <typedef-decl name='__u16' type-id='type-id-180' size-in-bits='16' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/int-ll64.h' line='24' column='1' hash='d7723bb93a30b11d' id='type-id-1038'/>
     <typedef-decl name='__u32' type-id='type-id-170' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/int-ll64.h' line='27' column='1' hash='e66b43f97c38e87a' id='type-id-2'/>
     <typedef-decl name='__u64' type-id='type-id-646' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/int-ll64.h' line='31' column='1' hash='ebdfc4685a1e82df' id='type-id-7'/>
     <typedef-decl name='__u8' type-id='type-id-216' size-in-bits='8' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/int-ll64.h' line='21' column='1' hash='6ebac62b3366db68' id='type-id-9'/>
     <typedef-decl name='__uint128_t' type-id='type-id-1057' size-in-bits='128' hash='28ef1b815b041043' id='type-id-14'/>
-    <typedef-decl name='arch_rwlock_t' type-id='type-id-768' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qrwlock_types.h' line='27' column='1' id='type-id-801'/>
-    <typedef-decl name='arch_spinlock_t' type-id='type-id-771' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='52' column='1' id='type-id-770'/>
-    <typedef-decl name='atomic64_t' type-id='type-id-149' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='178' column='1' id='type-id-148'/>
-    <typedef-decl name='atomic_long_t' type-id='type-id-148' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/atomic-long.h' line='12' column='1' id='type-id-17'/>
-    <typedef-decl name='atomic_t' type-id='type-id-151' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='173' column='1' id='type-id-117'/>
+    <typedef-decl name='arch_rwlock_t' type-id='type-id-768' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qrwlock_types.h' line='27' column='1' hash='d76f63ab69bb6d46' id='type-id-801'/>
+    <typedef-decl name='arch_spinlock_t' type-id='type-id-771' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='52' column='1' hash='67a83887d1fa86c9' id='type-id-770'/>
+    <typedef-decl name='atomic64_t' type-id='type-id-149' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='178' column='1' hash='569acc9a8c864f08' id='type-id-148'/>
+    <typedef-decl name='atomic_long_t' type-id='type-id-148' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/atomic-long.h' line='12' column='1' hash='569acc9a8c864f08' id='type-id-17'/>
+    <typedef-decl name='atomic_t' type-id='type-id-151' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='173' column='1' hash='4b81e2d2a912b437' id='type-id-117'/>
     <typedef-decl name='blkcnt_t' type-id='type-id-210' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='131' column='1' hash='ebdfc4685a1e82df' id='type-id-442'/>
     <typedef-decl name='bool' type-id='type-id-20' size-in-bits='8' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='30' column='1' hash='5ba96bb22f4237fb' id='type-id-168'/>
     <typedef-decl name='clockid_t' type-id='type-id-1041' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='27' column='1' hash='09d17c08f594edc7' id='type-id-429'/>
-    <typedef-decl name='cpumask_t' type-id='type-id-211' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cpumask.h' line='16' column='1' id='type-id-905'/>
+    <typedef-decl name='cpumask_t' type-id='type-id-211' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cpumask.h' line='16' column='1' hash='f81b470fb22a392a' id='type-id-905'/>
     <typedef-decl name='dev_t' type-id='type-id-1042' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='16' column='1' hash='e66b43f97c38e87a' id='type-id-165'/>
     <typedef-decl name='dma_addr_t' type-id='type-id-210' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='148' column='1' hash='ebdfc4685a1e82df' id='type-id-804'/>
     <typedef-decl name='errseq_t' type-id='type-id-178' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/errseq.h' line='8' column='1' hash='e66b43f97c38e87a' id='type-id-122'/>
@@ -8667,53 +8667,53 @@
     <typedef-decl name='gid_t' type-id='type-id-1043' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='33' column='1' hash='e66b43f97c38e87a' id='type-id-544'/>
     <typedef-decl name='int32_t' type-id='type-id-645' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='103' column='1' hash='09d17c08f594edc7' id='type-id-1059'/>
     <typedef-decl name='isolate_mode_t' type-id='type-id-170' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mmzone.h' line='317' column='1' hash='e66b43f97c38e87a' id='type-id-1060'/>
-    <typedef-decl name='kernel_cap_t' type-id='type-id-480' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/capability.h' line='26' column='1' id='type-id-215'/>
-    <typedef-decl name='kernel_siginfo_t' type-id='type-id-489' size-in-bits='384' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/signal_types.h' line='14' column='1' id='type-id-1061'/>
+    <typedef-decl name='kernel_cap_t' type-id='type-id-480' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/capability.h' line='26' column='1' hash='74ed376e62777829' id='type-id-215'/>
+    <typedef-decl name='kernel_siginfo_t' type-id='type-id-489' size-in-bits='384' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/signal_types.h' line='14' column='1' hash='93f82f7f0907e131' id='type-id-1061'/>
     <typedef-decl name='kernel_ulong_t' type-id='type-id-120' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mod_devicetable.h' line='14' column='1' hash='8fdc5eea2983a729' id='type-id-113'/>
     <typedef-decl name='key_perm_t' type-id='type-id-574' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='31' column='1' hash='e66b43f97c38e87a' id='type-id-532'/>
     <typedef-decl name='key_restrict_link_func_t' type-id='type-id-1062' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='148' column='1' hash='fd7a63c0c6c822c4' id='type-id-537'/>
     <typedef-decl name='key_serial_t' type-id='type-id-1059' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='28' column='1' hash='09d17c08f594edc7' id='type-id-527'/>
-    <typedef-decl name='kgid_t' type-id='type-id-543' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uidgid.h' line='28' column='1' id='type-id-76'/>
-    <typedef-decl name='kprojid_t' type-id='type-id-564' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/projid.h' line='24' column='1' id='type-id-563'/>
+    <typedef-decl name='kgid_t' type-id='type-id-543' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uidgid.h' line='28' column='1' hash='73ea77308badbc93' id='type-id-76'/>
+    <typedef-decl name='kprojid_t' type-id='type-id-564' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/projid.h' line='24' column='1' hash='3c2802146347f111' id='type-id-563'/>
     <typedef-decl name='ktime_t' type-id='type-id-150' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/ktime.h' line='28' column='1' hash='5ae7f9eec1fc43d6' id='type-id-425'/>
-    <typedef-decl name='kuid_t' type-id='type-id-575' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uidgid.h' line='23' column='1' id='type-id-214'/>
+    <typedef-decl name='kuid_t' type-id='type-id-575' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uidgid.h' line='23' column='1' hash='c43fc010ddf6e608' id='type-id-214'/>
     <typedef-decl name='loff_t' type-id='type-id-1044' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='46' column='1' hash='5ae7f9eec1fc43d6' id='type-id-308'/>
-    <typedef-decl name='mm_context_t' type-id='type-id-610' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/mmu.h' line='23' column='1' id='type-id-609'/>
+    <typedef-decl name='mm_context_t' type-id='type-id-610' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/mmu.h' line='23' column='1' hash='739d5e3a4cd7cd45' id='type-id-609'/>
     <typedef-decl name='mm_segment_t' type-id='type-id-120' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/thread_info.h' line='23' column='1' hash='8fdc5eea2983a729' id='type-id-936'/>
     <typedef-decl name='mmc_pm_flag_t' type-id='type-id-170' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mmc/pm.h' line='22' column='1' hash='e66b43f97c38e87a' id='type-id-653'/>
-    <typedef-decl name='nodemask_t' type-id='type-id-713' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/nodemask.h' line='98' column='1' id='type-id-712'/>
+    <typedef-decl name='nodemask_t' type-id='type-id-713' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/nodemask.h' line='98' column='1' hash='56e20a0257be54f8' id='type-id-712'/>
     <typedef-decl name='notifier_fn_t' type-id='type-id-1063' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/notifier.h' line='51' column='1' hash='fd7a63c0c6c822c4' id='type-id-714'/>
     <typedef-decl name='old_time32_t' type-id='type-id-645' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/time32.h' line='17' column='1' hash='09d17c08f594edc7' id='type-id-727'/>
-    <typedef-decl name='percpu_ref_func_t' type-id='type-id-1064' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/percpu-refcount.h' line='60' column='1' id='type-id-1065'/>
-    <typedef-decl name='pgd_t' type-id='type-id-739' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='38' column='1' id='type-id-738'/>
+    <typedef-decl name='percpu_ref_func_t' type-id='type-id-1064' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/percpu-refcount.h' line='60' column='1' hash='fbae7c95820d3d9f' id='type-id-1065'/>
+    <typedef-decl name='pgd_t' type-id='type-id-739' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='38' column='1' hash='9be8209b98ff7962' id='type-id-738'/>
     <typedef-decl name='pgdval_t' type-id='type-id-210' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='17' column='1' hash='ebdfc4685a1e82df' id='type-id-740'/>
-    <typedef-decl name='pgprot_t' type-id='type-id-742' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='42' column='1' id='type-id-741'/>
+    <typedef-decl name='pgprot_t' type-id='type-id-742' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='42' column='1' hash='d47255c1398f14c0' id='type-id-741'/>
     <typedef-decl name='pgtable_t' type-id='type-id-733' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/page.h' line='27' column='1' hash='45469bca5f91c4d2' id='type-id-962'/>
     <typedef-decl name='phandle' type-id='type-id-178' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/of.h' line='28' column='1' hash='e66b43f97c38e87a' id='type-id-301'/>
     <typedef-decl name='phys_addr_t' type-id='type-id-210' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='158' column='1' hash='ebdfc4685a1e82df' id='type-id-975'/>
     <typedef-decl name='pid_t' type-id='type-id-983' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='22' column='1' hash='09d17c08f594edc7' id='type-id-909'/>
-    <typedef-decl name='pm_message_t' type-id='type-id-752' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pm.h' line='52' column='1' id='type-id-268'/>
-    <typedef-decl name='pmd_t' type-id='type-id-755' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='27' column='1' id='type-id-754'/>
+    <typedef-decl name='pm_message_t' type-id='type-id-752' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/pm.h' line='52' column='1' hash='5fae27a6fcdfc6c1' id='type-id-268'/>
+    <typedef-decl name='pmd_t' type-id='type-id-755' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='27' column='1' hash='daec1d101cedb5df' id='type-id-754'/>
     <typedef-decl name='pmdval_t' type-id='type-id-210' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='15' column='1' hash='ebdfc4685a1e82df' id='type-id-756'/>
     <typedef-decl name='projid_t' type-id='type-id-984' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/projid.h' line='20' column='1' hash='e66b43f97c38e87a' id='type-id-565'/>
-    <typedef-decl name='pte_t' type-id='type-id-760' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='22' column='1' id='type-id-759'/>
+    <typedef-decl name='pte_t' type-id='type-id-760' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='22' column='1' hash='6b4f969a5d87d9d7' id='type-id-759'/>
     <typedef-decl name='pteval_t' type-id='type-id-210' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/pgtable-types.h' line='14' column='1' hash='ebdfc4685a1e82df' id='type-id-743'/>
-    <typedef-decl name='pud_t' type-id='type-id-764' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/pgtable-nop4d-hack.h' line='15' column='1' id='type-id-763'/>
+    <typedef-decl name='pud_t' type-id='type-id-764' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/pgtable-nop4d-hack.h' line='15' column='1' hash='2d0c9ade4c6d4627' id='type-id-763'/>
     <typedef-decl name='qsize_t' type-id='type-id-86' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/quota.h' line='66' column='1' hash='5ae7f9eec1fc43d6' id='type-id-607'/>
-    <typedef-decl name='raw_spinlock_t' type-id='type-id-786' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/spinlock_types.h' line='29' column='1' id='type-id-434'/>
-    <typedef-decl name='refcount_t' type-id='type-id-790' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/refcount.h' line='21' column='1' id='type-id-526'/>
+    <typedef-decl name='raw_spinlock_t' type-id='type-id-786' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/spinlock_types.h' line='29' column='1' hash='96c26ea420331b75' id='type-id-434'/>
+    <typedef-decl name='refcount_t' type-id='type-id-790' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/refcount.h' line='21' column='1' hash='d9c9cd55a5e25a4d' id='type-id-526'/>
     <typedef-decl name='resource_size_t' type-id='type-id-975' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='163' column='1' hash='ebdfc4685a1e82df' id='type-id-791'/>
-    <typedef-decl name='rwlock_t' type-id='type-id-800' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/rwlock_types.h' line='20' column='1' id='type-id-344'/>
+    <typedef-decl name='rwlock_t' type-id='type-id-800' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/rwlock_types.h' line='20' column='1' hash='ffe67d488b01ce7b' id='type-id-344'/>
     <typedef-decl name='s32' type-id='type-id-1050' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/int-ll64.h' line='20' column='1' hash='09d17c08f594edc7' id='type-id-645'/>
     <typedef-decl name='s64' type-id='type-id-1051' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/int-ll64.h' line='22' column='1' hash='5ae7f9eec1fc43d6' id='type-id-150'/>
     <typedef-decl name='s8' type-id='type-id-1052' size-in-bits='8' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/int-ll64.h' line='16' column='1' hash='3c595c3350588f18' id='type-id-484'/>
     <typedef-decl name='sector_t' type-id='type-id-210' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='130' column='1' hash='ebdfc4685a1e82df' id='type-id-1066'/>
-    <typedef-decl name='seqcount_t' type-id='type-id-834' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/seqlock.h' line='53' column='1' id='type-id-231'/>
-    <typedef-decl name='seqlock_t' type-id='type-id-836' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/seqlock.h' line='407' column='1' id='type-id-835'/>
-    <typedef-decl name='sigset_t' type-id='type-id-857' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/signal.h' line='92' column='1' id='type-id-845'/>
-    <typedef-decl name='sigval_t' type-id='type-id-1067' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='11' column='1' id='type-id-987'/>
+    <typedef-decl name='seqcount_t' type-id='type-id-834' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/seqlock.h' line='53' column='1' hash='21009b4def6384ed' id='type-id-231'/>
+    <typedef-decl name='seqlock_t' type-id='type-id-836' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/seqlock.h' line='407' column='1' hash='37cdaad53b30e3ee' id='type-id-835'/>
+    <typedef-decl name='sigset_t' type-id='type-id-857' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/signal.h' line='92' column='1' hash='cf82a6bf1973a88d' id='type-id-845'/>
+    <typedef-decl name='sigval_t' type-id='type-id-1067' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='11' column='1' hash='aa83ddec5922f5f0' id='type-id-987'/>
     <typedef-decl name='size_t' type-id='type-id-1045' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='55' column='1' hash='8fdc5eea2983a729' id='type-id-161'/>
-    <typedef-decl name='spinlock_t' type-id='type-id-858' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/spinlock_types.h' line='73' column='1' id='type-id-123'/>
+    <typedef-decl name='spinlock_t' type-id='type-id-858' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/spinlock_types.h' line='73' column='1' hash='f132ada361d576e2' id='type-id-123'/>
     <typedef-decl name='ssize_t' type-id='type-id-1046' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='60' column='1' hash='b119fe0931d2ee10' id='type-id-1068'/>
     <typedef-decl name='time64_t' type-id='type-id-1051' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/time64.h' line='7' column='1' hash='5ae7f9eec1fc43d6' id='type-id-531'/>
     <typedef-decl name='tracepoint_ptr_t' type-id='type-id-1069' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/tracepoint-defs.h' line='39' column='1' hash='8cef8df4b6728924' id='type-id-1070'/>
@@ -8724,9 +8724,9 @@
     <typedef-decl name='uid_t' type-id='type-id-984' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='32' column='1' hash='e66b43f97c38e87a' id='type-id-576'/>
     <typedef-decl name='uint32_t' type-id='type-id-178' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='109' column='1' hash='e66b43f97c38e87a' id='type-id-574'/>
     <typedef-decl name='umode_t' type-id='type-id-180' size-in-bits='16' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/types.h' line='19' column='1' hash='d7723bb93a30b11d' id='type-id-154'/>
-    <typedef-decl name='uuid_t' type-id='type-id-951' size-in-bits='128' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uuid.h' line='18' column='1' id='type-id-874'/>
+    <typedef-decl name='uuid_t' type-id='type-id-951' size-in-bits='128' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uuid.h' line='18' column='1' hash='067f2fd03095f4b1' id='type-id-874'/>
     <typedef-decl name='vm_fault_t' type-id='type-id-170' size-in-bits='32' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='649' column='1' hash='e66b43f97c38e87a' id='type-id-1071'/>
-    <typedef-decl name='wait_queue_head_t' type-id='type-id-978' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/wait.h' line='38' column='1' id='type-id-204'/>
+    <typedef-decl name='wait_queue_head_t' type-id='type-id-978' size-in-bits='192' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/wait.h' line='38' column='1' hash='44785c8dfa526aa8' id='type-id-204'/>
     <typedef-decl name='work_func_t' type-id='type-id-1072' size-in-bits='64' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/workqueue.h' line='21' column='1' hash='fd7a63c0c6c822c4' id='type-id-981'/>
     <array-type-def dimensions='1' type-id='type-id-178' size-in-bits='512' hash='0371cf2176a38a33' id='type-id-619'>
       <subrange length='16' lower-bound='0' upper-bound='15' type-id='type-id-1' size-in-bits='64' is-anonymous='yes' hash='6c35b1e999eba398' id='type-id-11'/>
@@ -8804,7 +8804,7 @@
         <var-decl name='sival_ptr' type-id='type-id-124' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='10' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__13' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='41' column='1' hash='4092b829489e191a' id='type-id-996'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='41' column='1' hash='4092b829489e191a' id='type-id-996'>
       <data-member access='public'>
         <var-decl name='rmtp' type-id='type-id-1075' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='42' column='1'/>
       </data-member>
@@ -8812,7 +8812,7 @@
         <var-decl name='compat_rmtp' type-id='type-id-1076' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='43' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__31' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/lockref.h' line='26' column='1' hash='2aaeaec9cf5ed4c9#2' id='type-id-606'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/lockref.h' line='26' column='1' hash='2aaeaec9cf5ed4c9#2' id='type-id-606'>
       <data-member access='public'>
         <var-decl name='lock_count' type-id='type-id-7' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/lockref.h' line='28' column='1'/>
       </data-member>
@@ -8820,7 +8820,7 @@
         <var-decl name='' type-id='type-id-1009' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/lockref.h' line='30' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__24' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='178' column='1' hash='238383d046060ba3#3' id='type-id-730'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='178' column='1' hash='ad0a2269ab545842#3' id='type-id-730'>
       <data-member access='public'>
         <var-decl name='_mapcount' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='183' column='1'/>
       </data-member>
@@ -8834,7 +8834,7 @@
         <var-decl name='units' type-id='type-id-71' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='194' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__28' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qrwlock_types.h' line='14' column='1' hash='cbf409a5bb1cff4c#4' id='type-id-769'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qrwlock_types.h' line='14' column='1' hash='bad5d254fac4f0e8#4' id='type-id-769'>
       <data-member access='public'>
         <var-decl name='cnts' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qrwlock_types.h' line='15' column='1'/>
       </data-member>
@@ -8842,7 +8842,7 @@
         <var-decl name='' type-id='type-id-1019' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qrwlock_types.h' line='16' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__1' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='23' column='1' hash='083121805f9d1942#5' id='type-id-772'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='23' column='1' hash='813e6b9b835dc48a#5' id='type-id-772'>
       <data-member access='public'>
         <var-decl name='val' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='24' column='1'/>
       </data-member>
@@ -8853,7 +8853,7 @@
         <var-decl name='' type-id='type-id-1011' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/asm-generic/qspinlock_types.h' line='36' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__27' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='700' column='1' hash='f3e2addb73d6adb3#6' id='type-id-446'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='700' column='1' hash='f3e2addb73d6adb3#6' id='type-id-446'>
       <data-member access='public'>
         <var-decl name='i_fop' type-id='type-id-353' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='701' column='1'/>
       </data-member>
@@ -8861,7 +8861,7 @@
         <var-decl name='free_inode' type-id='type-id-877' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='702' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__25' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='650' column='1' hash='5f2d0b5bedd20321#7' id='type-id-441'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='650' column='1' hash='5f2d0b5bedd20321#7' id='type-id-441'>
       <data-member access='public'>
         <var-decl name='i_nlink' type-id='type-id-1077' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='651' column='1'/>
       </data-member>
@@ -8869,7 +8869,7 @@
         <var-decl name='__i_nlink' type-id='type-id-170' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='652' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__26' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='689' column='1' hash='b23f992cab908d1a#8' id='type-id-445'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='689' column='1' hash='b23f992cab908d1a#8' id='type-id-445'>
       <data-member access='public'>
         <var-decl name='i_dentry' type-id='type-id-63' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='690' column='1'/>
       </data-member>
@@ -8877,7 +8877,7 @@
         <var-decl name='i_rcu' type-id='type-id-192' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='691' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__33' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='116' column='1' hash='9b090a9af402ae30#9' id='type-id-239'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='116' column='1' hash='9b090a9af402ae30#9' id='type-id-239'>
       <data-member access='public'>
         <var-decl name='d_alias' type-id='type-id-65' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='117' column='1'/>
       </data-member>
@@ -8888,7 +8888,7 @@
         <var-decl name='d_rcu' type-id='type-id-192' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='119' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__21' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='86' column='1' hash='a1c47f20dd351246#10' id='type-id-478'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='86' column='1' hash='a1c47f20dd351246#10' id='type-id-478'>
       <data-member access='public'>
         <var-decl name='ioc_node' type-id='type-id-65' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='87' column='1'/>
       </data-member>
@@ -8896,7 +8896,7 @@
         <var-decl name='__rcu_head' type-id='type-id-192' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='88' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__19' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cred.h' line='149' column='1' hash='bd5970c2eb6e7951#11' id='type-id-221'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cred.h' line='149' column='1' hash='bd5970c2eb6e7951#11' id='type-id-221'>
       <data-member access='public'>
         <var-decl name='non_rcu' type-id='type-id-71' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cred.h' line='150' column='1'/>
       </data-member>
@@ -8904,7 +8904,7 @@
         <var-decl name='rcu' type-id='type-id-192' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/cred.h' line='151' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__34' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='150' column='1' hash='dd9755c363e01d17#12' id='type-id-501'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='150' column='1' hash='dd9755c363e01d17#12' id='type-id-501'>
       <data-member access='public'>
         <var-decl name='dir' type-id='type-id-496' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='151' column='1'/>
       </data-member>
@@ -8915,7 +8915,7 @@
         <var-decl name='attr' type-id='type-id-492' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/kernfs.h' line='153' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__18' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='234' column='1' hash='2e3fd1002811a184#13' id='type-id-534'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='234' column='1' hash='2e3fd1002811a184#13' id='type-id-534'>
       <data-member access='public'>
         <var-decl name='payload' type-id='type-id-1073' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='235' column='1'/>
       </data-member>
@@ -8923,7 +8923,7 @@
         <var-decl name='' type-id='type-id-1003' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='236' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__16' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='219' column='1' hash='eff77a4f7d667d05#14' id='type-id-533'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='219' column='1' hash='eff77a4f7d667d05#14' id='type-id-533'>
       <data-member access='public'>
         <var-decl name='index_key' type-id='type-id-540' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='220' column='1'/>
       </data-member>
@@ -8931,7 +8931,7 @@
         <var-decl name='' type-id='type-id-1029' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='221' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__5' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/quota.h' line='69' column='1' hash='0cbf359ee7cfa6c6#15' id='type-id-566'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='32' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/quota.h' line='69' column='1' hash='f703371d389c812e#15' id='type-id-566'>
       <data-member access='public'>
         <var-decl name='uid' type-id='type-id-214' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/quota.h' line='70' column='1'/>
       </data-member>
@@ -8942,7 +8942,7 @@
         <var-decl name='projid' type-id='type-id-563' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/quota.h' line='72' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__32' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='107' column='1' hash='2d9e8aa9feca91d4#16' id='type-id-238'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='107' column='1' hash='bde0db3d50ab6024#16' id='type-id-238'>
       <data-member access='public'>
         <var-decl name='d_lru' type-id='type-id-79' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='108' column='1'/>
       </data-member>
@@ -8950,7 +8950,7 @@
         <var-decl name='d_wait' type-id='type-id-1078' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='109' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__14' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='175' column='1' hash='c48f71fea147fd58#17' id='type-id-528'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='175' column='1' hash='c48f71fea147fd58#17' id='type-id-528'>
       <data-member access='public'>
         <var-decl name='graveyard_link' type-id='type-id-79' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='176' column='1'/>
       </data-member>
@@ -8958,7 +8958,7 @@
         <var-decl name='serial_node' type-id='type-id-100' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='177' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__20' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='82' column='1' hash='b1f45d9c59f11285#18' id='type-id-477'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='82' column='1' hash='b1f45d9c59f11285#18' id='type-id-477'>
       <data-member access='public'>
         <var-decl name='q_node' type-id='type-id-79' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='83' column='1'/>
       </data-member>
@@ -8966,7 +8966,7 @@
         <var-decl name='__rcu_icq_cache' type-id='type-id-747' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/iocontext.h' line='84' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__7' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='105' column='1' hash='30ae2a269e949810#19' id='type-id-1022'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='105' column='1' hash='30ae2a269e949810#19' id='type-id-1022'>
       <data-member access='public'>
         <var-decl name='slab_list' type-id='type-id-79' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='106' column='1'/>
       </data-member>
@@ -8974,7 +8974,7 @@
         <var-decl name='' type-id='type-id-1005' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='107' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__2' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='923' column='1' hash='f40fc6622fa10326#20' id='type-id-351'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='128' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='923' column='1' hash='f40fc6622fa10326#20' id='type-id-351'>
       <data-member access='public'>
         <var-decl name='fu_llist' type-id='type-id-596' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='924' column='1'/>
       </data-member>
@@ -8982,7 +8982,7 @@
         <var-decl name='fu_rcuhead' type-id='type-id-192' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='925' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__9' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='148' column='1' hash='409180944de68a63#21' id='type-id-1027'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='148' column='1' hash='6191598a1ddcea46#21' id='type-id-1027'>
       <data-member access='public'>
         <var-decl name='pt_mm' type-id='type-id-856' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='149' column='1'/>
       </data-member>
@@ -8990,7 +8990,7 @@
         <var-decl name='pt_frag_refcount' type-id='type-id-117' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='150' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__29' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1093' column='1' hash='8fafd445ca499f7c#22' id='type-id-364'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1093' column='1' hash='8fafd445ca499f7c#22' id='type-id-364'>
       <data-member access='public'>
         <var-decl name='nfs_fl' type-id='type-id-710' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1094' column='1'/>
       </data-member>
@@ -9001,7 +9001,7 @@
         <var-decl name='afs' type-id='type-id-1001' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='1100' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__30' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='707' column='1' hash='3089a54536068536#23' id='type-id-448'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='707' column='1' hash='3089a54536068536#23' id='type-id-448'>
       <data-member access='public'>
         <var-decl name='i_pipe' type-id='type-id-931' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/fs.h' line='708' column='1'/>
       </data-member>
@@ -9023,7 +9023,7 @@
         <var-decl name='rlock' type-id='type-id-786' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/spinlock_types.h' line='63' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__22' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='77' column='1' hash='fcd8588d38a4fc6e#25' id='type-id-1036'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='77' column='1' hash='fcd8588d38a4fc6e#25' id='type-id-1036'>
       <data-member access='public'>
         <var-decl name='_addr_lsb' type-id='type-id-104' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='82' column='1'/>
       </data-member>
@@ -9034,7 +9034,7 @@
         <var-decl name='_addr_pkey' type-id='type-id-994' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/uapi/asm-generic/siginfo.h' line='93' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__23' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='64' column='1' hash='3495e75e76e1c336#26' id='type-id-946'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='192' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='64' column='1' hash='3495e75e76e1c336#26' id='type-id-946'>
       <data-member access='public'>
         <var-decl name='' type-id='type-id-991' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='65' column='1'/>
       </data-member>
@@ -9042,7 +9042,7 @@
         <var-decl name='' type-id='type-id-992' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/uprobes.h' line='70' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__6' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='78' column='1' hash='861718dfad95dd27#27' id='type-id-729'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='78' column='1' hash='861718dfad95dd27#27' id='type-id-729'>
       <data-member access='public'>
         <var-decl name='' type-id='type-id-1002' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='79' column='1'/>
       </data-member>
@@ -9068,7 +9068,7 @@
         <var-decl name='callback_head' type-id='type-id-192' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='175' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__10' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='321' column='1' hash='1fb7b126117531f0#28' id='type-id-954'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='256' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='321' column='1' hash='1fb7b126117531f0#28' id='type-id-954'>
       <data-member access='public'>
         <var-decl name='shared' type-id='type-id-1008' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='325' column='1'/>
       </data-member>
@@ -9076,7 +9076,7 @@
         <var-decl name='anon_name' type-id='type-id-153' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='326' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__17' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='94' column='1' hash='ebceecc0f8663127#29' id='type-id-541'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='94' column='1' hash='ebceecc0f8663127#29' id='type-id-541'>
       <data-member access='public'>
         <var-decl name='' type-id='type-id-1010' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='95' column='1'/>
       </data-member>
@@ -9084,7 +9084,7 @@
         <var-decl name='x' type-id='type-id-120' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='104' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__3' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='48' column='1' hash='9fbec6106dd7e2cb#30' id='type-id-773'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='48' column='1' hash='9fbec6106dd7e2cb#30' id='type-id-773'>
       <data-member access='public'>
         <var-decl name='' type-id='type-id-1013' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='49' column='1'/>
       </data-member>
@@ -9092,7 +9092,7 @@
         <var-decl name='hash_len' type-id='type-id-210' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/dcache.h' line='52' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__12' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='27' column='1' hash='2a6f25c243ef9961#31' id='type-id-795'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='320' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='27' column='1' hash='2a6f25c243ef9961#31' id='type-id-795'>
       <data-member access='public'>
         <var-decl name='futex' type-id='type-id-1015' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='36' column='1'/>
       </data-member>
@@ -9103,7 +9103,7 @@
         <var-decl name='poll' type-id='type-id-1006' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/restart_block.h' line='54' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__15' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='182' column='1' hash='dda75a3936e746ee#32' id='type-id-530'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='182' column='1' hash='dda75a3936e746ee#32' id='type-id-530'>
       <data-member access='public'>
         <var-decl name='expiry' type-id='type-id-531' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='183' column='1'/>
       </data-member>
@@ -9111,7 +9111,7 @@
         <var-decl name='revoked_at' type-id='type-id-531' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/key.h' line='184' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__11' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/thread_info.h' line='34' column='1' hash='aac6c7a98b234dca#33' id='type-id-937'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/thread_info.h' line='34' column='1' hash='aac6c7a98b234dca#33' id='type-id-937'>
       <data-member access='public'>
         <var-decl name='preempt_count' type-id='type-id-210' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/thread_info.h' line='35' column='1'/>
       </data-member>
@@ -9119,7 +9119,7 @@
         <var-decl name='preempt' type-id='type-id-1012' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/arch/arm64/include/asm/thread_info.h' line='44' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__4' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/moduleparam.h' line='76' column='1' hash='a63be6cd683e3fbc#34' id='type-id-485'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/moduleparam.h' line='76' column='1' hash='a63be6cd683e3fbc#34' id='type-id-485'>
       <data-member access='public'>
         <var-decl name='arg' type-id='type-id-124' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/moduleparam.h' line='77' column='1'/>
       </data-member>
@@ -9130,7 +9130,7 @@
         <var-decl name='arr' type-id='type-id-1081' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/moduleparam.h' line='79' column='1'/>
       </data-member>
     </union-decl>
-    <union-decl name='__anonymous_union__8' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='121' column='1' hash='1e6693148147ee3f#35' id='type-id-1023'>
+    <union-decl name='__anonymous_union__' visibility='default' size-in-bits='64' is-anonymous='yes' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='121' column='1' hash='1e6693148147ee3f#35' id='type-id-1023'>
       <data-member access='public'>
         <var-decl name='s_mem' type-id='type-id-124' visibility='default' filepath='/ws/android/kernel/aosp/common-mainline/common/include/linux/mm_types.h' line='122' column='1'/>
       </data-member>
@@ -9175,14 +9175,14 @@
     <array-type-def dimensions='1' type-id='type-id-124' hash='5f2d8e34ff85577e' id='type-id-1074'>
       <subrange length='4' lower-bound='0' upper-bound='3' type-id='type-id-1' size-in-bits='64' is-anonymous='yes' hash='cee611f4a73e486c' id='type-id-19'/>
     </array-type-def>
-    <pointer-type-def type-id='type-id-1039' size-in-bits='64' hash='ea0f618b457f3c17' id='type-id-677'/>
+    <pointer-type-def type-id='type-id-1039' size-in-bits='64' hash='2a0de24976da2b3e' id='type-id-677'/>
     <pointer-type-def type-id='type-id-110' size-in-bits='64' hash='33e01fce66d27125' id='type-id-1075'/>
     <pointer-type-def type-id='type-id-1084' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-375'/>
     <pointer-type-def type-id='type-id-1085' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-515'/>
-    <pointer-type-def type-id='type-id-1049' size-in-bits='64' hash='d3ebde7569cbd3e5' id='type-id-1056'/>
-    <pointer-type-def type-id='type-id-1055' size-in-bits='64' hash='de8833a44d01b70f' id='type-id-1053'/>
+    <pointer-type-def type-id='type-id-1049' size-in-bits='64' hash='03ddba9146b23d03' id='type-id-1056'/>
+    <pointer-type-def type-id='type-id-1055' size-in-bits='64' hash='c70d81708fce4115' id='type-id-1053'/>
     <pointer-type-def type-id='type-id-114' size-in-bits='64' hash='84fe826a6d72df33' id='type-id-358'/>
-    <pointer-type-def type-id='type-id-17' size-in-bits='64' hash='d883766285e90ebb' id='type-id-842'/>
+    <pointer-type-def type-id='type-id-17' size-in-bits='64' hash='5af5679a5417dd0b' id='type-id-842'/>
     <pointer-type-def type-id='type-id-152' size-in-bits='64' hash='fbf7ee8f5d4ceedd' id='type-id-1086'/>
     <pointer-type-def type-id='type-id-1086' size-in-bits='64' hash='aab20ab578e0d521' id='type-id-158'/>
     <pointer-type-def type-id='type-id-160' size-in-bits='64' hash='a07d3f5ecb266ee8' id='type-id-1087'/>
@@ -9220,8 +9220,8 @@
     <qualified-type-def type-id='type-id-1105' const='yes' hash='6fd743acdba65045' id='type-id-571'/>
     <pointer-type-def type-id='type-id-1106' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-971'/>
     <pointer-type-def type-id='type-id-153' size-in-bits='64' hash='cea1d4b0943594a3' id='type-id-630'/>
-    <qualified-type-def type-id='type-id-905' const='yes' hash='96a30cf91a27105e' id='type-id-1107'/>
-    <pointer-type-def type-id='type-id-1107' size-in-bits='64' hash='372da1686090a52b' id='type-id-904'/>
+    <qualified-type-def type-id='type-id-905' const='yes' hash='b75f452cc1e68f90' id='type-id-1107'/>
+    <pointer-type-def type-id='type-id-1107' size-in-bits='64' hash='837b1403ae53502b' id='type-id-904'/>
     <qualified-type-def type-id='type-id-213' const='yes' hash='1f699d9b773b3586' id='type-id-1108'/>
     <pointer-type-def type-id='type-id-1108' size-in-bits='64' hash='96f9295fd6a6b7fe' id='type-id-356'/>
     <qualified-type-def type-id='type-id-230' const='yes' hash='839571ef6d1374c3' id='type-id-1109'/>
@@ -9472,7 +9472,7 @@
     <pointer-type-def type-id='type-id-473' size-in-bits='64' hash='b6ef9f9826c03d27' id='type-id-476'/>
     <pointer-type-def type-id='type-id-475' size-in-bits='64' hash='3ecb012beb1b10f7' id='type-id-474'/>
     <pointer-type-def type-id='type-id-481' size-in-bits='64' hash='63afcce37e91aa9f' id='type-id-684'/>
-    <pointer-type-def type-id='type-id-1061' size-in-bits='64' hash='2ce89bfda98fca08' id='type-id-924'/>
+    <pointer-type-def type-id='type-id-1061' size-in-bits='64' hash='152ec8d67721fdf9' id='type-id-924'/>
     <pointer-type-def type-id='type-id-500' size-in-bits='64' hash='adb67004e110b267' id='type-id-495'/>
     <pointer-type-def type-id='type-id-504' size-in-bits='64' hash='c0d9c98e1112a4a9' id='type-id-1293'/>
     <pointer-type-def type-id='type-id-517' size-in-bits='64' hash='bd0102dad86833dd' id='type-id-498'/>
@@ -9480,17 +9480,17 @@
     <pointer-type-def type-id='type-id-525' size-in-bits='64' hash='51e3bb806f000852' id='type-id-217'/>
     <pointer-type-def type-id='type-id-536' size-in-bits='64' hash='efd25779e58089bf' id='type-id-535'/>
     <pointer-type-def type-id='type-id-539' size-in-bits='64' hash='c756d40812b655f8' id='type-id-542'/>
-    <pointer-type-def type-id='type-id-76' size-in-bits='64' hash='c48a9e184cbddfc3' id='type-id-1294'/>
+    <pointer-type-def type-id='type-id-76' size-in-bits='64' hash='ef0481bb024bcd91' id='type-id-1294'/>
     <pointer-type-def type-id='type-id-545' size-in-bits='64' hash='eea04d3aa1498dc1' id='type-id-1295'/>
     <pointer-type-def type-id='type-id-550' size-in-bits='64' hash='fa5a48baf64f3c2e' id='type-id-558'/>
     <pointer-type-def type-id='type-id-556' size-in-bits='64' hash='579f4beb88336cd3' id='type-id-1296'/>
     <pointer-type-def type-id='type-id-276' size-in-bits='64' hash='4078ddcf8ecb1bff' id='type-id-197'/>
-    <pointer-type-def type-id='type-id-563' size-in-bits='64' hash='15626a11d3edfd24' id='type-id-1297'/>
+    <pointer-type-def type-id='type-id-563' size-in-bits='64' hash='87c7de64f3f58710' id='type-id-1297'/>
     <pointer-type-def type-id='type-id-326' size-in-bits='64' hash='72b8a0f03341dfbf' id='type-id-1298'/>
     <pointer-type-def type-id='type-id-567' size-in-bits='64' hash='e117768b3970430f' id='type-id-557'/>
     <pointer-type-def type-id='type-id-573' size-in-bits='64' hash='76c1d2b864fe8969' id='type-id-1299'/>
     <pointer-type-def type-id='type-id-1300' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-432'/>
-    <pointer-type-def type-id='type-id-214' size-in-bits='64' hash='aa980a0ea25c4569' id='type-id-1301'/>
+    <pointer-type-def type-id='type-id-214' size-in-bits='64' hash='9dece0d57a511253' id='type-id-1301'/>
     <pointer-type-def type-id='type-id-1302' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-581'/>
     <pointer-type-def type-id='type-id-578' size-in-bits='64' hash='dfc3a1fc5b256c25' id='type-id-1303'/>
     <pointer-type-def type-id='type-id-587' size-in-bits='64' hash='8985ef6c9b245772' id='type-id-1304'/>
@@ -9527,17 +9527,17 @@
     <pointer-type-def type-id='type-id-733' size-in-bits='64' hash='ad0cb96b1ac7c6a4' id='type-id-974'/>
     <pointer-type-def type-id='type-id-352' size-in-bits='64' hash='722bc3120c90bfae' id='type-id-1315'/>
     <pointer-type-def type-id='type-id-259' size-in-bits='64' hash='4c7de2dfe8421fbd' id='type-id-258'/>
-    <pointer-type-def type-id='type-id-1065' size-in-bits='64' hash='b5a50551564173fb' id='type-id-735'/>
-    <pointer-type-def type-id='type-id-738' size-in-bits='64' hash='7348751a4cfed022' id='type-id-1030'/>
+    <pointer-type-def type-id='type-id-1065' size-in-bits='64' hash='3922a69b0aeeb1df' id='type-id-735'/>
+    <pointer-type-def type-id='type-id-738' size-in-bits='64' hash='66071d1924b47961' id='type-id-1030'/>
     <pointer-type-def type-id='type-id-744' size-in-bits='64' hash='80e1019f95c63602' id='type-id-96'/>
     <pointer-type-def type-id='type-id-746' size-in-bits='64' hash='f842993b6d1f2822' id='type-id-722'/>
     <pointer-type-def type-id='type-id-750' size-in-bits='64' hash='672a7dd12216b9eb' id='type-id-675'/>
     <pointer-type-def type-id='type-id-753' size-in-bits='64' hash='e8d71f1061837f3f' id='type-id-272'/>
-    <pointer-type-def type-id='type-id-754' size-in-bits='64' hash='89a9096cdbc3c5e9' id='type-id-958'/>
+    <pointer-type-def type-id='type-id-754' size-in-bits='64' hash='2c099fa39b4416a3' id='type-id-958'/>
     <pointer-type-def type-id='type-id-1316' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-456'/>
     <pointer-type-def type-id='type-id-758' size-in-bits='64' hash='ebbf66cec3156314' id='type-id-303'/>
-    <pointer-type-def type-id='type-id-759' size-in-bits='64' hash='de2908526c33bb93' id='type-id-960'/>
-    <pointer-type-def type-id='type-id-763' size-in-bits='64' hash='95cdc7564f86d277' id='type-id-959'/>
+    <pointer-type-def type-id='type-id-759' size-in-bits='64' hash='6a88f58eddd71d1f' id='type-id-960'/>
+    <pointer-type-def type-id='type-id-763' size-in-bits='64' hash='0418cea8e9e01b0c' id='type-id-959'/>
     <pointer-type-def type-id='type-id-765' size-in-bits='64' hash='28ba2cff67620523' id='type-id-1317'/>
     <pointer-type-def type-id='type-id-766' size-in-bits='64' hash='23c651bd23fcf951' id='type-id-1318'/>
     <pointer-type-def type-id='type-id-767' size-in-bits='64' hash='b94934ab5fb3073b' id='type-id-1319'/>
@@ -9561,7 +9561,7 @@
     <pointer-type-def type-id='type-id-846' size-in-bits='64' hash='3b8235311fbb0348' id='type-id-916'/>
     <pointer-type-def type-id='type-id-847' size-in-bits='64' hash='e2a2a49991640860' id='type-id-915'/>
     <pointer-type-def type-id='type-id-1330' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-324'/>
-    <pointer-type-def type-id='type-id-123' size-in-bits='64' hash='f89283301a11e7ef' id='type-id-961'/>
+    <pointer-type-def type-id='type-id-123' size-in-bits='64' hash='e38ff508d0485123' id='type-id-961'/>
     <pointer-type-def type-id='type-id-860' size-in-bits='64' hash='83ed411d35fd12df' id='type-id-864'/>
     <pointer-type-def type-id='type-id-108' size-in-bits='64' hash='b6762e6470adfdbd' id='type-id-106'/>
     <pointer-type-def type-id='type-id-863' size-in-bits='64' hash='3698c9fd21e8da88' id='type-id-862'/>
@@ -9685,7 +9685,7 @@
     <pointer-type-def type-id='type-id-1432' size-in-bits='64' hash='fd7a63c0c6c822c4' id='type-id-884'/>
     <pointer-type-def type-id='type-id-124' size-in-bits='64' hash='473a9667a2856e32' id='type-id-1433'/>
     <qualified-type-def type-id='type-id-85' volatile='yes' hash='4e961063e05fcec0' id='type-id-901'/>
-    <pointer-type-def type-id='type-id-204' size-in-bits='64' hash='df0dfe3fbebc9cca' id='type-id-1078'/>
+    <pointer-type-def type-id='type-id-204' size-in-bits='64' hash='db05c8ed2e20b814' id='type-id-1078'/>
     <pointer-type-def type-id='type-id-918' size-in-bits='64' hash='d405ad685eacee27' id='type-id-979'/>
     <pointer-type-def type-id='type-id-980' size-in-bits='64' hash='86914939458b1c0b' id='type-id-269'/>
     <pointer-type-def type-id='type-id-227' size-in-bits='64' hash='28612e86874cf8c5' id='type-id-1434'/>
@@ -10132,7 +10132,7 @@
       <parameter type-id='type-id-1354'/>
       <return type-id='type-id-24'/>
     </function-type>
-    <function-type size-in-bits='64' hash='216a140157b28a80' id='type-id-1097'>
+    <function-type size-in-bits='64' hash='6f231a694f994084' id='type-id-1097'>
       <parameter type-id='type-id-182'/>
       <parameter type-id='type-id-1354'/>
       <parameter type-id='type-id-1301'/>
@@ -10361,7 +10361,7 @@
       <parameter type-id='type-id-1296'/>
       <return type-id='type-id-71'/>
     </function-type>
-    <function-type size-in-bits='64' hash='a9692e74e01e6aa0' id='type-id-1201'>
+    <function-type size-in-bits='64' hash='ef47d170bc032c08' id='type-id-1201'>
       <parameter type-id='type-id-182'/>
       <parameter type-id='type-id-268'/>
       <return type-id='type-id-71'/>
@@ -10567,7 +10567,7 @@
       <parameter type-id='type-id-71'/>
       <return type-id='type-id-71'/>
     </function-type>
-    <function-type size-in-bits='64' hash='3802ae27099d2ecd' id='type-id-1233'>
+    <function-type size-in-bits='64' hash='b16c8a8c323c1228' id='type-id-1233'>
       <parameter type-id='type-id-69'/>
       <parameter type-id='type-id-1297'/>
       <return type-id='type-id-71'/>
@@ -11166,7 +11166,7 @@
       <parameter type-id='type-id-120'/>
       <return type-id='type-id-1554'/>
     </function-type>
-    <function-type size-in-bits='64' hash='7fe827cc7d30f1a2' id='type-id-1373'>
+    <function-type size-in-bits='64' hash='eb2c9a3dd3db8165' id='type-id-1373'>
       <parameter type-id='type-id-182'/>
       <parameter type-id='type-id-1301'/>
       <parameter type-id='type-id-1294'/>
@@ -11264,7 +11264,7 @@
       <parameter type-id='type-id-197'/>
       <return type-id='type-id-1554'/>
     </function-type>
-    <function-type size-in-bits='64' hash='8ad34bc5b9445248' id='type-id-1391'>
+    <function-type size-in-bits='64' hash='39bb1e2592b9a302' id='type-id-1391'>
       <parameter type-id='type-id-197'/>
       <parameter type-id='type-id-1301'/>
       <parameter type-id='type-id-1294'/>

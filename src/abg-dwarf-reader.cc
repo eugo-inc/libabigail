@@ -318,6 +318,11 @@ static bool
 die_is_function_decl(const Dwarf_Die *die);
 
 static bool
+die_is_member_function(const reader& rdr,
+		       const Dwarf_Die *die,
+		       void* where_addr, Dwarf_Die& class_die);
+
+static bool
 die_is_destructor(const Dwarf_Die *die);
 
 static bool
@@ -450,10 +455,6 @@ subrange_die_indirectly_references_subrange_die(const Dwarf_Die *die,
 						Dwarf_Die& referenced_subrange);
 static string
 get_internal_anonymous_die_prefix_name(const Dwarf_Die *die);
-
-static string
-build_internal_anonymous_die_name(const string &base_name,
-				  size_t anonymous_type_index);
 
 static string
 die_qualified_type_name(const reader& rdr,
@@ -3815,9 +3816,6 @@ public:
 	  // will be two virtual member functions with the same symbol
 	  // in the class and that leads to spurious hard-to-debug
 	  // change reports later down the road.
-	  if (i->second->get_symbol()
-	      || symbol_already_belongs_to_a_function(sym))
-	    continue;
 
 	  ABG_ASSERT(is_member_function(i->second));
 	  ABG_ASSERT(get_member_function_is_virtual(i->second));
@@ -5493,6 +5491,19 @@ die_is_function_decl(const Dwarf_Die *die)
   int tag = dwarf_tag(const_cast<Dwarf_Die*>(die));
   if (tag == DW_TAG_subprogram)
     return true;
+  return false;
+}
+
+static bool
+die_is_member_function(const reader& rdr, const Dwarf_Die *die,
+		       void* where_addr, Dwarf_Die& class_die)
+{
+  if (!die_is_function_decl(die))
+    return false;
+
+  if (die_is_at_class_scope(rdr, die, where_addr, class_die))
+    return true;
+
   return false;
 }
 
@@ -7666,32 +7677,6 @@ get_internal_anonymous_die_prefix_name(const Dwarf_Die *die)
     type_name = tools_utils::get_anonymous_enum_internal_name_prefix();
 
   return type_name;
-}
-
-/// Build a full internal anonymous type name.
-///
-/// @param base_name this is the base name as returned by the function
-/// @ref get_internal_anonymous_die_prefix_name.
-///
-/// @param anonymous_type_index this is the index of the anonymous
-/// type in its scope.  That is, if there are more than one anonymous
-/// types of a given kind in a scope, this index is what tells them
-/// appart, starting from 0.
-///
-/// @return the built string, which is a concatenation of @p base_name
-/// and @p anonymous_type_index.
-static string
-build_internal_anonymous_die_name(const string &base_name,
-				  size_t anonymous_type_index)
-{
-  string name = base_name;
-  if (anonymous_type_index && !base_name.empty())
-    {
-      std::ostringstream o;
-      o << base_name << anonymous_type_index;
-      name = o.str();
-    }
-  return name;
 }
 
 // ------------------------------------
@@ -10551,7 +10536,6 @@ build_enum_underlying_type(reader& rdr,
 static enum_type_decl_sptr
 build_enum_type(reader&	rdr,
 		Dwarf_Die*	die,
-		scope_decl*	scope,
 		bool		is_declaration_only)
 {
   enum_type_decl_sptr result;
@@ -10574,10 +10558,6 @@ build_enum_type(reader&	rdr,
       ABG_ASSERT(!name.empty());
       // But we remember that the type is anonymous.
       is_anonymous = true;
-
-      scope_decl* sc = scope ? scope : rdr.global_scope().get();
-      if (size_t s = sc->get_num_anonymous_member_enums())
-	name = build_internal_anonymous_die_name(name, s);
     }
 
   bool use_odr = rdr.odr_is_relevant(die);
@@ -10998,13 +10978,6 @@ add_or_update_class_type(reader&	 rdr,
       ABG_ASSERT(!name.empty());
       // But we remember that the type is anonymous.
       is_anonymous = true;
-
-      size_t s = 0;
-      if (scope)
-	s = scope->get_num_anonymous_member_classes();
-      else
-	s = rdr.global_scope()->get_num_anonymous_member_classes();
-      name = build_internal_anonymous_die_name(name, s);
     }
 
   if (!is_anonymous)
@@ -11312,8 +11285,6 @@ add_or_update_class_type(reader&	 rdr,
 	  // Handle member functions;
 	  else if (tag == DW_TAG_subprogram)
 	    {
-	      if (die_is_function_decl(&child) && die_is_destructor(&child) && die_is_virtual(&child))
-		continue;
 	      decl_base_sptr r =
 		add_or_update_member_function(rdr, &child, result,
 					      called_from_public_decl,
@@ -11448,13 +11419,6 @@ add_or_update_union_type(reader&		rdr,
       ABG_ASSERT(!name.empty());
       // But we remember that the type is anonymous.
       is_anonymous = true;
-
-      size_t s = 0;
-      if (scope)
-	s = scope->get_num_anonymous_member_unions();
-      else
-	s = rdr.global_scope()->get_num_anonymous_member_classes();
-      name = build_internal_anonymous_die_name(name, s);
     }
 
   // If the type has location, then associate it to its
@@ -13044,14 +13008,20 @@ build_or_get_fn_decl_if_not_suppressed(reader&			rdr,
 
   string name = die_name(fn_die);
   string linkage_name = die_linkage_name(fn_die);
-  bool is_dtor = die_is_destructor(fn_die);
+  Dwarf_Die class_die;
+  bool is_member_function = die_is_member_function(rdr, fn_die, where_addr, class_die);
+  bool is_dtor = is_member_function && die_is_destructor(fn_die);
   bool is_virtual = false;
   if (is_dtor)
     is_virtual = die_is_virtual(fn_die);
 
-  if (is_dtor && is_virtual && !rdr.function_has_address(fn_die))
-    return result;
-
+  // Reject functions not having an associated ELF symbol, unless they
+  // are virtual desctructors, in which case later fixup is going to
+  // associate the proper ELF symbols.
+  if (!rdr.function_has_address(fn_die)
+      && !is_member_function
+      && !rdr.is_decl_die_with_undefined_symbol(fn_die))
+    return fn;
 
   // If we've already built an IR for a function with the same
   // signature (from another DIE), reuse it, unless that function is a
@@ -13466,9 +13436,10 @@ build_function_decl(reader&		rdr,
 	add_decl_to_scope(decl, result);
     }
 
-  // Set the symbol of the function.  If the linkage name is not set
-  // or is wrong, set it to the name of the underlying symbol.
-  if (!result->get_symbol())
+  // Set the symbol of the function.  If the linkage name doesn't
+  // match the name of the symbol, then update the symbol.
+  if (!result->get_symbol()
+      || result->get_symbol()->get_name() != result->get_linkage_name())
     {
       elf_symbol_sptr fn_sym;
       Dwarf_Addr      fn_addr;
@@ -13482,7 +13453,7 @@ build_function_decl(reader&		rdr,
 	  fn_sym = rdr.function_symbol_is_exported(fn_addr);
 	}
 
-      if (fn_sym && !rdr.symbol_already_belongs_to_a_function(fn_sym))
+      if (fn_sym)
 	{
 	  result->set_symbol(fn_sym);
 	  result->set_is_in_public_symbol_table(true);
@@ -13506,16 +13477,6 @@ build_function_decl(reader&		rdr,
 
   rdr.associate_die_to_type(die, result->get_type());
 
-  if (fn
-      && is_member_function(fn)
-      && get_member_function_is_virtual(fn)
-      && !result->get_linkage_name().empty())
-    // This function is a virtual member function which has its
-    // linkage name *and* and has its underlying symbol correctly set.
-    // It thus doesn't need any fixup related to elf symbol.  So
-    // remove it from the set of virtual member functions with linkage
-    // names and no elf symbol that need to be fixed up.
-    rdr.die_function_decl_with_no_symbol_map().erase(die->addr);
   return result;
 }
 
@@ -13822,8 +13783,7 @@ build_ir_node_from_die(reader&		rdr,
 	  }
 	else if (!type_suppressed)
 	  {
-	    enum_type_decl_sptr e = build_enum_type(rdr, die, scope,
-						    is_declaration_only);
+	    enum_type_decl_sptr e = build_enum_type(rdr, die, is_declaration_only);
 	    result = add_decl_to_scope(e, scope);
 	    if (result)
 	      {
